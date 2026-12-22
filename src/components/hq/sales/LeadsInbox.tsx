@@ -40,6 +40,7 @@ const KIND_FIELDS: Record<string, string[]> = {
   kits: ["organisation", "role", "phone", "email", "city", "students", "schoolId"],
   studio: ["organisation", "role", "phone", "email", "city", "schoolId"],
   partner: ["organisation", "role", "phone", "email", "city"],
+  waitlist: ["phone", "email", "city"],
   contact: ["organisation", "role", "phone", "email", "city", "schoolId"],
 };
 const LABELS: Record<string, Record<string, string>> = {
@@ -61,11 +62,12 @@ const experienceOf = (lead: BaseRecord, app?: Application) => (app ? app.experie
 
 const PACKAGE_VALUES = (getCollection("schools")!.fields.find((f) => f.key === "interestedIn")?.options ?? []).map((o) => o.value);
 
-type KindTab = "all" | "workshop" | "kits" | "studio" | "partner" | "contact" | "trainer";
+type KindTab = "all" | "workshop" | "kits" | "waitlist" | "studio" | "partner" | "contact" | "trainer";
 const TAB_LABELS: Record<KindTab, string> = {
   all: "All",
   workshop: "Workshops",
   kits: "Bulk kits",
+  waitlist: "Waitlist",
   studio: "Studio",
   partner: "Partners",
   contact: "Contact",

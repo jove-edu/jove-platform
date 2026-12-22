@@ -3,7 +3,7 @@ import { nextSequence, upsertRecord } from "@/lib/hq/records";
 import { apiError, clientIp, rateLimit } from "@/lib/hq/api";
 import { StoreReadOnlyError } from "@/lib/store";
 import { getPublicProducts } from "@/lib/public-data";
-import { shippingFor } from "@/lib/shop";
+import { CHECKOUT_LIVE, shippingFor } from "@/lib/shop";
 
 /**
  * Online store checkout → HQ "Shop Orders" (data/orders.json).
@@ -11,6 +11,7 @@ import { shippingFor } from "@/lib/shop";
  * POST { customerName, phone, email, address, city, pincode, items: [{ slug, qty }], notes, website(honeypot) }
  */
 export async function POST(req: Request) {
+  if (!CHECKOUT_LIVE) return NextResponse.json({ error: "Our kits are not on sale yet. Please join the waitlist on the kit's page." }, { status: 403 });
   const ip = clientIp(req);
   if (!rateLimit(`order:${ip}`, 5, 10 * 60 * 1000)) {
     return NextResponse.json({ error: "Too many orders from this network — please try again shortly." }, { status: 429 });

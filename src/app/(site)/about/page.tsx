@@ -99,7 +99,7 @@ const commitments = [
   },
   {
     icon: BatteryCharging,
-    title: "Low-voltage, child-safe kits",
+    title: "Low-voltage kits",
     body: "Every kit runs on low-voltage battery packs or USB power, with age-graded parts and tools, and lists its parts so they can be counted in and out of class.",
   },
   {

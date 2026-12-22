@@ -9,6 +9,7 @@ import { Logo } from "@/components/brand/Logo";
 import { Button } from "@/components/ui/Button";
 import { mainNav, site } from "@/lib/site";
 import { cn, pad2 } from "@/lib/utils";
+import { CHECKOUT_LIVE } from "@/lib/shop";
 import { useCart } from "./CartProvider";
 
 export function Navbar() {
@@ -68,12 +69,12 @@ export function Navbar() {
           </ul>
 
           <div className="flex items-center gap-2">
-            <Link href="/cart" className="relative rounded-full p-2.5 text-graphite transition-colors hover:bg-graphite/5" aria-label={`Cart (${count} items)`}>
+            {CHECKOUT_LIVE && (<Link href="/cart" className="relative rounded-full p-2.5 text-graphite transition-colors hover:bg-graphite/5" aria-label={`Cart (${count} items)`}>
               <ShoppingBag className="size-5" strokeWidth={1.6} />
               {count > 0 && (
                 <span className="absolute -right-0.5 -top-0.5 grid size-5 place-items-center rounded-full bg-graphite font-mono text-[10px] font-semibold text-paper">{count}</span>
               )}
-            </Link>
+            </Link>)}
             <Button href="/contact" size="sm" arrow className="hidden h-10 px-4 sm:inline-flex">
               Get a Quote
             </Button>

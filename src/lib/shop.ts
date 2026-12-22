@@ -1,4 +1,10 @@
 /** Shop rules shared by the cart UI and the order API. */
+/**
+ * Online ordering. Off by default: kit pages then take waitlist sign-ups, and the cart and order API are closed.
+ * A founder turns it on by setting NEXT_PUBLIC_CHECKOUT_LIVE=true in Vercel and redeploying, only once BIS is settled.
+ */
+export const CHECKOUT_LIVE = process.env.NEXT_PUBLIC_CHECKOUT_LIVE === "true";
+
 export const SHIPPING_FLAT = 99;
 export const FREE_SHIPPING_ABOVE = 2499;
 export const CART_STORAGE_KEY = "jove-cart-v1";

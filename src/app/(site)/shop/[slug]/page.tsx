@@ -16,7 +16,7 @@ import { TrustStrip } from "@/components/site/shop/TrustStrip";
 import { BULK_DISCOUNT_PCT, BULK_MIN_KITS, bandForKit, kitById, labsFor, splitGrades, toList, toNumber, toShopProduct } from "@/components/site/shop/catalog";
 import { gradeBands, type GradeBandId } from "@/lib/content/business";
 import { getPublicProducts } from "@/lib/public-data";
-import { FREE_SHIPPING_ABOVE, SHIPPING_FLAT, dispatchWindow, isMadeToOrder } from "@/lib/shop";
+import { CHECKOUT_LIVE, FREE_SHIPPING_ABOVE, SHIPPING_FLAT, dispatchWindow, isMadeToOrder } from "@/lib/shop";
 import { site } from "@/lib/site";
 import { formatINR } from "@/lib/utils";
 import { LabArt } from "@/components/site/LabArt";
@@ -129,7 +129,7 @@ export default async function ProductPage({ params }: Params) {
             url,
             priceCurrency: "INR",
             price: product.price.toFixed(2),
-            availability: !product.available ? "https://schema.org/OutOfStock" : isMadeToOrder(product.stock) ? "https://schema.org/MadeToOrder" : "https://schema.org/InStock",
+            availability: !CHECKOUT_LIVE || !product.available ? "https://schema.org/OutOfStock" : isMadeToOrder(product.stock) ? "https://schema.org/MadeToOrder" : "https://schema.org/InStock",
             itemCondition: "https://schema.org/NewCondition",
             seller: { "@type": "Organization", name: site.name },
             shippingDetails: {
@@ -174,7 +174,7 @@ export default async function ProductPage({ params }: Params) {
 
           <div className="mt-8 grid gap-12 lg:grid-cols-12 lg:gap-14">
             <Reveal className="lg:col-span-7" y={32}>
-              <ProductGallery images={gallery} name={product.name} outOfStock={!product.available} tag={gradeLine ? gradeLine.replace(/^Grades\s*/i, "Gr ") : undefined} />
+              <ProductGallery images={gallery} name={product.name} outOfStock={CHECKOUT_LIVE && !product.available} tag={gradeLine ? gradeLine.replace(/^Grades\s*/i, "Gr ") : undefined} />
             </Reveal>
 
             <div className="lg:col-span-5">
@@ -194,7 +194,7 @@ export default async function ProductPage({ params }: Params) {
                   )}
                   <div className="mt-6 flex flex-wrap items-end justify-between gap-3 border-y border-dashed border-graphite/20 py-5">
                     <Price price={product.price} compareAt={product.compareAt} size="lg" />
-                    <span className="annot pb-1 text-blueprint">Incl. GST · {product.price >= FREE_SHIPPING_ABOVE ? "free shipping" : `+ ${formatINR(SHIPPING_FLAT)} shipping below ${formatINR(FREE_SHIPPING_ABOVE)}`}</span>
+                    <span className="annot pb-1 text-blueprint">Incl. GST{!CHECKOUT_LIVE ? " · planned price" : <> · {product.price >= FREE_SHIPPING_ABOVE ? "free shipping" : `+ ${formatINR(SHIPPING_FLAT)} shipping below ${formatINR(FREE_SHIPPING_ABOVE)}`}</>}</span>
                   </div>
                   {product.short && <p className="mt-6 text-lg font-semibold leading-snug tracking-[-0.01em] text-graphite">{product.short}</p>}
                   {description && <p className="mt-3 leading-relaxed text-charcoal">{description}</p>}
@@ -207,8 +207,8 @@ export default async function ProductPage({ params }: Params) {
                 <Reveal delay={0.24}>
                   <ul className="mt-6 grid gap-3 text-sm text-charcoal sm:grid-cols-2">
                     {[
-                      { icon: Truck, text: `${formatINR(SHIPPING_FLAT)} shipping · free above ${formatINR(FREE_SHIPPING_ABOVE)}` },
-                      { icon: PackageCheck, text: `${isMadeToOrder(product.stock) ? "Made to order · dispatched" : "Dispatched"} in ${dispatchWindow(product.stock)}` },
+                      ...(CHECKOUT_LIVE ? [{ icon: Truck, text: `${formatINR(SHIPPING_FLAT)} shipping · free above ${formatINR(FREE_SHIPPING_ABOVE)}` },
+                      { icon: PackageCheck, text: `${isMadeToOrder(product.stock) ? "Made to order · dispatched" : "Dispatched"} in ${dispatchWindow(product.stock)}` }] : []),
                       { icon: RotateCcw, text: "7-day replacement if defective" },
                       { icon: FlaskConical, text: pairedLabs.length ? `Free online lab: ${pairedLabs[0].title}` : "Free JOVE Virtual Labs online" },
                     ].map(({ icon: Icon, text }) => (

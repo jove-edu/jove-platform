@@ -12,7 +12,7 @@ import { TrustStrip } from "@/components/site/shop/TrustStrip";
 import { toShopProduct } from "@/components/site/shop/catalog";
 import { JsonLd } from "@/components/site/shop/JsonLd";
 import { getPublicProducts } from "@/lib/public-data";
-import { FREE_SHIPPING_ABOVE } from "@/lib/shop";
+import { CHECKOUT_LIVE, FREE_SHIPPING_ABOVE } from "@/lib/shop";
 import { site } from "@/lib/site";
 import { formatINR } from "@/lib/utils";
 
@@ -20,7 +20,7 @@ export const revalidate = 86400;
 
 export const metadata: Metadata = {
   title: "Robotics & AI Kits — Shop",
-  description: `Robotics and AI kits for Grades 1–10, designed by the JOVE team. Every kit pairs with a free Virtual Lab. Prices include GST · free shipping above ${formatINR(FREE_SHIPPING_ABOVE)}.`,
+  description: `Robotics and AI kits for Grades 1–10, designed by the JOVE team. Every kit pairs with a free Virtual Lab. Prices include GST. ${CHECKOUT_LIVE ? `Free shipping above ${formatINR(FREE_SHIPPING_ABOVE)}.` : "Not on sale yet: join the waitlist."}`,
   alternates: { canonical: "/shop" },
   openGraph: {
     title: `Robotics & AI Kits | ${site.name}`,

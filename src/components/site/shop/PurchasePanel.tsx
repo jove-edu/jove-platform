@@ -6,16 +6,22 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowRight, BellRing, Zap } from "lucide-react";
 import { Button, buttonClass } from "@/components/ui/Button";
 import { useCart } from "@/components/site/CartProvider";
-import { FREE_SHIPPING_ABOVE, dispatchWindow, isMadeToOrder } from "@/lib/shop";
+import { CHECKOUT_LIVE, FREE_SHIPPING_ABOVE, dispatchWindow, isMadeToOrder } from "@/lib/shop";
 import { cn, formatINR } from "@/lib/utils";
 import { AddToCartButton } from "./AddToCartButton";
 import { QtyStepper } from "./QtyStepper";
+import { WaitlistForm } from "./WaitlistForm";
 import type { ShopProduct } from "./catalog";
 
 const MAX_QTY = 20;
 
-/** Quantity, Add to cart and Buy now for a product page — plus a sticky mobile buy bar once the panel scrolls away. */
+/** The buy panel, or the waitlist form while online ordering is off. */
 export function PurchasePanel({ product }: { product: ShopProduct }) {
+  return CHECKOUT_LIVE ? <BuyPanel product={product} /> : <WaitlistForm kitName={product.name} />;
+}
+
+/** Quantity, Add to cart and Buy now for a product page — plus a sticky mobile buy bar once the panel scrolls away. */
+function BuyPanel({ product }: { product: ShopProduct }) {
   const router = useRouter();
   const reduce = useReducedMotion();
   const { add, ready, lines, subtotal } = useCart();

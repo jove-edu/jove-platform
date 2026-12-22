@@ -10,7 +10,7 @@ import { cleanApplication } from "@/lib/content/careers";
  * POST { kind, name, phone, email, organisation, role, city, teachers, kits, gradeBands[], package, preferredDate, message, page, quote (kits and teachers from the estimator), application (careers form), website(honeypot) }
  * kind "workshop" is a school enquiry (kits and teacher training since Nov 2026; the value is kept so old leads still match).
  */
-const KINDS = ["workshop", "trainer", "contact", "kits", "studio", "partner"];
+const KINDS = ["workshop", "trainer", "contact", "kits", "studio", "partner", "waitlist"];
 
 export async function POST(req: Request) {
   const ip = clientIp(req);

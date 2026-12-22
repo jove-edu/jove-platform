@@ -44,13 +44,14 @@ export function firstName(name: unknown) {
   return first;
 }
 
-type IntroKind = "workshop" | "trainer" | "contact" | "kits" | "studio" | "partner" | "school";
+type IntroKind = "workshop" | "trainer" | "contact" | "kits" | "waitlist" | "studio" | "partner" | "school";
 
 const TOPIC: Record<IntroKind, string> = {
   workshop: "Robotics & AI kits and teacher training",
   trainer: "joining JOVE as a trainer",
   contact: "JOVE",
   kits: "JOVE robotics kits for your students",
+  waitlist: "the JOVE kit waitlist",
   studio: "media and film services from our in-house studio, FrameMind AI Studio",
   partner: "partnering with JOVE",
   school: "Robotics & AI kits and teacher training",
@@ -70,6 +71,8 @@ export function introMessage({ kind, name, organisation, sender, applyingFor }: 
       return `${hello} ${me} Thank you for applying to join JOVE as a trainer. We'd love to know more about your experience with robotics, coding or teaching. Could we set up a short call this week?`;
     case "kits":
       return `${hello} ${me} Thank you for your enquiry about JOVE robotics kits${org ? ` for ${org}` : ""}. I can share kit options by grade, bulk school pricing and delivery timelines. When would be a good time for a quick call?`;
+    case "waitlist":
+      return `${hello} ${me} Thank you for joining our kit waitlist. We will message you as soon as the kit goes on sale. May I ask which class your child is in, so I can check it is the right kit?`;
     case "studio":
       return `${hello} ${me} Thank you for your interest in ${TOPIC.studio}${org ? ` for ${org}` : ""}. I'd love to understand what you have in mind — reels, an admissions film or monthly social media — and share a plan. When can we talk?`;
     case "partner":

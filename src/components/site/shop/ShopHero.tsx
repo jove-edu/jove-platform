@@ -2,7 +2,7 @@ import Image from "next/image";
 import { ConstructionCircle, CornerMarks, Crosshair, DimensionLine, GridBackdrop, SectionLabel } from "@/components/brand/Blueprint";
 import { Button } from "@/components/ui/Button";
 import { Reveal, RevealLines } from "@/components/site/Reveal";
-import { FREE_SHIPPING_ABOVE } from "@/lib/shop";
+import { CHECKOUT_LIVE, FREE_SHIPPING_ABOVE } from "@/lib/shop";
 import { formatINR } from "@/lib/utils";
 import { Parallax } from "./Parallax";
 
@@ -12,7 +12,7 @@ export function ShopHero({ kitCount, minPrice, maxPrice, labCount }: { kitCount:
     ["Kits", <span key="k" className="font-mono">{String(kitCount).padStart(2, "0")}</span>],
     ["Grades", "1 – 10 · Ages 6–16"],
     ["Price", minPrice === maxPrice ? `${formatINR(minPrice)} incl. GST` : `${formatINR(minPrice)} – ${formatINR(maxPrice)} · incl. GST`],
-    ["Shipping", `Free above ${formatINR(FREE_SHIPPING_ABOVE)}`],
+    CHECKOUT_LIVE ? ["Shipping", `Free above ${formatINR(FREE_SHIPPING_ABOVE)}`] : ["On sale", "Not yet · join the waitlist"],
     ["Free labs", `${labCount} online journeys paired with the kits`],
   ];
 

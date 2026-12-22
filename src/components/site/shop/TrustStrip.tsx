@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 const ITEMS = [
   {
     icon: ShieldCheck,
-    title: "Child-safe, low-voltage",
+    title: "Low-voltage",
     body: "Every kit runs on AA cells or USB power — low-voltage DC only. No mains electricity, ever, and solder-free builds for the younger grades.",
   },
   {

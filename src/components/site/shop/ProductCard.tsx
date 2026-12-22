@@ -6,6 +6,7 @@ import { CornerMarks } from "@/components/brand/Blueprint";
 import { buttonClass } from "@/components/ui/Button";
 import { labs } from "@/lib/content/labs";
 import { cn } from "@/lib/utils";
+import { CHECKOUT_LIVE } from "@/lib/shop";
 import { AddToCartButton } from "./AddToCartButton";
 import { Price } from "./Price";
 import { ProductImage } from "./ProductImage";
@@ -77,10 +78,14 @@ export function ProductCard({ product, index, compact }: { product: ShopProduct;
             <Price price={product.price} compareAt={product.compareAt} size={compact ? "sm" : "md"} />
             <span className="annot shrink-0 pb-1 text-blueprint">Incl. GST</span>
           </div>
-          {lowStock && <p className="annot mt-2 text-warn">Only {product.stock} left</p>}
+          {CHECKOUT_LIVE && lowStock && <p className="annot mt-2 text-warn">Only {product.stock} left</p>}
           {/* Buttons sit above the stretched title link */}
           <div className="relative z-10 mt-4 flex gap-2">
-            {product.available ? (
+            {!CHECKOUT_LIVE ? (
+              <Link href={`${href}#waitlist`} className={buttonClass("primary", compact ? "sm" : "md", cn("flex-1", compact && "h-10"))}>
+                Join the waitlist
+              </Link>
+            ) : product.available ? (
               <AddToCartButton product={product} size={compact ? "sm" : "md"} className={cn("flex-1", compact && "h-10")} />
             ) : (
               <button type="button" disabled className={buttonClass("secondary", compact ? "sm" : "md", cn("flex-1", compact && "h-10"))}>

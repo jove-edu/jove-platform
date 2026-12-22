@@ -226,7 +226,7 @@ export const collections: CollectionDef[] = [
     read: OPS_MEDIA,
     write: OPS,
     fields: [
-      { key: "kind", label: "Type", type: "select", options: opts(["workshop", "School enquiry"], ["trainer", "Trainer application"], ["contact", "General contact"], ["kits", "Bulk kit enquiry"], ["studio", "Studio / media enquiry"], ["partner", "Partnership"]), table: true, width: "third" },
+      { key: "kind", label: "Type", type: "select", options: opts(["workshop", "School enquiry"], ["trainer", "Trainer application"], ["contact", "General contact"], ["kits", "Bulk kit enquiry"], ["waitlist", "Kit waitlist"], ["studio", "Studio / media enquiry"], ["partner", "Partnership"]), table: true, width: "third" },
       { key: "status", label: "Status", type: "select", options: opts(["new", "New"], ["in-progress", "In progress"], ["converted", "Converted"], ["closed", "Closed"], ["spam", "Spam"]), default: "new", table: true, width: "third" },
       { key: "name", label: "Name", type: "text", required: true, table: true, width: "third" },
       { key: "organisation", label: "School / organisation", type: "text", table: true, width: "half" },

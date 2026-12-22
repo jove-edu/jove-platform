@@ -457,7 +457,7 @@ const KITS: Kit[] = [
     mrp: 599,
     schoolPrice: 539,
     image: "/images/kits/kit-spark.webp",
-    highlights: ["Zero soldering, child-safe", "Learn circuits by playing", "8-page illustrated activity book", "Free 3D bench build: Robot Buddy"],
+    highlights: ["No soldering", "Learn circuits by playing", "8-page illustrated activity book", "Free 3D bench build: Robot Buddy"],
     inTheBox: ["Die-cut cardboard robot sheet", "Battery holder with switch + 2 AA cells", "4 LEDs, buzzer, mini motor + fan", "Crocodile-clip wires & copper tape", "Stickers & googly eyes", "Activity booklet"],
     weightGrams: 280,
     aaCells: 2,

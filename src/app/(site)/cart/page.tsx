@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import { redirect } from "next/navigation";
 import { CartView } from "@/components/site/shop/CartView";
 import { toShopProduct } from "@/components/site/shop/catalog";
 import { getPublicProducts } from "@/lib/public-data";
+import { CHECKOUT_LIVE } from "@/lib/shop";
 
 export const revalidate = 86400;
 
@@ -14,6 +16,7 @@ export const metadata: Metadata = {
 
 /** Server wrapper: passes the live catalog so the client cart re-prices lines exactly like the order API. */
 export default async function CartPage() {
+  if (!CHECKOUT_LIVE) redirect("/shop");
   const catalog = (await getPublicProducts()).map(toShopProduct);
   return <CartView catalog={catalog} />;
 }

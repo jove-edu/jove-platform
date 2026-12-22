@@ -3,23 +3,24 @@ import { Plus } from "lucide-react";
 import { SectionLabel } from "@/components/brand/Blueprint";
 import { Reveal, RevealLines } from "@/components/site/Reveal";
 import { kits } from "@/lib/content/business";
-import { FREE_SHIPPING_ABOVE, SHIPPING_FLAT } from "@/lib/shop";
+import { CHECKOUT_LIVE, FREE_SHIPPING_ABOVE, SHIPPING_FLAT } from "@/lib/shop";
 import { formatINR } from "@/lib/utils";
 import { BULK_DISCOUNT_PCT, BULK_MIN_KITS } from "./catalog";
 
 /** Plain-text Q&A (also used for the FAQPage JSON-LD on /shop). */
 export const shopFaqs: { q: string; a: string }[] = [
+  ...(CHECKOUT_LIVE ? [] : [{ q: "Can I order a kit now?", a: "Not yet. Join the waitlist on the kit's page and we'll contact you when it goes on sale. You pay nothing now and you don't have to buy." }]),
   {
     q: "How much is shipping?",
     a: `A flat ${formatINR(SHIPPING_FLAT)} on orders below ${formatINR(FREE_SHIPPING_ABOVE)}. Orders of ${formatINR(FREE_SHIPPING_ABOVE)} or more ship free.`,
   },
-  {
+  ...(CHECKOUT_LIVE ? [{
     q: "When will my order ship?",
     a: "Kits in stock are dispatched within 2–4 working days of confirming your order and payment; kits marked “Made to order” are assembled for you and dispatched within 5–7 working days. We share the tracking details either way. Delivery time after dispatch depends on your PIN code.",
-  },
+  }] : []),
   {
     q: "How do I pay?",
-    a: "Place your order here — no card details needed. We'll call or WhatsApp you within 24 hours to confirm it and share a secure UPI / payment link. If a kit has an online payment link, you'll also see a 'Pay now' button right after ordering.",
+    a: !CHECKOUT_LIVE ? "Nothing to pay now. When the kits go on sale, we'll show the payment options before you order." : "Place your order here — no card details needed. We'll call or WhatsApp you within 24 hours to confirm it and share a secure UPI / payment link. If a kit has an online payment link, you'll also see a 'Pay now' button right after ordering.",
   },
   {
     q: "What if something arrives damaged or doesn't work?",
