@@ -35,7 +35,7 @@ import { cn, formatINR } from "@/lib/utils";
 import { ProductCard } from "./ProductCard";
 import { ProductImage } from "./ProductImage";
 import { QtyStepper } from "./QtyStepper";
-import { labsFor, splitGrades, type ShopProduct } from "./catalog";
+import { labsFor, splitGrades, type ShopProduct } from "./product";
 import { LabArt } from "@/components/site/LabArt";
 
 /* ──────────────────────────────────────────────────────────────────────────

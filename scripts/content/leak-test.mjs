@@ -51,6 +51,18 @@ for (const f of files) {
   }
 }
 
+// School prices are given on request: no page outside HQ may load a script that holds them.
+if (!custom) {
+  const chunks = path.join(ROOT, ".next/static/chunks");
+  const priced = walk(chunks, (n) => n.endsWith(".js")).filter((f) => /schoolPrice\\?["']?:/.test(fs.readFileSync(f, "utf8"))).map((f) => path.basename(f));
+  const app = path.join(ROOT, ".next/server/app");
+  for (const f of walk(app, (n) => n.endsWith(".html"))) {
+    if (path.relative(app, f).startsWith("hq")) continue;
+    const html = fs.readFileSync(f, "utf8");
+    for (const name of priced) if (html.includes(name)) problems.push(`${path.relative(ROOT, f)}: loads the school prices (${name})`);
+  }
+}
+
 if (problems.length) {
   console.error(`✗ Leak test failed, ${problems.length} problem(s):\n${[...new Set(problems)].slice(0, 25).map((p) => `  ${p}`).join("\n")}`);
   process.exit(1);

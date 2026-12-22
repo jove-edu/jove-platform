@@ -4,18 +4,26 @@ import { useEffect, useRef } from "react";
 import { Award } from "lucide-react";
 import { GridBackdrop, SectionLabel } from "@/components/brand/Blueprint";
 import { Reveal, RevealLines } from "@/components/site/Reveal";
-import { kits, teacherTraining, trainingRules } from "@/lib/content/business";
 
-const STEPS = [
+/** Comes in as a prop, so the browser never loads the price module. */
+export interface HowItWorksFacts {
+  kitNames: string;
+  minimumKits: number;
+  minimumTeachers: number;
+  hours: number;
+}
+
+const stepsFor = (f: HowItWorksFacts) => [
   { title: "Talk to us", detail: "We visit or call, see your classes or lab, and suggest the kits for the grades you want.", who: "Principal · coordinator" },
-  { title: "Choose your kits", detail: `${kits.map((k) => k.name.replace(/^JOVE\s+/, "").replace(/\s+Kit$/, "")).join(", ")}: in class sets. You get a written quote.`, who: `From ${trainingRules.minimumKits} kits` },
+  { title: "Choose your kits", detail: `${f.kitNames}: in class sets. You get a written quote.`, who: `From ${f.minimumKits} kits` },
   { title: "Kits arrive", detail: "Delivered to your campus, counted and checked, with a printed build guide in every kit.", who: "JOVE team" },
-  { title: "Teachers trained", detail: `${teacherTraining.hours} hours on your campus: every teacher builds the projects and learns how to run them in class. Filmed by our studio.`, who: `From ${teacherTraining.minimumTeachers} teachers` },
+  { title: "Teachers trained", detail: `${f.hours} hours on your campus: every teacher builds the projects and learns how to run them in class. Filmed by our studio.`, who: `From ${f.minimumTeachers} teachers` },
   { title: "Classes begin", detail: "Your teachers teach with the lesson plans, and rehearse or project each build on the free 3D bench.", who: "Your teachers · your students" },
 ];
 
 /** How working with JOVE goes: horizontal (pinned) on large screens with motion; a vertical list everywhere else. */
-export function HowItWorks() {
+export function HowItWorks({ facts }: { facts: HowItWorksFacts }) {
+  const steps = stepsFor(facts);
   const scope = useRef<HTMLElement>(null);
   const pinRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLOListElement>(null);
@@ -72,7 +80,7 @@ export function HowItWorks() {
         <dl className="mt-6 grid grid-cols-3 gap-4 border-t border-paper/15 pt-5 font-mono text-paper">
           <div>
             <dt className="annot text-paper/65">Training</dt>
-            <dd className="mt-1 text-sm">{teacherTraining.hours} hours</dd>
+            <dd className="mt-1 text-sm">{facts.hours} hours</dd>
           </div>
           <div>
             <dt className="annot text-paper/65">Kits</dt>
@@ -103,7 +111,7 @@ export function HowItWorks() {
           <span aria-hidden className="absolute inset-x-0 top-[100px] h-px bg-paper/20" />
           <span ref={progressRef} aria-hidden className="absolute inset-x-0 top-[100px] h-px origin-left bg-paper" />
           <ol ref={trackRef} className="relative flex w-max pl-[max(3rem,calc((100vw-1440px)/2+5rem))] pr-[20vw] will-change-transform xl:pl-[max(5rem,calc((100vw-1440px)/2+5rem))]">
-            {STEPS.map((s, i) => (
+            {steps.map((s, i) => (
               <li key={s.title} data-stop className="relative w-[300px] shrink-0 pr-10 xl:w-[330px]">
                 <div className="flex h-16 items-end gap-3">
                   <span className="font-mono text-[2.6rem] font-medium leading-none tracking-[-0.04em] tabular-nums">{String(i + 1).padStart(2, "0")}</span>
@@ -139,7 +147,7 @@ export function HowItWorks() {
 
         {/* vertical list (mobile, tablet, reduced motion) */}
         <ol className="container-bp relative mt-14 lg:motion-safe:hidden">
-          {STEPS.map((s, i) => (
+          {steps.map((s, i) => (
             <Reveal as="li" key={s.title} delay={Math.min(i, 3) * 0.05} className="relative grid grid-cols-[1.5rem_1fr] gap-x-4 pb-9 sm:grid-cols-[1.5rem_6rem_1fr] sm:gap-x-6">
               <span aria-hidden className="absolute bottom-0 left-[11.5px] top-7 w-px bg-paper/20" />
               <span aria-hidden className="relative z-10 mt-1 grid size-6 place-items-center rounded-full border border-paper/60 bg-graphite">

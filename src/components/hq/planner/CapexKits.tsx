@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo } from "react";
+import { trainingRules } from "@/lib/content/business";
 import { EmptyState, Panel } from "@/components/hq/ui";
 import { Badge } from "@/components/ui/Badge";
 import type { PriceBook } from "@/lib/pricebook/types";
@@ -219,7 +220,7 @@ export function KitEconomics({ s, update, book }: { s: Scenario; update: Update;
         </table>
       </div>
       <p className="mt-3 text-xs text-blueprint">
-        Margins exclude packaging labour, shipping, payment-gateway fees and returns. The bulk school price is the MRP less {book.schoolDiscountPercent}% and applies from 30 kits.
+        Margins exclude packaging labour, shipping, payment-gateway fees and returns. School prices are set in Prices &amp; Costs and apply from {trainingRules.minimumKits} kits.
       </p>
     </Section>
   );

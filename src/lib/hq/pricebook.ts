@@ -26,7 +26,7 @@ export function startingBook(): PriceBook {
     version: 1,
     kitGstPercent: 18,
     schoolDiscountPercent,
-    kits: Object.fromEntries(kits.map((k): [KitId, KitBook] => [k.id, { bom: [], pricing: { mode: "fixed", mrp: k.mrp, targetMarginPercent: 50, rounding: "99" } }])) as Record<KitId, KitBook>,
+    kits: Object.fromEntries(kits.map((k): [KitId, KitBook] => [k.id, { bom: [], pricing: { mode: "fixed", mrp: k.mrp, targetMarginPercent: 50, rounding: "99", schoolPrice: 0 } }])) as Record<KitId, KitBook>,
     bands: Object.fromEntries(gradeBands.map((b) => [b.id, { day: b.pricePerStudent, quarter: b.quarterPricePerStudent, year: b.yearPricePerStudent }])) as PriceBook["bands"],
     rules: {
       minimumStudents: joveDayRules.minimumStudents,
@@ -139,6 +139,7 @@ export function cleanBook(input: unknown, base: PriceBook, strict = false): Pric
               mrp: num(p.mrp, b.pricing.mrp, 0, 1_000_000),
               targetMarginPercent: num(p.targetMarginPercent, b.pricing.targetMarginPercent, 0, 95, 1),
               rounding: ROUNDINGS.includes(p.rounding as Rounding) ? (p.rounding as Rounding) : b.pricing.rounding,
+              schoolPrice: num(p.schoolPrice, b.pricing.schoolPrice, 0, 1_000_000),
             },
           },
         ];
@@ -196,6 +197,8 @@ export function cleanBook(input: unknown, base: PriceBook, strict = false): Pric
       const kb = book.kits[k.id];
       if (kb.pricing.mode === "fixed" && kb.pricing.mrp <= 0) issues.push(`${k.name}: type a price above ₹0, or let the price follow the cost.`);
       if (kb.pricing.mode === "margin" && !kb.bom.some((l) => l.qty * l.unitCost > 0)) issues.push(`${k.name}: add the parts and what they cost before letting the price follow the cost.`);
+      const f = kitFigures(kb, book.kitGstPercent, book.schoolDiscountPercent);
+      if (f.schoolPrice > f.mrp) issues.push(`${k.name}: the school price cannot be higher than the MRP.`);
     }
     for (const b of gradeBands) {
       const p = book.bands[b.id];

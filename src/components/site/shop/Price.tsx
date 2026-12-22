@@ -1,5 +1,5 @@
 import { cn, formatINR } from "@/lib/utils";
-import { savingsPct } from "./catalog";
+import { savingsPct } from "./product";
 
 const SIZES = {
   sm: { now: "text-lg", was: "text-xs", save: "text-[10px] px-1.5" },

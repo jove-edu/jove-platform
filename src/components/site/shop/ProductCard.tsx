@@ -10,7 +10,7 @@ import { CHECKOUT_LIVE } from "@/lib/shop";
 import { AddToCartButton } from "./AddToCartButton";
 import { Price } from "./Price";
 import { ProductImage } from "./ProductImage";
-import { splitGrades, type ShopProduct } from "./catalog";
+import { splitGrades, type ShopProduct } from "./product";
 
 /** Catalog card: image, grades, name, short, price (+ compare-at), add to cart & details. */
 export function ProductCard({ product, index, compact }: { product: ShopProduct; index?: number; compact?: boolean }) {

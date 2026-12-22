@@ -72,7 +72,7 @@ export function AddOnsTab({ draft, book, update }: TabProps) {
                 <td className={cn(TD, "py-3 text-right text-xs text-blueprint")}>No price of its own</td>
                 <td className={cn(TD, "py-3")}>
                   <span className="tabular font-mono text-sm font-semibold text-graphite">{book.schoolDiscountPercent}% off MRP</span>
-                  <span className="block text-[11px] leading-4 text-blueprint">Follows the school bulk discount on the Kits tab.</span>
+                  <span className="block text-[11px] leading-4 text-blueprint">Follows the standard discount on the Kits tab.</span>
                 </td>
               </tr>
             ))}

@@ -35,6 +35,8 @@ export interface KitPricing {
   /** gross margin wanted on the price before GST, in percent, used when mode is "margin" */
   targetMarginPercent: number;
   rounding: Rounding;
+  /** what a school pays per kit in bulk, GST included; 0 = the MRP less schoolDiscountPercent */
+  schoolPrice: number;
 }
 
 export interface KitBook {
@@ -147,7 +149,7 @@ export interface PriceBook {
   version: 1;
   /** GST inside a kit's MRP, in percent */
   kitGstPercent: number;
-  /** a school buying kits in bulk pays the MRP less this, in percent */
+  /** off the MRP, in percent: for take-home kits, and for schools on a kit with no school price of its own */
   schoolDiscountPercent: number;
   kits: Record<KitId, KitBook>;
   bands: Record<GradeBandId, BandPrices>;

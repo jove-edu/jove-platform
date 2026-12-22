@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { cn } from "@/lib/utils";
-import { isLocalImage } from "./catalog";
+import { isLocalImage } from "./product";
 
 /**
  * Product image that fills its (relative) parent.

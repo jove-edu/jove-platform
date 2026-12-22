@@ -18,7 +18,7 @@
 import { Fragment, type CSSProperties, type ReactNode } from "react";
 import Image from "next/image";
 import { Award, Check, FileText, Globe, Mail, Phone, User, Users, Wrench, type LucideIcon } from "lucide-react";
-import { addOns, gradeBands, joveDayRules, kits, offers, schoolDiscountPercent, teacherTraining, trainingFilm, trainingRules, type GradeBand } from "@/lib/content/business";
+import { addOns, gradeBands, joveDayRules, kits, offers, schoolSavingPercent, teacherTraining, trainingFilm, trainingRules, type GradeBand } from "@/lib/content/business";
 import { site } from "@/lib/site";
 import { cn, formatINR, formatNumber, pad2 } from "@/lib/utils";
 import { Wordmark } from "../PrintBits";
@@ -479,7 +479,7 @@ function InsideKits() {
   const cols = "grid-cols-[31mm_1fr_25mm_42mm]";
   const rules = [
     { figure: formatNumber(trainingRules.minimumKits), head: "kits for the school price", note: "in one order; MRP below that" },
-    { figure: `${schoolDiscountPercent}%`, head: "off MRP", note: "the school price, GST included" },
+    { figure: `${schoolSavingPercent}%`, head: "or more off MRP", note: "the school price, GST included" },
     { figure: formatNumber(teacherTraining.minimumTeachers), head: "teachers per training", note: "the smallest group" },
   ];
   return (

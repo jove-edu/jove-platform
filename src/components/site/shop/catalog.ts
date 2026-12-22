@@ -1,9 +1,10 @@
 /**
- * Store helpers shared by the shop pages (server) and the cart / catalog UI (client).
- * Pure functions only — no server-only imports, so this module is safe on both sides.
+ * Store helpers for the server (shop pages and the order API). Client components import from ./product instead:
+ * this file loads business.ts, which holds the school prices.
  */
+import "server-only";
 import { gradeBands, kits, type GradeBand, type GradeBandId, type Kit, type KitId } from "@/lib/content/business";
-import { labs, type LabMeta } from "@/lib/content/labs";
+import { KIT_LABS, type ShopProduct } from "./product";
 
 /** Structural shape of a catalog row (matches PublicProduct from lib/public-data). */
 export interface ProductLike {
@@ -26,25 +27,6 @@ export interface ProductLike {
   weightGrams?: number | string;
 }
 
-/** Serializable product passed to client components. */
-export interface ShopProduct {
-  id: string;
-  slug: string;
-  name: string;
-  category: string;
-  kitId?: KitId;
-  price: number;
-  compareAt?: number;
-  stock?: number;
-  status: string;
-  available: boolean;
-  grades?: string;
-  image?: string;
-  short?: string;
-  bands: GradeBandId[];
-  labSlugs: string[];
-}
-
 /** Minimal catalog row the cart uses to re-price lines exactly like the order API. */
 export interface CartCatalogItem {
   slug: string;
@@ -55,14 +37,6 @@ export interface CartCatalogItem {
   kitId?: KitId;
 }
 
-/** Which free Virtual Labs each kit pairs with. */
-export const KIT_LABS: Record<KitId, string[]> = {
-  spark: ["robot-buddy"],
-  explorer: ["first-led"],
-  builder: ["blink"],
-  innovator: ["blink"],
-};
-
 /** Inclusive grade range covered by each band (used to match free-text grades on HQ products). */
 export const BAND_RANGES: Record<GradeBandId, [number, number]> = {
   "g1-2": [1, 2],
@@ -71,9 +45,6 @@ export const BAND_RANGES: Record<GradeBandId, [number, number]> = {
   "g9-10": [9, 10],
 };
 
-/** Bulk school pricing rule (mirrors addOns "take-home-kits" in business.ts). */
-export const BULK_MIN_KITS = 30;
-export const BULK_DISCOUNT_PCT = 10;
 
 export function asKitId(v: unknown): KitId | undefined {
   return kits.some((k) => k.id === v) ? (v as KitId) : undefined;
@@ -101,11 +72,6 @@ export function bandsFor(p: { kitId?: string; grades?: string }): GradeBandId[] 
   });
 }
 
-export function labsFor(kitId: KitId | undefined): LabMeta[] {
-  if (!kitId) return [];
-  return KIT_LABS[kitId].map((slug) => labs.find((l) => l.slug === slug)).filter((l): l is LabMeta => !!l);
-}
-
 export function toNumber(v: unknown): number | undefined {
   if (v === null || v === undefined || v === "") return undefined;
   const n = Number(v);
@@ -117,12 +83,6 @@ export function toList(v: unknown): string[] {
   if (Array.isArray(v)) return v.map((x) => String(x).trim()).filter(Boolean);
   if (typeof v === "string") return v.split(/[\n,]/).map((x) => x.trim()).filter(Boolean);
   return [];
-}
-
-/** Percentage saved vs the compare-at price, or null when there is no real saving. */
-export function savingsPct(price: number, compareAt?: number): number | null {
-  if (!compareAt || compareAt <= price || price <= 0) return null;
-  return Math.round(((compareAt - price) / compareAt) * 100);
 }
 
 export function isAvailable(status: string) {
@@ -155,14 +115,4 @@ export function toShopProduct(p: ProductLike): ShopProduct {
 export function toCartCatalogItem(p: ProductLike): CartCatalogItem {
   const s = toShopProduct(p);
   return { slug: s.slug, name: s.name, price: s.price, status: s.status, image: s.image, kitId: s.kitId };
-}
-
-/** "Grades 1–2 · Ages 6–8" → ["Grades 1–2", "Ages 6–8"] */
-export function splitGrades(grades?: string): string[] {
-  return (grades || "").split("·").map((s) => s.trim()).filter(Boolean);
-}
-
-/** Only same-origin paths go through next/image; anything else renders as a plain <img>. */
-export function isLocalImage(src?: string): src is string {
-  return !!src && src.startsWith("/") && !src.startsWith("//");
 }

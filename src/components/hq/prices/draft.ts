@@ -27,6 +27,8 @@ export interface DraftKit {
   mrp: string;
   targetMarginPercent: string;
   rounding: Rounding;
+  /** empty: the MRP less the school bulk discount */
+  schoolPrice: string;
 }
 export interface DraftCostLine {
   id: string;
@@ -123,6 +125,7 @@ export function toDraft(book: PriceBook): Draft {
             mrp: show(k.pricing.mrp),
             targetMarginPercent: show(k.pricing.targetMarginPercent),
             rounding: k.pricing.rounding,
+            schoolPrice: k.pricing.schoolPrice > 0 ? show(k.pricing.schoolPrice) : "",
           },
         ];
       }),
@@ -174,7 +177,7 @@ export function toBook(d: Draft): PriceBook {
             bom: k.bom
               .filter((l) => !blankPart(l))
               .map((l) => ({ id: l.id, item: tidy(l.item, 140), qty: within(l.qty, 0, 9999, 2), unitCost: within(l.unitCost, 0, 1_000_000, 2), vendorHint: tidy(l.vendorHint, 180) })),
-            pricing: { mode: k.mode, mrp: within(k.mrp, 0, 1_000_000), targetMarginPercent: within(k.targetMarginPercent, 0, 95, 1), rounding: k.rounding },
+            pricing: { mode: k.mode, mrp: within(k.mrp, 0, 1_000_000), targetMarginPercent: within(k.targetMarginPercent, 0, 95, 1), rounding: k.rounding, schoolPrice: within(k.schoolPrice, 0, 1_000_000) },
           },
         ];
       }),
@@ -279,6 +282,8 @@ export function findIssues(d: Draft, book: PriceBook): Issue[] {
     });
     if (dk.mode === "fixed" && bk.pricing.mrp <= 0) add("kits", `${k.name}: type a price above ₹0, or let the price follow the cost.`, k.id);
     if (dk.mode === "margin" && bomCostExact(bk.bom) <= 0) add("kits", `${k.name}: add the parts and what they cost before letting the price follow the cost.`, k.id);
+    const f = kitFigures(bk, book.kitGstPercent, book.schoolDiscountPercent);
+    if (f.mrp > 0 && f.schoolPrice > f.mrp) add("kits", `${k.name}: the school price cannot be higher than the MRP.`, k.id);
     if (dk.mode === "margin" && toNumber(dk.targetMarginPercent) > 95) add("kits", `${k.name}: the margin can be 95% at most.`, k.id);
   }
 

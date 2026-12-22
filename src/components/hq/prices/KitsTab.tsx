@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 import { ArrowRight, TriangleAlert } from "lucide-react";
-import { kits, schoolDiscountPercent as discountToday, type Kit, type KitId } from "@/lib/content/business";
+import { kits, schoolDiscountPercent as discountToday, trainingRules, type Kit, type KitId } from "@/lib/content/business";
 import { bomCostExact, kitFigures, priceForMargin, type KitFigures, type Margin } from "@/lib/pricebook/math";
 import type { PriceBook, Rounding } from "@/lib/pricebook/types";
 import { EmptyState, Panel } from "@/components/hq/ui";
@@ -94,7 +94,7 @@ export function KitsTab({ draft, book, saved, update, active, onActive }: TabPro
         priced={priced}
         known={hasPrice(dk.mode, f.mrp, priced)}
         gst={book.kitGstPercent}
-        discount={book.schoolDiscountPercent}
+        discount={book.kits[kit.id].pricing.schoolPrice > 0 ? null : book.schoolDiscountPercent}
         target={dk.mode === "margin" ? target : null}
         unsaved={was.mrp !== f.mrp || was.schoolPrice !== f.schoolPrice}
       />
@@ -109,8 +109,8 @@ export function KitsTab({ draft, book, saved, update, active, onActive }: TabPro
             <NumBox kind="percent" value={draft.kitGstPercent} onChange={(v) => update((d) => ({ ...d, kitGstPercent: v }))} invalid={toNumber(draft.kitGstPercent) > 40} />
           </Labeled>
           <Labeled
-            label="School bulk discount"
-            {...todayNote(book.schoolDiscountPercent !== discountToday, `${discountToday}% off the MRP`, "A school buying 30 or more kits pays the MRP less this. Also used for take-home kits.")}
+            label="Standard discount"
+            {...todayNote(book.schoolDiscountPercent !== discountToday, `${discountToday}% off the MRP`, "For take-home kits, and for schools on any kit that has no school price typed.")}
             className="max-w-xs"
           >
             <NumBox kind="percent" value={draft.schoolDiscountPercent} onChange={(v) => update((d) => ({ ...d, schoolDiscountPercent: v }))} invalid={toNumber(draft.schoolDiscountPercent) > 90} />
@@ -141,7 +141,8 @@ function Figures({
   /** false while the kit has no price that can be shown */
   known: boolean;
   gst: number;
-  discount: number;
+  /** null when the kit has a school price of its own */
+  discount: number | null;
   /** the margin asked for, while the price follows the cost */
   target: number | null;
   /** true while the prices shown are not saved yet */
@@ -150,7 +151,7 @@ function Figures({
   const moves = known && (f.mrp !== kit.mrp || f.schoolPrice !== kit.schoolPrice);
   const rows: FigureRowProps[] = [
     { label: "MRP", sub: "Website and shop, GST included", price: f.mrp, m: f.atMrp, priced, known, strong: true, note: target !== null && priced ? `you asked for ${target}%` : undefined },
-    { label: "School bulk price", sub: `MRP less ${discount}%, for 30 or more kits`, price: f.schoolPrice, m: f.atSchool, priced, known },
+    { label: "School bulk price", sub: discount === null ? `For ${trainingRules.minimumKits} or more kits, GST included` : `MRP less ${discount}%, for ${trainingRules.minimumKits} or more kits`, price: f.schoolPrice, m: f.atSchool, priced, known },
   ];
   return (
     <section aria-label={`What the ${kit.name} costs and earns`} className="z-20 overflow-hidden rounded-[var(--radius-md)] border border-graphite/30 bg-paper shadow-[var(--shadow-paper)] md:sticky md:top-16">
@@ -342,6 +343,13 @@ function PricingPanel({ kit, dk, f, exact, gst, target, setKit }: { kit: Kit; dk
           )}
         </ModeCard>
       </div>
+      <Labeled
+        label="School price per kit, GST included"
+        note={dk.schoolPrice.trim() && toNumber(dk.schoolPrice) > 0 ? (priced ? `At this price the margin is ${f.atSchool.marginPct}% (${formatINR(f.atSchool.margin)} a kit).` : undefined) : `Empty: schools pay ${formatINR(f.schoolPrice)}, the MRP less the standard discount.`}
+        className="mt-5 max-w-[20rem]"
+      >
+        <NumBox kind="money" value={dk.schoolPrice} onChange={(v) => setKit((k) => ({ ...k, schoolPrice: v }))} invalid={f.schoolPrice > f.mrp} />
+      </Labeled>
     </Panel>
   );
 }

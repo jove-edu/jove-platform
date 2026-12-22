@@ -5,11 +5,11 @@ import { Plus } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { GridBackdrop, SectionLabel } from "@/components/brand/Blueprint";
 import { RevealLines } from "@/components/site/Reveal";
-import { faqs } from "@/lib/content/business";
 import { cn } from "@/lib/utils";
 
 /** Accessible accordion (button + aria-expanded + labelled region) with smooth height. */
-export function Faq() {
+/** The questions come in as a prop, so the browser never loads the price module. */
+export function Faq({ faqs }: { faqs: { q: string; a: string }[] }) {
   const [open, setOpen] = useState<number | null>(0);
   const base = useId();
 

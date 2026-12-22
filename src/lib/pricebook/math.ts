@@ -61,7 +61,7 @@ export interface KitFigures {
 export function kitFigures(kit: KitBook, gstPercent: number, schoolDiscountPercent: number): KitFigures {
   const exact = bomCostExact(kit.bom);
   const mrp = kit.pricing.mode === "margin" ? priceForMargin(exact, kit.pricing.targetMarginPercent, gstPercent, kit.pricing.rounding) : Math.round(kit.pricing.mrp);
-  const schoolPrice = Math.round(mrp * (1 - schoolDiscountPercent / 100));
+  const schoolPrice = kit.pricing.schoolPrice > 0 ? Math.round(kit.pricing.schoolPrice) : Math.round(mrp * (1 - schoolDiscountPercent / 100));
   return { cost: Math.round(exact), mrp, schoolPrice, atMrp: marginAt(exact, mrp, gstPercent), atSchool: marginAt(exact, schoolPrice, gstPercent) };
 }
 

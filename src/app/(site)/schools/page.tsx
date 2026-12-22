@@ -14,7 +14,7 @@ import { JsonLd } from "@/components/site/kits/parts";
 import { BringProvide } from "@/components/site/programs/BringProvide";
 import { PaymentTerms } from "@/components/site/programs/PaymentTerms";
 import { SectionHeading } from "@/components/site/programs/SectionHeading";
-import { faqs, joveDayRules, teacherTraining, trainingRules } from "@/lib/content/business";
+import { faqs, joveDayRules, kits, teacherTraining, trainingRules } from "@/lib/content/business";
 import { frameworkOf, kitPages, topicOf } from "@/lib/kits";
 import { getPublishedTestimonials } from "@/lib/public-data";
 
@@ -37,7 +37,14 @@ export default async function SchoolsPage() {
       <JsonLd data={{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }} />
       <Hero />
       <div id="after-hero" />
-      <HowItWorks />
+      <HowItWorks
+        facts={{
+          kitNames: kits.map((k) => k.name.replace(/^JOVE\s+/, "").replace(/\s+Kit$/, "")).join(", "),
+          minimumKits: trainingRules.minimumKits,
+          minimumTeachers: teacherTraining.minimumTeachers,
+          hours: teacherTraining.hours,
+        }}
+      />
 
       <section id="curriculum" aria-labelledby="map-title" className="relative scroll-mt-20 overflow-hidden py-20 sm:py-28">
         <GridBackdrop />
@@ -142,7 +149,7 @@ export default async function SchoolsPage() {
 
       <Founders />
       <Testimonials items={testimonials} />
-      <Faq />
+      <Faq faqs={faqs.map(({ q, a }) => ({ q, a }))} />
       <Booking />
     </>
   );

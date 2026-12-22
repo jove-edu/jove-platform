@@ -357,11 +357,11 @@ const ADD_ONS: (Omit<AddOn, "price"> & { priceKind?: "from" | "discount" })[] = 
   { id: "film-admissions", name: "Admissions / Commercial Film", priceValue: 45000, unit: "project", detail: "1-day shoot, 2-minute school film + 3 reels, drone shots, colour grade.", owner: "FrameMind AI Studio" },
   { id: "film-premium", name: "Premium Brand Film", priceValue: 95000, unit: "project", detail: "2-day shoot, 5-minute documentary-style film, interviews, 6 reels, drone, licensed music.", owner: "FrameMind AI Studio" },
   { id: "teacher-training", name: "Teacher Training & Certification", priceValue: 1499, unit: "teacher", detail: "4-hour hands-on robotics & AI training with JOVE certificate (min. 10 teachers).", owner: "JOVE" },
-  { id: "take-home-kits", name: "Take-home Kits for Students", priceValue: 0, unit: "kit", detail: "Each student takes their own kit home — bulk school price on any JOVE kit.", owner: "JOVE", priceKind: "discount" },
+  { id: "take-home-kits", name: "Take-home Kits for Students", priceValue: 0, unit: "kit", detail: "Each student takes their own kit home — at a discount on any JOVE kit.", owner: "JOVE", priceKind: "discount" },
   { id: "lab-setup", name: "Robotics & AI Lab Setup (turnkey)", priceValue: 350000, unit: "project", detail: "Design, furniture layout, kits, tools, curriculum and teacher training for a permanent campus lab (ATL-style).", owner: "JOVE", priceKind: "from" },
 ];
 
-/** A school buying kits in bulk pays the MRP less this, in percent. */
+/** Off the MRP, in percent: for take-home kits, and for schools on a kit with no school price of its own. */
 export const schoolDiscountPercent = pick(live.schoolDiscountPercent, 10);
 
 export const addOns: AddOn[] = ADD_ONS.map(({ priceKind, ...a }) => {
@@ -531,6 +531,9 @@ export const kits: Kit[] = KITS.map((k) => {
   return { ...k, mrp: pick(saved?.mrp, k.mrp), schoolPrice: pick(saved?.schoolPrice, k.schoolPrice) };
 });
 
+/** The smallest saving a school gets on any kit, in whole percent. */
+export const schoolSavingPercent = Math.floor(Math.min(...kits.map((k) => (1 - k.schoolPrice / k.mrp) * 100)) + 1e-9);
+
 const schoolPrices = () => range(kits.map((k) => k.schoolPrice));
 const labSetup = addOns.find((a) => a.id === "lab-setup");
 
@@ -557,7 +560,7 @@ export const offers: Offer[] = [
     tag: "Kits only",
     name: "Kits for schools",
     headline: "JOVE kits in class sets, at the school price.",
-    priceNote: `${schoolPrices()} per kit (incl. GST) · from ${trainingRules.minimumKits} kits · ${schoolDiscountPercent}% off MRP`,
+    priceNote: `${schoolPrices()} per kit (incl. GST) · from ${trainingRules.minimumKits} kits`,
     includes: ["Jugnu, Jugaad, Yantra and Drishti AI kits for Class 1–10", "A printed build guide in every kit", "Lesson plans for teachers", "The free 3D practice bench"],
     idealFor: "Schools whose teachers already run hands-on science or ATL sessions.",
   },

@@ -10,7 +10,7 @@ import { cn, formatINR } from "@/lib/utils";
 import { AddToCartButton } from "./AddToCartButton";
 import { QtyStepper } from "./QtyStepper";
 import { WaitlistForm } from "./WaitlistForm";
-import type { ShopProduct } from "./catalog";
+import type { ShopProduct } from "./product";
 
 const MAX_QTY = 20;
 
