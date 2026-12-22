@@ -29,7 +29,7 @@ export default async function AreaPage({ params }: { params: Promise<{ slug: str
   const a = areaBySlug(slug);
   if (!a) notFound();
 
-  const prices = kits.map((k) => k.schoolPrice);
+  const prices = kits.map((k) => k.mrp);
   const kitOf = (id: string) => kits.find((k) => gradeBands.find((b) => b.id === id)?.kitId === k.id);
   const others = AREAS.filter((x) => x.slug !== a.slug);
   const url = `${site.url}/areas/${a.slug}`;
@@ -43,7 +43,7 @@ export default async function AreaPage({ params }: { params: Promise<{ slug: str
       provider: { "@type": "EducationalOrganization", name: site.name, url: site.url },
       areaServed: { "@type": "AdministrativeArea", name: `${a.title}, ${BASE.state}` },
       audience: { "@type": "EducationalAudience", educationalRole: "school" },
-      offers: { "@type": "AggregateOffer", priceCurrency: "INR", lowPrice: Math.min(...prices), highPrice: Math.max(...prices), description: "Per kit, school price, GST included" },
+      offers: { "@type": "AggregateOffer", priceCurrency: "INR", lowPrice: Math.min(...prices), highPrice: Math.max(...prices), description: "Per kit, MRP, GST included" },
     },
     {
       "@context": "https://schema.org",
@@ -77,8 +77,8 @@ export default async function AreaPage({ params }: { params: Promise<{ slug: str
               <h1 className="mt-5 text-[clamp(2.2rem,5.2vw,4.4rem)] font-bold leading-[1] tracking-[-0.03em] text-graphite">Robotics &amp; AI kits and teacher training for schools in {a.name}</h1>
               <p className="mt-6 max-w-2xl text-base leading-relaxed text-charcoal sm:text-lg">{a.intro}</p>
               <div className="mt-8 flex flex-wrap gap-3">
-                <Button href="/packages#quote" size="lg" arrow>
-                  Build an estimate
+                <Button href="/schools#book" size="lg" arrow>
+                  Request a quote
                 </Button>
                 <Button href="/contact" variant="secondary" size="lg">
                   Talk to us
@@ -117,8 +117,8 @@ export default async function AreaPage({ params }: { params: Promise<{ slug: str
             <p className="mt-4 text-[15px] leading-relaxed text-charcoal">
               With Kits + Teacher Training, the {trainingFilm.name.charAt(0).toLowerCase() + trainingFilm.name.slice(1)} is included: a short film and photos for the school.
             </p>
-            <Link href="/programs" className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-graphite underline underline-offset-4">
-              The kits and lessons, grade by grade <ArrowRight className="size-4" aria-hidden />
+            <Link href="/schools" className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-graphite underline underline-offset-4">
+              What each class builds and learns <ArrowRight className="size-4" aria-hidden />
             </Link>
           </div>
           <ul className="grid gap-4 sm:grid-cols-2 lg:col-span-7">
@@ -144,12 +144,12 @@ export default async function AreaPage({ params }: { params: Promise<{ slug: str
           </div>
           <div className="space-y-4 text-[15px] leading-relaxed text-charcoal lg:col-span-7">
             <p>
-              Kits are priced per kit at the school price: from <strong className="text-graphite">{formatINR(Math.min(...prices))}</strong> to{" "}
-              <strong className="text-graphite">{formatINR(Math.max(...prices))}</strong>, GST included, from {trainingRules.minimumKits} kits. Teacher training is {teacherTraining.price} plus GST, from {teacherTraining.minimumTeachers} teachers.
+              One kit is <strong className="text-graphite">{formatINR(Math.min(...prices))}</strong> to{" "}
+              <strong className="text-graphite">{formatINR(Math.max(...prices))}</strong> at MRP, GST included, depending on the class. Class sets, from {trainingRules.minimumKits} kits, are quoted for your school. Teacher training is {teacherTraining.price} plus GST, from {teacherTraining.minimumTeachers} teachers.
             </p>
             <p>Delivery and travel for {a.title} are worked out for your town and written into your quote, so the full amount is clear before you confirm.</p>
-            <Button href="/packages#quote" variant="secondary" size="md" arrow>
-              Work out your estimate
+            <Button href="/schools#book" variant="secondary" size="md" arrow>
+              Request a quote
             </Button>
           </div>
         </div>
@@ -191,7 +191,7 @@ export default async function AreaPage({ params }: { params: Promise<{ slug: str
         </div>
       </section>
 
-      <CTASection title={[`Bring JOVE`, `to your school in ${a.name}.`]} primary={{ label: "Request a proposal", href: "/packages#estimate" }} secondary={{ label: "Talk to us", href: "/contact" }} />
+      <CTASection title={[`Bring JOVE`, `to your school in ${a.name}.`]} primary={{ label: "Request a proposal", href: "/schools#book" }} secondary={{ label: "Talk to us", href: "/contact" }} />
     </>
   );
 }

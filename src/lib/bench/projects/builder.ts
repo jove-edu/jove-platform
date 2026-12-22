@@ -22,7 +22,7 @@ void loop() {              // runs forever
 export const blinkProject: BenchProject = {
   id: "blink",
   title: "Blink: your first Arduino program",
-  audience: "Grades 6–8 · Builder Kit",
+  audience: "Grades 6–8",
   kit: "Builder",
   summary: "Wire an LED to pin 13 of the Arduino Uno, upload Blink, then change the code and watch the timing change.",
   public: true,
@@ -113,7 +113,7 @@ void loop() {
 export const avoiderProject: BenchProject = {
   id: "obstacle-avoider",
   title: "Obstacle-avoiding Car",
-  audience: "Grades 6–8 · Builder Kit",
+  audience: "Grades 6–8",
   kit: "Builder",
   summary: "Arduino Uno, L293D shield, ultrasonic sensor on a servo: a car that sees a wall, stops, looks both ways and turns.",
   behaviour: "avoider",

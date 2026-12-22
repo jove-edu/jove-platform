@@ -3,7 +3,7 @@ import { ArrowUpRight, Mail, Phone } from "lucide-react";
 import { InstagramIcon as Instagram, LinkedinIcon as Linkedin, YoutubeIcon as Youtube } from "@/components/brand/SocialIcons";
 import { Logo } from "@/components/brand/Logo";
 import { AnnotationStack, DimensionLine } from "@/components/brand/Blueprint";
-import { footerNav, site } from "@/lib/site";
+import { footerNav, prefetchFor, site } from "@/lib/site";
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -51,11 +51,11 @@ export function Footer() {
           <div className="grid grid-cols-2 gap-10 sm:grid-cols-3 lg:col-span-7">
             {footerNav.map((col) => (
               <div key={col.title}>
-                <h3 className="annot mb-5 text-paper/45">{col.title}</h3>
+                <h3 className="annot mb-5 text-paper/65">{col.title}</h3>
                 <ul className="space-y-3">
                   {col.items.map((item) => (
                     <li key={item.href}>
-                      <Link href={item.href} className="text-sm text-paper/80 transition-colors hover:text-paper">
+                      <Link href={item.href} prefetch={prefetchFor(item.href)} className="text-sm text-paper/80 transition-colors hover:text-paper">
                         {item.label}
                       </Link>
                     </li>
@@ -68,8 +68,8 @@ export function Footer() {
 
         <DimensionLine label="Journey of Visionation & Excellence" className="mt-20 text-paper/30" />
 
-        <div className="mt-8 flex flex-col gap-6 text-xs text-paper/50 md:flex-row md:items-end md:justify-between">
-          <AnnotationStack items={site.pillars} className="text-paper/45" />
+        <div className="mt-8 flex flex-col gap-6 text-xs text-paper/65 md:flex-row md:items-end md:justify-between">
+          <AnnotationStack items={site.pillars} className="text-paper/65" />
           <div className="flex flex-col gap-2 md:items-end">
             <p>
               Media partner:{" "}
@@ -80,7 +80,7 @@ export function Footer() {
             <p>
               © {year} {site.legalName}. All rights reserved.
             </p>
-            <Link href="/hq" className="inline-flex items-center gap-1 text-paper/40 transition-colors hover:text-paper">
+            <Link href="/hq" prefetch={false} className="inline-flex items-center gap-1 text-paper/65 transition-colors hover:text-paper">
               Team HQ <ArrowUpRight className="size-3" />
             </Link>
           </div>

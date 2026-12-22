@@ -26,7 +26,7 @@ if (label === "Right")
 export const panTiltProject: BenchProject = {
   id: "ai-pan-tilt",
   title: "AI Vision Pan-Tilt",
-  audience: "Grades 9–12 · Innovator Kit",
+  audience: "Grades 9–12",
   kit: "Innovator",
   summary: "An ESP32 moves two servos; a model trained in the browser tells it Left, Right or Centre. Wire it, then play the model.",
   behaviour: "pantilt",

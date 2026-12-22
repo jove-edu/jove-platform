@@ -19,7 +19,7 @@ export function Price({ price, compareAt, size = "md", light, className }: { pri
       </span>
       {pct !== null && compareAt && (
         <>
-          <s className={cn("tabular", s.was, light ? "text-paper/50" : "text-blueprint")}>
+          <s className={cn("tabular", s.was, light ? "text-paper/65" : "text-blueprint")}>
             <span className="sr-only">Was </span>
             {formatINR(compareAt)}
           </s>

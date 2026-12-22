@@ -95,7 +95,7 @@ export const AREAS: Area[] = [
     reach: "day",
     towns: ["Koppal", "Kushtagi", "Yelburga", "Kukanoor", "Gangavathi", "Karatagi", "Kanakagiri"],
     intro:
-      "Koppal district borders Bagalkot, and towns like Kushtagi are a short drive from Ilkal. Schools here get the same as any other: kits in class sets at the school price, and hands-on training that certifies your teachers to teach with them.",
+      "Koppal district borders Bagalkot, and towns like Kushtagi are a short drive from Ilkal. Schools here get the same as any other: kits in class sets, and hands-on training that certifies your teachers to teach with them.",
     plan:
       "For towns on the far side of the district, such as Gangavathi, the trainer allows extra time and agrees an early start with your coordinator. The kit list and the teachers' names are settled before the day.",
     faqs: [

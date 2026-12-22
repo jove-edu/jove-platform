@@ -1,7 +1,6 @@
 "use client";
 
 import { useId, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
 import { Plus } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { GridBackdrop, SectionLabel } from "@/components/brand/Blueprint";
@@ -20,7 +19,7 @@ export function Faq() {
       <div className="container-bp relative grid gap-12 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-4">
           <div className="lg:sticky lg:top-28">
-            <SectionLabel index="10" light>
+            <SectionLabel light>
               FAQ
             </SectionLabel>
             <h2 id="faq-title" className="mt-5 text-[clamp(2rem,1.2rem+3vw,3.5rem)] font-bold leading-[1.02] tracking-[-0.03em]">
@@ -46,11 +45,11 @@ export function Faq() {
                       id={btn}
                       type="button"
                       aria-expanded={isOpen}
-                      aria-controls={isOpen ? panel : undefined}
+                      aria-controls={panel}
                       onClick={() => setOpen(isOpen ? null : i)}
                       className="group flex w-full items-start gap-5 py-6 text-left focus-visible:outline-paper sm:gap-8"
                     >
-                      <span className="mt-1 font-mono text-xs tracking-[0.14em] text-paper/40">{String(i + 1).padStart(2, "0")}</span>
+                      <span className="mt-1 font-mono text-xs tracking-[0.14em] text-paper/65">{String(i + 1).padStart(2, "0")}</span>
                       <span className="flex-1 text-lg font-semibold leading-snug transition-colors group-hover:text-white sm:text-xl">{f.q}</span>
                       <span
                         aria-hidden
@@ -63,23 +62,18 @@ export function Faq() {
                       </span>
                     </button>
                   </h3>
-                  <AnimatePresence initial={false}>
-                    {isOpen && (
-                      <motion.div
-                        id={panel}
-                        role="region"
-                        aria-labelledby={btn}
-                        key="panel"
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-                        className="overflow-hidden"
-                      >
-                        <p className="max-w-2xl pb-7 pl-10 leading-relaxed text-paper/70 sm:pl-14">{f.a}</p>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
+                  {/* a grid row can animate from 0 to its natural height; `inert` keeps closed answers out of reach */}
+                  <div
+                    id={panel}
+                    role="region"
+                    aria-labelledby={btn}
+                    inert={!isOpen}
+                    className={cn("grid transition-[grid-template-rows,opacity,visibility] duration-450 ease-[var(--ease-out-expo)]", isOpen ? "visible grid-rows-[1fr] opacity-100" : "invisible grid-rows-[0fr] opacity-0")}
+                  >
+                    <div className="overflow-hidden">
+                      <p className="max-w-2xl pb-7 pl-10 leading-relaxed text-paper/70 sm:pl-14">{f.a}</p>
+                    </div>
+                  </div>
                 </li>
               );
             })}

@@ -201,7 +201,7 @@ function KitCard({ kit, parts, figures, cost, selected, onSelect }: { kit: Kit; 
         <Link href={`/hq/print/kit-stickers?kit=${kit.id}&from=kits`} className="inline-flex items-center gap-1.5 rounded px-2 py-1.5 text-xs font-semibold hover:bg-graphite/5">
           <Printer className="size-3.5" aria-hidden /> Box stickers
         </Link>
-        <a href={`/shop/${kitSlug(kit.id)}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 rounded px-2 py-1.5 text-xs font-semibold hover:bg-graphite/5">
+        <a href={`/kits/${kitSlug(kit.id)}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 rounded px-2 py-1.5 text-xs font-semibold hover:bg-graphite/5">
           <ExternalLink className="size-3.5" aria-hidden /> On site
         </a>
       </div>

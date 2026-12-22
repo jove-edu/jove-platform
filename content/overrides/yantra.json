@@ -1,6 +1,13 @@
 {
-  "sample": null,
+  "sample": "P01",
+  "tagline": "Real wiring, real code and the internet of things, on one ESP32.",
   "holdImages": null,
+  "holdPictures": {
+    "P02": "Shows four motors; the box has two",
+    "C02": "Shows a lamp head that is not in the box",
+    "C08": "Shows a clock module with a coin cell; neither is in the box",
+    "C09": "Shows a multi-servo arm and gripper; the box has one servo"
+  },
   "imageKind": {},
   "warnings": [
     "Not for children under 3 years: small parts."

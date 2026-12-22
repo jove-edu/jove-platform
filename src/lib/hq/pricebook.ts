@@ -2,7 +2,7 @@ import "server-only";
 import { store, StoreConflictError } from "@/lib/store";
 import { addOns, clubRules, gradeBands, joveDayRules, kits, mediaPack, schoolDiscountPercent, targets, trainingRules, type GradeBandId, type KitId } from "@/lib/content/business";
 import { fingerprint, kitFigures } from "@/lib/pricebook/math";
-import { RESERVED_COST_LINES, type BomLine, type CostLine, type CostLineType, type KitBook, type KitParts, type MoneyLine, type PriceBook, type PublicPrices, type RevenueStream, type Rounding } from "@/lib/pricebook/types";
+import { KIT_RANGE, RESERVED_COST_LINES, type BomLine, type CostLine, type CostLineType, type KitBook, type KitParts, type MoneyLine, type PriceBook, type PublicPrices, type RevenueStream, type Rounding } from "@/lib/pricebook/types";
 import { uid } from "@/lib/utils";
 import { listRecords, upsertMany, ValidationError } from "./records";
 import { OPS, OPS_TRAINER, type Role } from "./roles";
@@ -212,6 +212,7 @@ export function cleanBook(input: unknown, base: PriceBook, strict = false): Pric
 /** The prices customers pay, worked out from the book. This is the only part the website build reads. */
 export function publish(book: PriceBook): PublicPrices {
   const body = {
+    kitRange: KIT_RANGE,
     kits: Object.fromEntries(
       KIT_IDS.map((id) => {
         const f = kitFigures(book.kits[id], book.kitGstPercent, book.schoolDiscountPercent);
@@ -234,7 +235,10 @@ export function publish(book: PriceBook): PublicPrices {
 
 export async function readPriceBook(): Promise<{ book: PriceBook; sha?: string; exists: boolean }> {
   const { data, sha } = await store.readJSON<Partial<PriceBook> | null>(PRICEBOOK_PATH, null);
-  const book = cleanBook(data ?? {}, startingBook());
+  const start = startingBook();
+  const book = cleanBook(data ?? {}, start);
+  // prices saved for the kits this range replaced: open the book at the new starting prices, and keep the parts lists
+  if (obj(obj(data).published).kitRange !== KIT_RANGE) for (const id of KIT_IDS) book.kits[id].pricing = start.kits[id].pricing;
   if (data) {
     book.published = obj(data.published).stamp ? (data.published as PublicPrices) : undefined;
     book.updatedAt = typeof data.updatedAt === "string" ? data.updatedAt : undefined;

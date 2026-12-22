@@ -4,7 +4,7 @@
  "accent": "#6B4FA0",
  "grades": "Class 9–10",
  "ages": "14–16 years",
- "tagline": "See, hear and decide. 27 AI projects with a camera, a microphone and your own trained models.",
+ "tagline": "See, hear and decide: AI projects with a camera, a microphone and models students train themselves.",
  "outcomes": [
   "Scope a problem and collect a fair dataset",
   "Train and evaluate image, audio and landmark models",
@@ -103,7 +103,11 @@
    "periods": 2,
    "curriculum": "CBSE AI (417) + Class 9–10 Science: computer vision domain",
    "safety": "Collect images only of volunteers who agree. Delete datasets after the unit. Never upload classmates' faces publicly.",
-   "image": null,
+   "image": {
+    "src": "/images/projects/drishti/p01",
+    "kind": "ai-render",
+    "alt": "AI Vision Pan-Tilt Face Tracker, finished build"
+   },
    "seo": {
     "title": "AI Vision Pan-Tilt Face Tracker: Class 9–10 project",
     "meta": "Cameras that follow a speaker in a classroom or a video call. Build it with the JOVE Drishti AI kit for Class 9–10."
@@ -130,7 +134,11 @@
    "periods": 2,
    "curriculum": "CBSE AI (417) + Class 9–10 Science: data acquisition and modelling",
    "safety": "Collect images only of volunteers who agree. Delete datasets after the unit. Never upload classmates' faces publicly.",
-   "image": null,
+   "image": {
+    "src": "/images/projects/drishti/p02",
+    "kind": "ai-render",
+    "alt": "Helmet Check at the Gate, finished build"
+   },
    "seo": {
     "title": "Helmet Check at the Gate: Class 9–10 project",
     "meta": "Two-wheeler riders without helmets get badly hurt. Build it with the JOVE Drishti AI kit for Class 9–10."
@@ -156,12 +164,42 @@
    "periods": 2,
    "curriculum": "CBSE AI (417) + Class 9–10 Science: evaluation; Science: waste and environment",
    "safety": null,
-   "image": null,
+   "image": {
+    "src": "/images/projects/drishti/p03",
+    "kind": "ai-render",
+    "alt": "Smart Waste Sorter, finished build"
+   },
    "seo": {
     "title": "Smart Waste Sorter: Class 9–10 project",
     "meta": "Mixed waste can't be recycled. Build it with the JOVE Drishti AI kit for Class 9–10."
    },
-   "sample": false
+   "sample": true,
+   "full": {
+    "steps": [
+     "Train 3 classes: plastic, paper, organic (use the waste cards and real clean items).",
+     "Point the camera at a drop zone.",
+     "On a prediction, the servo turns the flap to the right bin.",
+     "Count items sorted on the OLED.",
+     "Test with 30 items."
+    ],
+    "logic": "angle = {'plastic':30, 'paper':90, 'organic':150}[label]\nservo.write(angle)",
+    "test": "Record correct and wrong sorts in a confusion matrix.",
+    "extend": "Add 'metal' as a fourth class.",
+    "quiz": [
+     [
+      "Which class is most confused? Why?",
+      "Answer from your matrix"
+     ],
+     [
+      "How can we improve it?",
+      "More varied training images"
+     ],
+     [
+      "Why does sorting help recycling?",
+      "Clean streams can be reused"
+     ]
+    ]
+   }
   },
   {
    "kit": "drishti",
@@ -182,7 +220,11 @@
    "periods": 2,
    "curriculum": "CBSE AI (417) + Class 9–10 Science: modelling; Science: life processes in plants",
    "safety": null,
-   "image": null,
+   "image": {
+    "src": "/images/projects/drishti/p04",
+    "kind": "ai-render",
+    "alt": "Leaf Disease Spotter, finished build"
+   },
    "seo": {
     "title": "Leaf Disease Spotter: Class 9–10 project",
     "meta": "Farmers lose crops when disease is spotted late. Build it with the JOVE Drishti AI kit for Class 9–10."
@@ -208,7 +250,11 @@
    "periods": 2,
    "curriculum": "CBSE AI (417) + Class 9–10 Science: computer vision; Science: human eye",
    "safety": "Collect images only of volunteers who agree. Delete datasets after the unit. Never upload classmates' faces publicly.",
-   "image": null,
+   "image": {
+    "src": "/images/projects/drishti/p05",
+    "kind": "ai-render",
+    "alt": "Drowsy-Driver Alert, finished build"
+   },
    "seo": {
     "title": "Drowsy-Driver Alert: Class 9–10 project",
     "meta": "Tired drivers cause highway crashes. Build it with the JOVE Drishti AI kit for Class 9–10."
@@ -233,7 +279,11 @@
    "periods": 2,
    "curriculum": "CBSE AI (417) + Class 9–10 Science: computer vision; Science: electricity",
    "safety": null,
-   "image": null,
+   "image": {
+    "src": "/images/projects/drishti/p06",
+    "kind": "ai-render",
+    "alt": "Gesture-Controlled Fan, finished build"
+   },
    "seo": {
     "title": "Gesture-Controlled Fan: Class 9–10 project",
     "meta": "Switching appliances without touching (hygiene, accessibility). Build it with the JOVE Drishti AI kit for Class 9–10."
@@ -258,7 +308,11 @@
    "periods": 2,
    "curriculum": "CBSE AI (417) + Class 9–10 Science: modelling and ethics",
    "safety": null,
-   "image": null,
+   "image": {
+    "src": "/images/projects/drishti/p07",
+    "kind": "ai-render",
+    "alt": "Sign-Language Letters, finished build"
+   },
    "seo": {
     "title": "Sign-Language Letters: Class 9–10 project",
     "meta": "Deaf people struggle to be understood by those who don't sign. Build it with the JOVE Drishti AI kit for Class 9–10."
@@ -285,7 +339,11 @@
    "periods": 2,
    "curriculum": "CBSE AI (417) + Class 9–10 Science: natural language processing; Science: sound",
    "safety": null,
-   "image": null,
+   "image": {
+    "src": "/images/projects/drishti/p08",
+    "kind": "ai-render",
+    "alt": "Voice-Command Room, finished build"
+   },
    "seo": {
     "title": "Voice-Command Room: Class 9–10 project",
     "meta": "Controlling devices by voice, in any language. Build it with the JOVE Drishti AI kit for Class 9–10."
@@ -311,7 +369,11 @@
    "periods": 2,
    "curriculum": "CBSE AI (417) + Class 9–10 Science: computer vision; Science: ecosystems",
    "safety": null,
-   "image": null,
+   "image": {
+    "src": "/images/projects/drishti/p09",
+    "kind": "ai-render",
+    "alt": "Farm Animal Intrusion Alert, finished build"
+   },
    "seo": {
     "title": "Farm Animal Intrusion Alert: Class 9–10 project",
     "meta": "Wild animals destroy crops at night. Build it with the JOVE Drishti AI kit for Class 9–10."
@@ -337,7 +399,11 @@
    "periods": 2,
    "curriculum": "CBSE AI (417) + Class 9–10 Science: problem scoping; Science: ripening",
    "safety": null,
-   "image": null,
+   "image": {
+    "src": "/images/projects/drishti/p10",
+    "kind": "ai-render",
+    "alt": "Fruit Ripeness Sorter, finished build"
+   },
    "seo": {
     "title": "Fruit Ripeness Sorter: Class 9–10 project",
     "meta": "Fruit sellers waste unripe or overripe fruit. Build it with the JOVE Drishti AI kit for Class 9–10."
@@ -363,7 +429,11 @@
    "periods": 2,
    "curriculum": "CBSE AI (417) + Class 9–10 Science: problem scoping and evaluation",
    "safety": null,
-   "image": null,
+   "image": {
+    "src": "/images/projects/drishti/p11",
+    "kind": "ai-render",
+    "alt": "Smart Traffic Signal, finished build"
+   },
    "seo": {
     "title": "Smart Traffic Signal: Class 9–10 project",
     "meta": "Junctions waste time with fixed timers. Build it with the JOVE Drishti AI kit for Class 9–10."
@@ -389,7 +459,11 @@
    "periods": 2,
    "curriculum": "CBSE AI (417) + Class 9–10 Science: statistics; Science: heat",
    "safety": null,
-   "image": null,
+   "image": {
+    "src": "/images/projects/drishti/p12",
+    "kind": "ai-render",
+    "alt": "Cold-Chain Spoilage Alert, finished build"
+   },
    "seo": {
     "title": "Cold-Chain Spoilage Alert: Class 9–10 project",
     "meta": "Vaccines and milk spoil if warm too long. Build it with the JOVE Drishti AI kit for Class 9–10."
@@ -415,7 +489,11 @@
    "periods": 2,
    "curriculum": "CBSE AI (417) + Class 9–10 Science: data; Science: sound",
    "safety": null,
-   "image": null,
+   "image": {
+    "src": "/images/projects/drishti/p13",
+    "kind": "ai-render",
+    "alt": "Classroom Clap and Noise Classifier, finished build"
+   },
    "seo": {
     "title": "Classroom Clap and Noise Classifier: Class 9–10 project",
     "meta": "Noisy classrooms make learning hard. Build it with the JOVE Drishti AI kit for Class 9–10."
@@ -440,7 +518,11 @@
    "periods": 2,
    "curriculum": "CBSE AI (417) + Class 9–10 Science: AI ethics; DPDP Act awareness",
    "safety": "Collect images only of volunteers who agree. Delete datasets after the unit. Never upload classmates' faces publicly.",
-   "image": null,
+   "image": {
+    "src": "/images/projects/drishti/p14",
+    "kind": "ai-render",
+    "alt": "Consent-First Attendance, finished build"
+   },
    "seo": {
     "title": "Consent-First Attendance: Class 9–10 project",
     "meta": "Roll call wastes 5 minutes every period. Build it with the JOVE Drishti AI kit for Class 9–10."
@@ -464,7 +546,11 @@
    "periods": 2,
    "curriculum": "CBSE AI (417) + Class 9–10 Science: AI ethics",
    "safety": null,
-   "image": null,
+   "image": {
+    "src": "/images/projects/drishti/p15",
+    "kind": "ai-render",
+    "alt": "Break-the-Model (Responsible AI), finished build"
+   },
    "seo": {
     "title": "Break-the-Model (Responsible AI): Class 9–10 project",
     "meta": "AI systems fail in ways that hurt people. Build it with the JOVE Drishti AI kit for Class 9–10."
@@ -511,7 +597,11 @@
    "periods": null,
    "curriculum": null,
    "safety": null,
-   "image": null,
+   "image": {
+    "src": "/images/projects/drishti/c02",
+    "kind": "ai-render",
+    "alt": "Pothole Spotter, finished build"
+   },
    "seo": {
     "title": "Pothole Spotter: Class 9–10 project",
     "meta": "Potholes cause accidents. Build it with the JOVE Drishti AI kit for Class 9–10."
@@ -535,7 +625,11 @@
    "periods": null,
    "curriculum": null,
    "safety": null,
-   "image": null,
+   "image": {
+    "src": "/images/projects/drishti/c03",
+    "kind": "ai-render",
+    "alt": "Exam-Hall Posture Coach, finished build"
+   },
    "seo": {
     "title": "Exam-Hall Posture Coach: Class 9–10 project",
     "meta": "Bad posture causes back pain. Build it with the JOVE Drishti AI kit for Class 9–10."
@@ -584,7 +678,11 @@
    "periods": null,
    "curriculum": null,
    "safety": null,
-   "image": null,
+   "image": {
+    "src": "/images/projects/drishti/c05",
+    "kind": "ai-render",
+    "alt": "Kannada/Hindi Voice Commands, finished build"
+   },
    "seo": {
     "title": "Kannada/Hindi Voice Commands: Class 9–10 project",
     "meta": "Voice tools that ignore Indian languages. Build it with the JOVE Drishti AI kit for Class 9–10."
@@ -608,7 +706,11 @@
    "periods": null,
    "curriculum": null,
    "safety": null,
-   "image": null,
+   "image": {
+    "src": "/images/projects/drishti/c06",
+    "kind": "ai-render",
+    "alt": "Cough Sound Detector, finished build"
+   },
    "seo": {
     "title": "Cough Sound Detector: Class 9–10 project",
     "meta": "Spotting illness in crowded rooms. Build it with the JOVE Drishti AI kit for Class 9–10."
@@ -632,7 +734,11 @@
    "periods": null,
    "curriculum": null,
    "safety": null,
-   "image": null,
+   "image": {
+    "src": "/images/projects/drishti/c07",
+    "kind": "ai-render",
+    "alt": "Library Book Finder, finished build"
+   },
    "seo": {
     "title": "Library Book Finder: Class 9–10 project",
     "meta": "Lost books on wrong shelves. Build it with the JOVE Drishti AI kit for Class 9–10."
@@ -655,7 +761,11 @@
    "periods": null,
    "curriculum": null,
    "safety": null,
-   "image": null,
+   "image": {
+    "src": "/images/projects/drishti/c08",
+    "kind": "ai-render",
+    "alt": "Lane Discipline Checker, finished build"
+   },
    "seo": {
     "title": "Lane Discipline Checker: Class 9–10 project",
     "meta": "Vehicles weaving across lanes. Build it with the JOVE Drishti AI kit for Class 9–10."
@@ -703,7 +813,11 @@
    "periods": null,
    "curriculum": null,
    "safety": null,
-   "image": null,
+   "image": {
+    "src": "/images/projects/drishti/c10",
+    "kind": "ai-render",
+    "alt": "Bird Counter, finished build"
+   },
    "seo": {
     "title": "Bird Counter: Class 9–10 project",
     "meta": "Tracking birds in the school garden. Build it with the JOVE Drishti AI kit for Class 9–10."
@@ -726,7 +840,11 @@
    "periods": null,
    "curriculum": null,
    "safety": null,
-   "image": null,
+   "image": {
+    "src": "/images/projects/drishti/c11",
+    "kind": "ai-render",
+    "alt": "Deepfake or Real?, finished build"
+   },
    "seo": {
     "title": "Deepfake or Real?: Class 9–10 project",
     "meta": "Fake images spread misinformation. Build it with the JOVE Drishti AI kit for Class 9–10."
@@ -749,7 +867,11 @@
    "periods": null,
    "curriculum": null,
    "safety": null,
-   "image": null,
+   "image": {
+    "src": "/images/projects/drishti/c12",
+    "kind": "ai-render",
+    "alt": "My Own AI Product, finished build"
+   },
    "seo": {
     "title": "My Own AI Product: Class 9–10 project",
     "meta": "A problem in my community. Build it with the JOVE Drishti AI kit for Class 9–10."

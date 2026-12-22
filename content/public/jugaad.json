@@ -4,7 +4,7 @@
  "accent": "#2E8B57",
  "grades": "Class 3–5",
  "ages": "8–11 years",
- "tagline": "Plug-in robotics and block coding. No soldering, no breadboard: 27 projects from 21 parts.",
+ "tagline": "Plug-in robotics and block coding. No soldering, no breadboard.",
  "outcomes": [
   "Write block code with loops, if–else and timers",
   "Use 6 kinds of sensors and 3 kinds of outputs",
@@ -106,7 +106,11 @@
    "periods": 2,
    "curriculum": "NCERT Our Wondrous World (EVS, Class 3–5): plants and animals responding to light",
    "safety": null,
-   "image": null,
+   "image": {
+    "src": "/images/projects/jugaad/p01",
+    "kind": "ai-render",
+    "alt": "Light-Seeking Robot Car, finished build"
+   },
    "seo": {
     "title": "Light-Seeking Robot Car: Class 3–5 project",
     "meta": "How do sunflowers and moths find light? Build it with the JOVE Jugaad kit for Class 3–5."
@@ -132,7 +136,11 @@
    "periods": 2,
    "curriculum": "NCERT Our Wondrous World (EVS, Class 3–5): plants, water and care of living things",
    "safety": null,
-   "image": null,
+   "image": {
+    "src": "/images/projects/jugaad/p02",
+    "kind": "ai-render",
+    "alt": "Thirsty Plant Alarm, finished build"
+   },
    "seo": {
     "title": "Thirsty Plant Alarm: Class 3–5 project",
     "meta": "Plants dry out when we forget to water them. Build it with the JOVE Jugaad kit for Class 3–5."
@@ -159,12 +167,42 @@
    "periods": 2,
    "curriculum": "NCERT Our Wondrous World (EVS, Class 3–5): saving electricity and resources",
    "safety": null,
-   "image": null,
+   "image": {
+    "src": "/images/projects/jugaad/p03",
+    "kind": "ai-render",
+    "alt": "Smart Street Light, finished build"
+   },
    "seo": {
     "title": "Smart Street Light: Class 3–5 project",
     "meta": "Street lights left on in the daytime waste electricity. Build it with the JOVE Jugaad kit for Class 3–5."
    },
-   "sample": false
+   "sample": true,
+   "full": {
+    "steps": [
+     "Build the street pole from the card sheet.",
+     "Plug the LDR into A0 and the LED module into D9–D11.",
+     "Upload the blocks.",
+     "Cover the LDR to make it 'night'.",
+     "Adjust the night level until it switches at dusk."
+    ],
+    "logic": "forever:\n  if light < night level → white (yellow) LED on\n  else → LED off",
+    "test": "Test it by the window at the end of the school day.",
+    "extend": "Add a 10-second delay so passing shadows don't switch it.",
+    "quiz": [
+     [
+      "When should a street light turn on?",
+      "When it gets dark"
+     ],
+     [
+      "What does the delay stop?",
+      "Flickering from shadows"
+     ],
+     [
+      "Why does this save money?",
+      "Lights only use power at night"
+     ]
+    ]
+   }
   },
   {
    "kit": "jugaad",
@@ -185,7 +223,11 @@
    "periods": 2,
    "curriculum": "NCERT Our Wondrous World (EVS, Class 3–5): how animals sense their surroundings (bats)",
    "safety": null,
-   "image": null,
+   "image": {
+    "src": "/images/projects/jugaad/p04",
+    "kind": "ai-render",
+    "alt": "Car Parking Sensor, finished build"
+   },
    "seo": {
     "title": "Car Parking Sensor: Class 3–5 project",
     "meta": "Cars bump into walls and people while reversing. Build it with the JOVE Jugaad kit for Class 3–5."
@@ -212,7 +254,11 @@
    "periods": 2,
    "curriculum": "NCERT Our Wondrous World (EVS, Class 3–5): transport and how things work",
    "safety": null,
-   "image": null,
+   "image": {
+    "src": "/images/projects/jugaad/p05",
+    "kind": "ai-render",
+    "alt": "Automatic Toll Gate, finished build"
+   },
    "seo": {
     "title": "Automatic Toll Gate: Class 3–5 project",
     "meta": "Long queues at toll and society gates. Build it with the JOVE Jugaad kit for Class 3–5."
@@ -240,7 +286,11 @@
    "periods": 2,
    "curriculum": "NCERT Our Wondrous World (EVS, Class 3–5): helpers in our community",
    "safety": null,
-   "image": null,
+   "image": {
+    "src": "/images/projects/jugaad/p06",
+    "kind": "ai-render",
+    "alt": "Hospital Delivery Bot, finished build"
+   },
    "seo": {
     "title": "Hospital Delivery Bot: Class 3–5 project",
     "meta": "Hospitals need to carry medicines along fixed paths. Build it with the JOVE Jugaad kit for Class 3–5."
@@ -267,7 +317,11 @@
    "periods": 2,
    "curriculum": "NCERT Our Wondrous World (EVS, Class 3–5): safety at home",
    "safety": "An adult stands by the table edge during every test.",
-   "image": null,
+   "image": {
+    "src": "/images/projects/jugaad/p07",
+    "kind": "ai-render",
+    "alt": "Stair-Edge Safety Robot, finished build"
+   },
    "seo": {
     "title": "Stair-Edge Safety Robot: Class 3–5 project",
     "meta": "Toddlers and elders can fall off stairs and edges. Build it with the JOVE Jugaad kit for Class 3–5."
@@ -294,7 +348,11 @@
    "periods": 2,
    "curriculum": "NCERT Our Wondrous World (EVS, Class 3–5): road safety",
    "safety": null,
-   "image": null,
+   "image": {
+    "src": "/images/projects/jugaad/p08",
+    "kind": "ai-render",
+    "alt": "Signal with Walk Button, finished build"
+   },
    "seo": {
     "title": "Signal with Walk Button: Class 3–5 project",
     "meta": "Busy roads are hard to cross. Build it with the JOVE Jugaad kit for Class 3–5."
@@ -321,7 +379,11 @@
    "periods": 2,
    "curriculum": "NCERT Our Wondrous World (EVS, Class 3–5): cleanliness and health",
    "safety": null,
-   "image": null,
+   "image": {
+    "src": "/images/projects/jugaad/p09",
+    "kind": "ai-render",
+    "alt": "Touch-Free Dustbin, finished build"
+   },
    "seo": {
     "title": "Touch-Free Dustbin: Class 3–5 project",
     "meta": "Touching dirty bin lids spreads germs. Build it with the JOVE Jugaad kit for Class 3–5."
@@ -373,7 +435,11 @@
    "periods": 2,
    "curriculum": "NCERT Our Wondrous World (EVS, Class 3–5): measurement in daily life",
    "safety": null,
-   "image": null,
+   "image": {
+    "src": "/images/projects/jugaad/p11",
+    "kind": "ai-render",
+    "alt": "Digital Measuring Tape, finished build"
+   },
    "seo": {
     "title": "Digital Measuring Tape: Class 3–5 project",
     "meta": "Measuring things without a scale. Build it with the JOVE Jugaad kit for Class 3–5."
@@ -400,7 +466,11 @@
    "periods": 2,
    "curriculum": "NCERT Our Wondrous World (EVS, Class 3–5): machines that help us",
    "safety": null,
-   "image": null,
+   "image": {
+    "src": "/images/projects/jugaad/p12",
+    "kind": "ai-render",
+    "alt": "Obstacle-Dodging Rover, finished build"
+   },
    "seo": {
     "title": "Obstacle-Dodging Rover: Class 3–5 project",
     "meta": "Robot cleaners must avoid furniture. Build it with the JOVE Jugaad kit for Class 3–5."
@@ -426,7 +496,11 @@
    "periods": 2,
    "curriculum": "NCERT Our Wondrous World (EVS, Class 3–5): sharing and taking care of things",
    "safety": null,
-   "image": null,
+   "image": {
+    "src": "/images/projects/jugaad/p13",
+    "kind": "ai-render",
+    "alt": "Tiffin Thief Alarm, finished build"
+   },
    "seo": {
     "title": "Tiffin Thief Alarm: Class 3–5 project",
     "meta": "Someone keeps opening your tiffin box. Build it with the JOVE Jugaad kit for Class 3–5."
@@ -453,7 +527,11 @@
    "periods": 2,
    "curriculum": "NCERT Our Wondrous World (EVS, Class 3–5): health and hygiene",
    "safety": "Keep the board inside a sealed plastic bag near water.",
-   "image": null,
+   "image": {
+    "src": "/images/projects/jugaad/p14",
+    "kind": "ai-render",
+    "alt": "20-Second Handwash Timer, finished build"
+   },
    "seo": {
     "title": "20-Second Handwash Timer: Class 3–5 project",
     "meta": "Children rush handwashing and germs stay. Build it with the JOVE Jugaad kit for Class 3–5."
@@ -482,7 +560,11 @@
    "periods": 2,
    "curriculum": "NCERT Our Wondrous World (EVS, Class 3–5): safety and machines",
    "safety": null,
-   "image": null,
+   "image": {
+    "src": "/images/projects/jugaad/p15",
+    "kind": "ai-render",
+    "alt": "Night Patrol Bot, finished build"
+   },
    "seo": {
     "title": "Night Patrol Bot: Class 3–5 project",
     "meta": "Rooms need guarding at night. Build it with the JOVE Jugaad kit for Class 3–5."
@@ -507,7 +589,11 @@
    "periods": null,
    "curriculum": null,
    "safety": null,
-   "image": null,
+   "image": {
+    "src": "/images/projects/jugaad/c01",
+    "kind": "ai-render",
+    "alt": "Reaction-Time Game, finished build"
+   },
    "seo": {
     "title": "Reaction-Time Game: Class 3–5 project",
     "meta": "Drivers need fast reflexes. Build it with the JOVE Jugaad kit for Class 3–5."
@@ -531,7 +617,11 @@
    "periods": null,
    "curriculum": null,
    "safety": null,
-   "image": null,
+   "image": {
+    "src": "/images/projects/jugaad/c02",
+    "kind": "ai-render",
+    "alt": "Fridge Door Alarm, finished build"
+   },
    "seo": {
     "title": "Fridge Door Alarm: Class 3–5 project",
     "meta": "Fridge doors left open waste power. Build it with the JOVE Jugaad kit for Class 3–5."
@@ -557,7 +647,11 @@
    "periods": null,
    "curriculum": null,
    "safety": null,
-   "image": null,
+   "image": {
+    "src": "/images/projects/jugaad/c03",
+    "kind": "ai-render",
+    "alt": "Sumo Robot, finished build"
+   },
    "seo": {
     "title": "Sumo Robot: Class 3–5 project",
     "meta": "Testing which design pushes hardest. Build it with the JOVE Jugaad kit for Class 3–5."
@@ -632,7 +726,11 @@
    "periods": null,
    "curriculum": null,
    "safety": null,
-   "image": null,
+   "image": {
+    "src": "/images/projects/jugaad/c06",
+    "kind": "ai-render",
+    "alt": "Automatic Railway Crossing, finished build"
+   },
    "seo": {
     "title": "Automatic Railway Crossing: Class 3–5 project",
     "meta": "Accidents at unmanned crossings. Build it with the JOVE Jugaad kit for Class 3–5."
@@ -706,7 +804,11 @@
    "periods": null,
    "curriculum": null,
    "safety": null,
-   "image": null,
+   "image": {
+    "src": "/images/projects/jugaad/c09",
+    "kind": "ai-render",
+    "alt": "Blind-Spot Warning, finished build"
+   },
    "seo": {
     "title": "Blind-Spot Warning: Class 3–5 project",
     "meta": "Vehicles hitting cyclists when turning. Build it with the JOVE Jugaad kit for Class 3–5."
@@ -755,7 +857,11 @@
    "periods": null,
    "curriculum": null,
    "safety": null,
-   "image": null,
+   "image": {
+    "src": "/images/projects/jugaad/c11",
+    "kind": "ai-render",
+    "alt": "Exam Hall Timer, finished build"
+   },
    "seo": {
     "title": "Exam Hall Timer: Class 3–5 project",
     "meta": "Knowing how much time is left. Build it with the JOVE Jugaad kit for Class 3–5."
@@ -778,7 +884,11 @@
    "periods": null,
    "curriculum": null,
    "safety": null,
-   "image": null,
+   "image": {
+    "src": "/images/projects/jugaad/c12",
+    "kind": "ai-render",
+    "alt": "My Own Invention, finished build"
+   },
    "seo": {
     "title": "My Own Invention: Class 3–5 project",
     "meta": "A problem in my school. Build it with the JOVE Jugaad kit for Class 3–5."

@@ -4,7 +4,7 @@
  "accent": "#2F6FB3",
  "grades": "Class 6–8",
  "ages": "11–14 years",
- "tagline": "Real wiring, real code, real internet. 27 projects on one ESP32 from 24 parts.",
+ "tagline": "Real wiring, real code and the internet of things, on one ESP32.",
  "outcomes": [
   "Wire circuits on a breadboard from a diagram",
   "Write and debug C-style code with functions and variables",
@@ -110,12 +110,42 @@
    "periods": 2,
    "curriculum": "NCERT Curiosity (Science, Class 6–8): motion and measurement",
    "safety": null,
-   "image": null,
+   "image": {
+    "src": "/images/projects/yantra/p01",
+    "kind": "ai-render",
+    "alt": "Smart Obstacle-Avoiding Car, finished build"
+   },
    "seo": {
     "title": "Smart Obstacle-Avoiding Car: Class 6–8 project",
     "meta": "Self-driving cars must see and avoid things. Build it with the JOVE Yantra kit for Class 6–8."
    },
-   "sample": false
+   "sample": true,
+   "full": {
+    "steps": [
+     "Assemble chassis, motors and the driver on the expansion board.",
+     "Mount the ultrasonic sensor on the servo at the front.",
+     "Wire: trig 5, echo 18, servo 13, driver to 25/26/27/14.",
+     "Upload the starter sketch.",
+     "Test in a box maze."
+    ],
+    "logic": "if (distance() < 20) {\n  stop(); look(30); int r = distance();\n  look(150); int l = distance();\n  (l > r) ? turnLeft() : turnRight();\n} else forward();",
+    "test": "Time it through a maze; reduce collisions to zero.",
+    "extend": "Store the last 3 turns to escape corners.",
+    "quiz": [
+     [
+      "Why sweep the sensor?",
+      "To compare left and right space"
+     ],
+     [
+      "What does stop() before looking prevent?",
+      "Crashing while scanning"
+     ],
+     [
+      "Name a sensor real cars use instead.",
+      "Lidar, radar or cameras"
+     ]
+    ]
+   }
   },
   {
    "kit": "yantra",
@@ -164,7 +194,11 @@
    "periods": 2,
    "curriculum": "NCERT Curiosity (Science, Class 6–8): air around us, safety",
    "safety": "Only the teacher handles the lighter. Never light a flame. Do the test in an open, ventilated room.",
-   "image": null,
+   "image": {
+    "src": "/images/projects/yantra/p03",
+    "kind": "ai-render",
+    "alt": "LPG Leak Alarm, finished build"
+   },
    "seo": {
     "title": "LPG Leak Alarm: Class 6–8 project",
     "meta": "Gas leaks in kitchens cause fires. Build it with the JOVE Yantra kit for Class 6–8."
@@ -190,7 +224,11 @@
    "periods": 2,
    "curriculum": "NCERT Curiosity (Science, Class 6–8): heat and temperature",
    "safety": null,
-   "image": null,
+   "image": {
+    "src": "/images/projects/yantra/p04",
+    "kind": "ai-render",
+    "alt": "Classroom Heatwave Monitor, finished build"
+   },
    "seo": {
     "title": "Classroom Heatwave Monitor: Class 6–8 project",
     "meta": "Heatwaves make classrooms unsafe in summer. Build it with the JOVE Yantra kit for Class 6–8."
@@ -217,7 +255,11 @@
    "periods": 2,
    "curriculum": "NCERT Curiosity (Science, Class 6–8): plants, water conservation",
    "safety": "Relay switches only the battery pack. Never connect mains.",
-   "image": null,
+   "image": {
+    "src": "/images/projects/yantra/p05",
+    "kind": "ai-render",
+    "alt": "Auto Plant Irrigation, finished build"
+   },
    "seo": {
     "title": "Auto Plant Irrigation: Class 6–8 project",
     "meta": "Farmers waste water by over-watering. Build it with the JOVE Yantra kit for Class 6–8."
@@ -242,7 +284,11 @@
    "periods": 2,
    "curriculum": "NCERT Curiosity (Science, Class 6–8): light, heat and sensing",
    "safety": null,
-   "image": null,
+   "image": {
+    "src": "/images/projects/yantra/p06",
+    "kind": "ai-render",
+    "alt": "Intruder Alert to Phone, finished build"
+   },
    "seo": {
     "title": "Intruder Alert to Phone: Class 6–8 project",
     "meta": "Homes and labs need alerts when no one is there. Build it with the JOVE Yantra kit for Class 6–8."
@@ -269,7 +315,11 @@
    "periods": 2,
    "curriculum": "NCERT Curiosity (Science, Class 6–8): water as a resource",
    "safety": "Keep electronics above the water; batteries only.",
-   "image": null,
+   "image": {
+    "src": "/images/projects/yantra/p07",
+    "kind": "ai-render",
+    "alt": "Water Tank Level + Auto Pump, finished build"
+   },
    "seo": {
     "title": "Water Tank Level + Auto Pump: Class 6–8 project",
     "meta": "Tanks overflow or run dry. Build it with the JOVE Yantra kit for Class 6–8."
@@ -294,7 +344,11 @@
    "periods": 2,
    "curriculum": "NCERT Curiosity (Science, Class 6–8): waste management",
    "safety": null,
-   "image": null,
+   "image": {
+    "src": "/images/projects/yantra/p08",
+    "kind": "ai-render",
+    "alt": "Bin-Full Alert, finished build"
+   },
    "seo": {
     "title": "Bin-Full Alert: Class 6–8 project",
     "meta": "City bins overflow before collectors know. Build it with the JOVE Yantra kit for Class 6–8."
@@ -320,7 +374,11 @@
    "periods": 2,
    "curriculum": "NCERT Curiosity (Science, Class 6–8): health and our body",
    "safety": null,
-   "image": null,
+   "image": {
+    "src": "/images/projects/yantra/p09",
+    "kind": "ai-render",
+    "alt": "Grandparents' Medicine Reminder, finished build"
+   },
    "seo": {
     "title": "Grandparents' Medicine Reminder: Class 6–8 project",
     "meta": "Elders miss medicine doses. Build it with the JOVE Yantra kit for Class 6–8."
@@ -346,7 +404,11 @@
    "periods": 2,
    "curriculum": "NCERT Curiosity (Science, Class 6–8): light, sound and reflection",
    "safety": null,
-   "image": null,
+   "image": {
+    "src": "/images/projects/yantra/p10",
+    "kind": "ai-render",
+    "alt": "Sonar Radar Screen, finished build"
+   },
    "seo": {
     "title": "Sonar Radar Screen: Class 6–8 project",
     "meta": "How do ships and airports see what's around them? Build it with the JOVE Yantra kit for Class 6–8."
@@ -371,7 +433,11 @@
    "periods": 2,
    "curriculum": "NCERT Curiosity (Science, Class 6–8): measurement and data",
    "safety": null,
-   "image": null,
+   "image": {
+    "src": "/images/projects/yantra/p11",
+    "kind": "ai-render",
+    "alt": "People Counter at the Door, finished build"
+   },
    "seo": {
     "title": "People Counter at the Door: Class 6–8 project",
     "meta": "Schools need to count people for safety drills. Build it with the JOVE Yantra kit for Class 6–8."
@@ -398,7 +464,11 @@
    "periods": 2,
    "curriculum": "NCERT Curiosity (Science, Class 6–8): motion",
    "safety": null,
-   "image": null,
+   "image": {
+    "src": "/images/projects/yantra/p12",
+    "kind": "ai-render",
+    "alt": "Line-Following Ambulance Lane, finished build"
+   },
    "seo": {
     "title": "Line-Following Ambulance Lane: Class 6–8 project",
     "meta": "Hospitals and warehouses use guided vehicles. Build it with the JOVE Yantra kit for Class 6–8."
@@ -424,7 +494,11 @@
    "periods": 2,
    "curriculum": "NCERT Curiosity (Science, Class 6–8): plants and their needs",
    "safety": null,
-   "image": null,
+   "image": {
+    "src": "/images/projects/yantra/p13",
+    "kind": "ai-render",
+    "alt": "Plant Care Dashboard, finished build"
+   },
    "seo": {
     "title": "Plant Care Dashboard: Class 6–8 project",
     "meta": "Gardeners guess instead of using data. Build it with the JOVE Yantra kit for Class 6–8."
@@ -450,7 +524,11 @@
    "periods": 2,
    "curriculum": "NCERT Curiosity (Science, Class 6–8): light and electricity",
    "safety": null,
-   "image": null,
+   "image": {
+    "src": "/images/projects/yantra/p14",
+    "kind": "ai-render",
+    "alt": "Smart Dimming Lamp, finished build"
+   },
    "seo": {
     "title": "Smart Dimming Lamp: Class 6–8 project",
     "meta": "Full-brightness lights waste power at night. Build it with the JOVE Yantra kit for Class 6–8."
@@ -477,7 +555,11 @@
    "periods": 2,
    "curriculum": "NCERT Curiosity (Science, Class 6–8): science and society",
    "safety": null,
-   "image": null,
+   "image": {
+    "src": "/images/projects/yantra/p15",
+    "kind": "ai-render",
+    "alt": "Smart Home Model (capstone), finished build"
+   },
    "seo": {
     "title": "Smart Home Model (capstone): Class 6–8 project",
     "meta": "Putting it all together for a real home. Build it with the JOVE Yantra kit for Class 6–8."
@@ -502,7 +584,11 @@
    "periods": null,
    "curriculum": null,
    "safety": null,
-   "image": null,
+   "image": {
+    "src": "/images/projects/yantra/c01",
+    "kind": "ai-render",
+    "alt": "Air Quality Traffic Light, finished build"
+   },
    "seo": {
     "title": "Air Quality Traffic Light: Class 6–8 project",
     "meta": "Smoky kitchens and polluted rooms. Build it with the JOVE Yantra kit for Class 6–8."
@@ -551,7 +637,11 @@
    "periods": null,
    "curriculum": null,
    "safety": null,
-   "image": null,
+   "image": {
+    "src": "/images/projects/yantra/c03",
+    "kind": "ai-render",
+    "alt": "Rain-Sensing Window Model, finished build"
+   },
    "seo": {
     "title": "Rain-Sensing Window Model: Class 6–8 project",
     "meta": "Rain coming through open windows. Build it with the JOVE Yantra kit for Class 6–8."
@@ -575,7 +665,11 @@
    "periods": null,
    "curriculum": null,
    "safety": null,
-   "image": null,
+   "image": {
+    "src": "/images/projects/yantra/c04",
+    "kind": "ai-render",
+    "alt": "Mosquito-Breeding Water Alert, finished build"
+   },
    "seo": {
     "title": "Mosquito-Breeding Water Alert: Class 6–8 project",
     "meta": "Dengue from stagnant water. Build it with the JOVE Yantra kit for Class 6–8."
@@ -599,7 +693,11 @@
    "periods": null,
    "curriculum": null,
    "safety": null,
-   "image": null,
+   "image": {
+    "src": "/images/projects/yantra/c05",
+    "kind": "ai-render",
+    "alt": "Elder Activity Monitor, finished build"
+   },
    "seo": {
     "title": "Elder Activity Monitor: Class 6–8 project",
     "meta": "Elders living alone with no movement for hours. Build it with the JOVE Yantra kit for Class 6–8."
@@ -624,7 +722,11 @@
    "periods": null,
    "curriculum": null,
    "safety": null,
-   "image": null,
+   "image": {
+    "src": "/images/projects/yantra/c06",
+    "kind": "ai-render",
+    "alt": "Cold Storage Monitor, finished build"
+   },
    "seo": {
     "title": "Cold Storage Monitor: Class 6–8 project",
     "meta": "Vegetables spoil in warm storage. Build it with the JOVE Yantra kit for Class 6–8."
@@ -649,7 +751,11 @@
    "periods": null,
    "curriculum": null,
    "safety": null,
-   "image": null,
+   "image": {
+    "src": "/images/projects/yantra/c07",
+    "kind": "ai-render",
+    "alt": "Smart Parking Lot, finished build"
+   },
    "seo": {
     "title": "Smart Parking Lot: Class 6–8 project",
     "meta": "Finding a free parking spot. Build it with the JOVE Yantra kit for Class 6–8."
@@ -723,7 +829,11 @@
    "periods": null,
    "curriculum": null,
    "safety": null,
-   "image": null,
+   "image": {
+    "src": "/images/projects/yantra/c10",
+    "kind": "ai-render",
+    "alt": "Fire Escape Guide Bot, finished build"
+   },
    "seo": {
     "title": "Fire Escape Guide Bot: Class 6–8 project",
     "meta": "Finding the way out in smoke. Build it with the JOVE Yantra kit for Class 6–8."
@@ -747,7 +857,11 @@
    "periods": null,
    "curriculum": null,
    "safety": null,
-   "image": null,
+   "image": {
+    "src": "/images/projects/yantra/c11",
+    "kind": "ai-render",
+    "alt": "Hydration Reminder Bottle, finished build"
+   },
    "seo": {
     "title": "Hydration Reminder Bottle: Class 6–8 project",
     "meta": "Students forget to drink water. Build it with the JOVE Yantra kit for Class 6–8."
@@ -770,7 +884,11 @@
    "periods": null,
    "curriculum": null,
    "safety": null,
-   "image": null,
+   "image": {
+    "src": "/images/projects/yantra/c12",
+    "kind": "ai-render",
+    "alt": "My Own IoT Product, finished build"
+   },
    "seo": {
     "title": "My Own IoT Product: Class 6–8 project",
     "meta": "A problem in my community. Build it with the JOVE Yantra kit for Class 6–8."

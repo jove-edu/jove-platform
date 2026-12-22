@@ -124,7 +124,7 @@ function QuoteCard({ t }: { t: PublicTestimonial }) {
         <span className="min-w-0">
           <span className="block truncate text-[15px] font-bold">{t.name}</span>
           {meta && <span className={cn("block text-[13px] leading-snug", dark ? "text-paper/60" : "text-charcoal")}>{meta}</span>}
-          {t.date && <span className={cn("annot mt-1 block font-mono", dark ? "text-paper/45" : "text-blueprint")}>{formatDate(t.date, { day: undefined })}</span>}
+          {t.date && <span className={cn("annot mt-1 block font-mono", dark ? "text-paper/65" : "text-blueprint")}>{formatDate(t.date, { day: undefined })}</span>}
         </span>
       </figcaption>
     </figure>
@@ -312,7 +312,7 @@ export default async function TestimonialsPage() {
                         </li>
                       ))}
                     </ol>
-                    <p className="annot mt-4 text-paper/45">Founding places · launch season 2026–27</p>
+                    <p className="annot mt-4 text-paper/65">Founding places · launch season 2026–27</p>
                   </Reveal>
 
                   <Reveal delay={0.3}>
@@ -320,7 +320,7 @@ export default async function TestimonialsPage() {
                       <Button href="/contact" variant="light" size="lg" arrow>
                         Apply as a founding partner
                       </Button>
-                      <Button href="/packages" variant="outline-light" size="lg">
+                      <Button href="/schools" variant="outline-light" size="lg">
                         See packages
                       </Button>
                     </div>
@@ -335,7 +335,7 @@ export default async function TestimonialsPage() {
                           <b.icon className="size-5" strokeWidth={1.5} aria-hidden />
                         </span>
                         <div>
-                          <p className="font-mono text-[11px] tracking-[0.15em] text-paper/45">FP-{String(i + 1).padStart(2, "0")}</p>
+                          <p className="font-mono text-[11px] tracking-[0.15em] text-paper/65">FP-{String(i + 1).padStart(2, "0")}</p>
                           <h3 className="mt-1 text-lg font-bold leading-snug">{b.title}</h3>
                           <p className="mt-2 text-[14px] leading-relaxed text-paper/65">{b.body}</p>
                         </div>
@@ -344,7 +344,7 @@ export default async function TestimonialsPage() {
                   </ul>
                   <Reveal delay={0.2}>
                     <div className="mt-6 rounded-[var(--radius-md)] border border-dashed border-paper/25 p-6">
-                      <p className="annot text-paper/50">What we ask in return</p>
+                      <p className="annot text-paper/65">What we ask in return</p>
                       <ul className="mt-3 space-y-2 text-[14px] leading-relaxed text-paper/75">
                         {[
                           "Candid feedback after the day — especially the critical kind.",
@@ -468,7 +468,7 @@ export default async function TestimonialsPage() {
         title={has ? ["Bring JOVE", "to your school."] : ["Your school could", "be the first quote."]}
         body="Robotics & AI kits for Grades 1–10 and teachers trained to teach them, with a film of the training for your school."
         primary={{ label: "Get a quote", href: "/contact" }}
-        secondary={{ label: "See the kits and training", href: "/programs" }}
+        secondary={{ label: "See the kits and training", href: "/schools" }}
       />
     </>
   );

@@ -4,7 +4,6 @@ import Link from "next/link";
 import Script from "next/script";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { CornerMarks } from "@/components/brand/Blueprint";
 import { Button } from "@/components/ui/Button";
 import { GA_ID, analyticsStatus, isMeasuredHost, isMeasuredPath, recheckAnalyticsChoice, saveAnalyticsChoice, subscribeAnalytics } from "@/lib/analytics";
@@ -194,7 +193,6 @@ const PHONE_SCROLL = 160;
  */
 function ConsentNotice({ show }: { show: boolean }) {
   const [settled, setSettled] = useState(false);
-  const reduce = useReducedMotion();
   const box = useRef<HTMLElement>(null);
   const visible = show && settled;
 
@@ -212,11 +210,9 @@ function ConsentNotice({ show }: { show: boolean }) {
         else window.addEventListener("scroll", onScroll, { passive: true });
       }, 1400);
     };
-    if (document.documentElement.classList.contains("jove-preloaded")) arm();
-    else window.addEventListener("jove:preloaded", arm, { once: true });
+    arm();
     return () => {
       window.clearTimeout(timer);
-      window.removeEventListener("jove:preloaded", arm);
       window.removeEventListener("scroll", onScroll);
     };
   }, []);
@@ -240,16 +236,11 @@ function ConsentNotice({ show }: { show: boolean }) {
       <p role="status" className="sr-only">
         {visible ? "A question about analytics is waiting for your answer at the start of this page." : ""}
       </p>
-      <AnimatePresence>
         {visible && (
-          <motion.aside
+          <aside
             ref={box}
             aria-label="Analytics preference"
-            initial={reduce ? { opacity: 0 } : { opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={reduce ? { opacity: 0 } : { opacity: 0, y: 16 }}
-            transition={{ duration: reduce ? 0.01 : 0.45, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed inset-x-3 bottom-3 z-[55] rounded-[var(--radius-md)] border border-graphite/20 bg-paper-50 p-4 shadow-[var(--shadow-lift)] sm:inset-x-auto sm:bottom-6 sm:right-6 sm:w-[22.5rem] print:hidden"
+            className="fixed animate-[rise_0.45s_var(--ease-out-expo)_both] inset-x-3 bottom-3 z-[55] rounded-[var(--radius-md)] border border-graphite/20 bg-paper-50 p-4 shadow-[var(--shadow-lift)] sm:inset-x-auto sm:bottom-6 sm:right-6 sm:w-[22.5rem] print:hidden"
           >
             <CornerMarks />
             <p className="annot text-charcoal">Analytics · your choice</p>
@@ -267,9 +258,8 @@ function ConsentNotice({ show }: { show: boolean }) {
                 Details
               </Link>
             </div>
-          </motion.aside>
+          </aside>
         )}
-      </AnimatePresence>
     </>
   );
 }

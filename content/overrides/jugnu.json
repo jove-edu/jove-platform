@@ -1,5 +1,6 @@
 {
-  "sample": null,
+  "sample": "P01",
+  "tagline": "Light, sound and motion for little inventors. No coding, no breadboard.",
   "holdImages": "Pictures show exposed coin cells in projects that use the 2×AA battery box",
   "imageKind": {},
   "warnings": [

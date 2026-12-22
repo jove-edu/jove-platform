@@ -57,7 +57,7 @@ export function CTASection({
             ["Lesson plans", "Every project"],
           ].map(([k, v]) => (
             <div key={k} className="bg-graphite px-5 py-6">
-              <p className="annot text-paper/45">{k}</p>
+              <p className="annot text-paper/65">{k}</p>
               <p className="mt-2 text-lg font-semibold">{v}</p>
             </div>
           ))}

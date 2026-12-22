@@ -38,7 +38,7 @@ import type { BenchProject, PlacedPart, Wire, WireColor } from "@/lib/bench/type
 import type { ModelState } from "./models";
 import { WIRE_COLORS, type DriveScene, type View } from "./Bench3D";
 
-const Bench3D = dynamic(() => import("./Bench3D"), { ssr: false, loading: () => <div className="grid h-full place-items-center text-sm text-ink/50">Setting up the bench…</div> });
+const Bench3D = dynamic(() => import("./Bench3D"), { ssr: false, loading: () => <div className="grid h-full place-items-center text-sm text-ink/70">Setting up the bench…</div> });
 
 type Tab = "steps" | "parts" | "code" | "checks";
 type Issue = { level: "bad" | "warn" | "ok"; text: string };
@@ -516,7 +516,7 @@ export default function BenchApp({ project, backHref, backLabel, present }: { pr
         )}
         <div className="min-w-0 flex-1">
           <div className={`truncate font-bold ${full ? "text-xl" : "text-base"}`}>{project.title}</div>
-          <div className="truncate text-[11px] font-semibold uppercase tracking-wide text-ink/50">{project.audience}</div>
+          <div className="truncate text-[11px] font-semibold uppercase tracking-wide text-ink/70">{project.audience}</div>
         </div>
         <div className="flex rounded-lg border border-ink/10 p-0.5 text-xs font-semibold">
           {(["guided", "free"] as const).map((m) => (
@@ -591,7 +591,7 @@ export default function BenchApp({ project, backHref, backLabel, present }: { pr
             </div>
             {mode === "free" && !driving && (
               <div className="pointer-events-auto flex items-center gap-1 rounded-xl bg-white px-2 py-1.5 shadow-md" title="Colour of your next wire">
-                <Cable size={14} className="text-ink/50" />
+                <Cable size={14} className="text-ink/70" />
                 {(Object.keys(WIRE_COLORS) as WireColor[]).map((c) => (
                   <button key={c} aria-label={c} onClick={() => setFreeColor(c)} className={`h-5 w-5 rounded-full border-2 ${freeColor === c ? "border-ink" : "border-white"}`} style={{ background: WIRE_COLORS[c] }} />
                 ))}
@@ -645,7 +645,7 @@ export default function BenchApp({ project, backHref, backLabel, present }: { pr
                 ["checks", "Checks", <CircleCheck key="k" size={14} />],
               ] as [Tab, string, React.ReactNode][]
             ).map(([t, label, icon]) => (
-              <button key={t} onClick={() => setTab(t)} className={`flex flex-1 items-center justify-center gap-1.5 py-2.5 ${tab === t ? "border-b-2 border-ink text-ink" : "text-ink/50 hover:text-ink"}`}>
+              <button key={t} onClick={() => setTab(t)} className={`flex flex-1 items-center justify-center gap-1.5 py-2.5 ${tab === t ? "border-b-2 border-ink text-ink" : "text-ink/70 hover:text-ink"}`}>
                 {icon}
                 {label}
                 {t === "checks" && issues.some((i) => i.level !== "ok") && <span className="h-2 w-2 rounded-full bg-amber-500" />}
@@ -672,10 +672,10 @@ export default function BenchApp({ project, backHref, backLabel, present }: { pr
               ) : (
                 <div className="space-y-4">
                   <div>
-                    <div className="mb-1 text-[11px] font-bold uppercase tracking-wide text-ink/45">
+                    <div className="mb-1 text-[11px] font-bold uppercase tracking-wide text-ink/70">
                       Step {step + 1} of {project.steps.length}
                     </div>
-                    <h3 className={`font-bold leading-snug ${full ? "text-2xl" : "text-lg"}`}>{cur.title}</h3>
+                    <h2 className={`font-bold leading-snug ${full ? "text-2xl" : "text-lg"}`}>{cur.title}</h2>
                     <p className="mt-2 leading-relaxed text-ink/80">{cur.text}</p>
                     {cur.tip && <p className="mt-2 rounded-lg bg-amber-50 px-3 py-2 text-ink/80">💡 {cur.tip}</p>}
                   </div>
@@ -689,13 +689,13 @@ export default function BenchApp({ project, backHref, backLabel, present }: { pr
                             <span className="flex-1">
                               {pinName(project.parts, w.from)} → {pinName(project.parts, w.to)}
                             </span>
-                            {ok ? <Check size={15} className="text-emerald-600" /> : <span className="text-[11px] text-ink/40">to do</span>}
+                            {ok ? <Check size={15} className="text-emerald-600" /> : <span className="text-[11px] text-ink/70">to do</span>}
                           </div>
                         );
                       })}
                       {!stepDone && (
                         <div className="flex items-center justify-between gap-2 pt-1">
-                          <span className="text-xs text-ink/50">Click the glowing pins to make each wire.</span>
+                          <span className="text-xs text-ink/70">Click the glowing pins to make each wire.</span>
                           <button onClick={showMe} className="flex shrink-0 items-center gap-1.5 rounded-lg bg-ink/5 px-2.5 py-1.5 text-xs font-semibold hover:bg-ink/10">
                             <WandSparkles size={13} /> Show me
                           </button>
@@ -747,9 +747,9 @@ export default function BenchApp({ project, backHref, backLabel, present }: { pr
                   return (
                     <button key={p.id} onClick={() => setSelected(p.id)} className={`block w-full rounded-xl border p-3 text-left ${selected === p.id ? "border-sky-400 bg-sky-50" : "border-ink/10 hover:bg-ink/[0.03]"}`}>
                       <div className="font-semibold">{p.props?.label ?? d.name}</div>
-                      {p.props?.label && <div className="text-[11px] text-ink/50">{d.name}</div>}
+                      {p.props?.label && <div className="text-[11px] text-ink/70">{d.name}</div>}
                       <div className="mt-1 text-ink/70">{d.job}</div>
-                      {d.pins.length > 0 && d.pins.length < 20 && <div className="mt-1.5 text-[11px] text-ink/50">Pins: {d.pins.map((x) => x.label).join(" · ")}</div>}
+                      {d.pins.length > 0 && d.pins.length < 20 && <div className="mt-1.5 text-[11px] text-ink/70">Pins: {d.pins.map((x) => x.label).join(" · ")}</div>}
                     </button>
                   );
                 })}
@@ -777,11 +777,11 @@ export default function BenchApp({ project, backHref, backLabel, present }: { pr
             {tab === "checks" && (
               <div className="space-y-3">
                 <Issues issues={issues.length ? issues : [{ level: "ok", text: running ? "Running." : "Switch on or press Run to test the circuit." }]} />
-                <p className="text-xs text-ink/50">The bench follows the build guide and the kit&apos;s wiring card. If the card in the box shows a different layout, the card wins.</p>
+                <p className="text-xs text-ink/70">The bench follows the build guide and the kit&apos;s wiring card. If the card in the box shows a different layout, the card wins.</p>
               </div>
             )}
           </div>
-          <div className="flex items-center justify-between border-t border-ink/10 px-4 py-2 text-[11px] text-ink/45">
+          <div className="flex items-center justify-between border-t border-ink/10 px-4 py-2 text-[11px] text-ink/70">
             <span>{made.length} wire{made.length === 1 ? "" : "s"}</span>
             <button onClick={reset} className="font-semibold hover:text-ink">
               Start over

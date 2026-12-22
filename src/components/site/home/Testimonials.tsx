@@ -19,7 +19,7 @@ function FoundingPartners() {
     <div className="sketch-frame relative bg-paper-50/80 p-6 shadow-[var(--shadow-paper)] sm:p-10 lg:p-14">
       <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-7">
-          <SectionLabel index="09">Founding partner schools</SectionLabel>
+          <SectionLabel>Founding partner schools</SectionLabel>
           <h2 id="partners-title" className="mt-5 text-[clamp(2rem,1.2rem+3vw,3.6rem)] font-bold leading-[1.02] tracking-[-0.03em] text-graphite">
             <RevealLines lines={["Be one of our first", "10 partner schools."]} />
           </h2>
@@ -109,7 +109,6 @@ export function Testimonials({ items }: { items: PublicTestimonial[] }) {
       <div className="container-bp relative">
         <SectionHeading
           id="testimonials-title"
-          index="09"
           eyebrow="From our schools"
           title={["What principals", "and teachers say."]}
           action={

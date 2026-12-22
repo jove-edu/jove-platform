@@ -1,12 +1,12 @@
 /**
  * JOVE Virtual Labs — the free 3D bench on the public site (/labs): builds from our workshops, wired pin to pin
- * with the same parts as our kits. Each entry is a public build of src/lib/bench/projects (`public: true`);
+ * with real electronic parts. Each entry is a public build of src/lib/bench/projects (`public: true`);
  * /labs#<slug> opens that build. The other builds stay in HQ (Practice Lab).
  */
 export type LabStage = "parts" | "wire" | "run" | "fix";
 
 export const labStages: { id: LabStage; index: string; label: string; blurb: string }[] = [
-  { id: "parts", index: "01", label: "Meet the parts", blurb: "The same parts as our kits, at real size on a 3D bench." },
+  { id: "parts", index: "01", label: "Meet the parts", blurb: "Batteries, LEDs, motors and boards at real size on a 3D bench." },
   { id: "wire", index: "02", label: "Wire it", blurb: "Click a pin, then another. Step by step, like the build guide." },
   { id: "run", index: "03", label: "Switch on", blurb: "It glows, spins, beeps or blinks, if the circuit is right." },
   { id: "fix", index: "04", label: "Break it, fix it", blurb: "Free wiring: try mistakes and see what the bench says." },

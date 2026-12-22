@@ -1,14 +1,11 @@
 "use client";
 
-import { useRef } from "react";
-import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { ArrowDown, Bot, Clapperboard, GraduationCap, Wrench } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { AnnotationStack, ConstructionCircle, Crosshair, GridBackdrop } from "@/components/brand/Blueprint";
-import { usePreloaderDone } from "./hooks";
+import { useHydrated } from "./hooks";
 import { HeroVisual } from "./HeroVisual";
 
-const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 const LINES = ["Building", "real-world", "skills through", "Robotics & AI."];
 const PILLARS = [
   { icon: Bot, label: "Robotics Kits & Modules" },
@@ -18,101 +15,79 @@ const PILLARS = [
 ];
 
 export function Hero() {
-  const ref = useRef<HTMLElement>(null);
-  const started = usePreloaderDone();
-  const reduce = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const contentY = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : -110]);
-  const contentOpacity = useTransform(scrollYProgress, [0, 0.75], [1, reduce ? 1 : 0]);
-
-  const show = (delay: number) => ({
-    initial: { opacity: 0, y: 18 },
-    animate: started ? { opacity: 1, y: 0 } : undefined,
-    transition: { duration: 0.9, delay, ease: EASE },
-  });
+  const started = useHydrated();
 
   return (
-    <section ref={ref} aria-labelledby="hero-title" className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-paper">
+    <section aria-labelledby="hero-title" className="hero-scroll relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-paper">
       <GridBackdrop />
       <ConstructionCircle size={880} className="pointer-events-none absolute -right-56 top-1/2 hidden -translate-y-1/2 text-graphite/[0.08] lg:block" />
       <Crosshair size={36} className="pointer-events-none absolute left-[46%] top-28 hidden text-graphite/30 lg:block" />
 
       {/* copy */}
-      <motion.div style={{ y: contentY, opacity: contentOpacity }} className="container-bp relative z-10 flex flex-1 items-center pb-6 pt-28 sm:pt-32 lg:pb-28 lg:pt-24">
+      <div className="hero-scroll-copy container-bp relative z-10 flex flex-1 items-center pb-6 pt-28 sm:pt-32 lg:pb-28 lg:pt-24">
         <div className="w-full max-w-[42rem] lg:max-w-[50%]">
-          <motion.div {...show(0)} className="annot flex flex-wrap items-center gap-x-3 gap-y-1 text-blueprint">
+          <div className="annot flex flex-wrap items-center gap-x-3 gap-y-1 text-blueprint">
             <span className="h-px w-8 bg-graphite/40" />
             <span className="font-mono tracking-[0.12em]">00</span>
             <span className="text-graphite/30">/</span>
-            <span>Robotics · AI · STEM — Grades 1 to 10</span>
-          </motion.div>
+            <span>JOVE for schools, Class 1 to 10</span>
+          </div>
 
           <h1 id="hero-title" className="mt-5 text-[clamp(2.3rem,min(0.9rem+4.7vw,7.4svh),5.75rem)] font-bold leading-[0.98] tracking-[-0.035em] text-graphite">
             {LINES.map((line, i) => (
               <span key={line} className="block overflow-hidden pb-[0.06em]">
-                <motion.span
-                  className="relative block lg:whitespace-nowrap"
-                  initial={{ y: "110%" }}
-                  animate={started ? { y: "0%" } : undefined}
-                  transition={{ duration: 1.1, delay: 0.08 + i * 0.09, ease: EASE }}
-                >
+                <span className="relative block animate-[line-up_1s_var(--ease-out-expo)_both] lg:whitespace-nowrap" style={{ animationDelay: `${i * 90}ms` }}>
                   {i === LINES.length - 1 ? (
                     <span className="relative inline-block">
                       Robotics <span className="font-medium italic text-charcoal">&amp;</span> AI.
-                      <svg aria-hidden viewBox="0 0 300 14" preserveAspectRatio="none" className="absolute -bottom-[0.06em] left-0 h-[0.14em] w-full overflow-visible text-graphite">
-                        <motion.path
+                      <svg aria-hidden viewBox="0 0 300 14" preserveAspectRatio="none" className="absolute -bottom-[0.06em] left-0 h-[0.14em] w-full animate-[draw-line_1.1s_0.8s_var(--ease-out-expo)_backwards] overflow-visible text-graphite">
+                        <path
                           d="M2 9 C 60 3, 120 12, 180 6 S 270 4, 298 8"
                           fill="none"
                           stroke="currentColor"
                           strokeWidth="2.4"
                           strokeLinecap="round"
                           vectorEffect="non-scaling-stroke"
-                          initial={{ pathLength: 0 }}
-                          animate={started ? { pathLength: 1 } : undefined}
-                          transition={{ duration: 1.1, delay: 0.8, ease: EASE }}
                         />
                       </svg>
                     </span>
                   ) : (
                     line
                   )}
-                </motion.span>
+                </span>
               </span>
             ))}
           </h1>
 
-          <motion.p {...show(0.45)} className="mt-6 max-w-xl text-base leading-relaxed text-charcoal sm:text-lg lg:[@media(max-height:700px)]:mt-4 lg:[@media(max-height:700px)]:text-base">
+          <p className="mt-6 max-w-xl text-base leading-relaxed text-charcoal sm:text-lg lg:[@media(max-height:700px)]:mt-4 lg:[@media(max-height:700px)]:text-base">
             Robotics &amp; AI kits in class sets, and your own teachers trained to teach with them: lesson plans for every project, a free 3D
             practice bench, and a film of the training by our in-house studio. <strong className="font-semibold text-graphite">Robotics in your classes all year</strong>, not
             for one day.
-          </motion.p>
+          </p>
 
-          <motion.div {...show(0.55)} className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center lg:[@media(max-height:700px)]:mt-6">
-            <Button href="/contact" size="lg" arrow>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center lg:[@media(max-height:700px)]:mt-6">
+            <Button href="#book" size="lg" arrow>
               Get a quote
             </Button>
             <Button href="/labs" size="lg" variant="secondary">
               Try the 3D bench
             </Button>
-          </motion.div>
+          </div>
 
-          <motion.div {...show(0.7)} className="mt-10 flex items-center gap-8 text-blueprint lg:[@media(max-height:919px)]:hidden">
+          <div className="mt-10 flex items-center gap-8 text-blueprint lg:[@media(max-height:919px)]:hidden">
             <AnnotationStack items={["Precision", "Learning", "Innovation", "Automation"]} />
             <p className="hidden max-w-[15rem] font-mono text-[11px] leading-relaxed tracking-wide text-blueprint sm:block">
               CBSE · ICSE · State boards
               <br />
-              NEP 2020 aligned · ATL-ready
-              <br />
               Kits + teacher training, Grades 1–10
             </p>
-          </motion.div>
+          </div>
         </div>
-      </motion.div>
+      </div>
 
       {/* 3D arm / pencil film */}
       <HeroVisual
         started={started}
-        progress={scrollYProgress}
         className="relative mx-auto h-[min(64vw,440px)] min-h-[280px] w-full max-w-[720px] md:h-[52svh] lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:max-w-none lg:w-[56%]"
       />
 
@@ -121,11 +96,8 @@ export function Hero() {
         <div className="container-bp flex items-stretch">
           <ul className="grid flex-1 grid-cols-2 lg:grid-cols-4">
             {PILLARS.map(({ icon: Icon, label }, i) => (
-              <motion.li
+              <li
                 key={label}
-                initial={{ opacity: 0, y: 12 }}
-                animate={started ? { opacity: 1, y: 0 } : undefined}
-                transition={{ duration: 0.8, delay: 0.85 + i * 0.07, ease: EASE }}
                 className={`flex items-center gap-3 py-4 pr-3 sm:py-5 ${i % 2 === 1 ? "border-l border-graphite/10 pl-4 sm:pl-6" : ""} ${i > 1 ? "border-t border-graphite/10 lg:border-t-0" : ""} ${i === 2 ? "lg:border-l lg:pl-6" : ""}`}
               >
                 <span className="relative grid size-10 shrink-0 place-items-center border border-graphite/20 bg-paper text-graphite">
@@ -136,11 +108,11 @@ export function Hero() {
                   <span className="block font-mono text-[10px] tracking-[0.15em] text-blueprint">0{i + 1}</span>
                   <span className="block text-[13px] font-semibold leading-tight text-graphite sm:text-sm">{label}</span>
                 </span>
-              </motion.li>
+              </li>
             ))}
           </ul>
           <a
-            href="#jove-manifesto"
+            href="#after-hero"
             className="group hidden shrink-0 items-center gap-3 border-l border-graphite/10 pl-6 text-blueprint transition-colors hover:text-graphite lg:flex"
             aria-label="Scroll to the next section"
           >

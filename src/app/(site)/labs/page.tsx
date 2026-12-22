@@ -6,9 +6,9 @@ import { CTASection } from "@/components/site/CTASection";
 
 export const metadata: Metadata = {
   title: "Free Virtual Labs — Build Real Circuits on a 3D Bench",
-  description: "Wire a battery, LEDs, a motor and an Arduino on a 3D workbench, with the same parts as JOVE's school kits. Switch on and see it work. Free, no sign-up, works on the classroom projector.",
+  description: "Wire a battery, LEDs, a motor and an Arduino on a 3D workbench, in your browser. Switch on and see it work. Free, no sign-up, works on the classroom projector.",
   alternates: { canonical: "/labs" },
-  openGraph: { title: "JOVE Virtual Labs — a free 3D electronics bench", description: "Same parts as our school kits. Wire it, switch on, see it work." },
+  openGraph: { title: "JOVE Virtual Labs — a free 3D electronics bench", description: "Wire it, switch on, see it work." },
 };
 
 export default function LabsPage() {
@@ -23,7 +23,7 @@ export default function LabsPage() {
             <SectionLabel>Virtual Labs · free</SectionLabel>
             <h1 className="mt-5 text-[clamp(2.2rem,5vw,4rem)] font-bold leading-[0.98] tracking-[-0.03em]">Build it on the bench.</h1>
             <p className="mt-5 max-w-xl leading-relaxed text-charcoal">
-              The same batteries, LEDs, motors and Arduino as our school kits, on a 3D workbench. Click a pin, then another, to run a wire. Switch on and watch it glow, spin and blink. Drag to turn the bench, scroll to zoom.
+              Batteries, LEDs, motors and an Arduino on a 3D workbench. Click a pin, then another, to run a wire. Switch on and watch it glow, spin and blink. Drag to turn the bench, scroll to zoom.
             </p>
           </div>
         </div>
@@ -36,7 +36,7 @@ export default function LabsPage() {
         title={["Now build it", "with your hands."]}
         body="In class, students build these with real JOVE kits, then take on the bigger builds: cars that chase light and robots that decide for themselves."
         primary={{ label: "Bring JOVE to your school", href: "/contact" }}
-        secondary={{ label: "See the programs", href: "/programs" }}
+        secondary={{ label: "JOVE for schools", href: "/schools" }}
       />
     </>
   );

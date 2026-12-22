@@ -103,7 +103,7 @@ export function CommandCenter({ denied }: { denied?: boolean }) {
       { id: "team", title: "Add the team & trainers", detail: "Founders, trainers and the media crew — with safety & background checks.", href: "/hq/team", cta: "Team", done: c.team.records.length >= 2 },
       { id: "schools", title: "List your first target schools", detail: "Start with 100 schools within a day's drive; set a follow-up date on each.", href: "/hq/crm", cta: "Schools CRM", done: c.schools.records.length > 0 },
       { id: "pilot", title: "Plan the pilot JOVE Day", detail: "Pick the date, team, kits and transport; the run sheet and checklist follow.", href: "/hq/workshops", cta: "Workshops", done: c.workshops.records.length > 0 },
-      { id: "shop", title: "Publish kits in the online shop", detail: "Set stock and payment links for Spark, Explorer, Builder and Innovator kits.", href: "/hq/shop", cta: "Online shop", done: c.products.records.some((p) => String(p.status) === "active") },
+      { id: "shop", title: "Publish kits in the online shop", detail: "Set the stock for the Jugnu, Jugaad, Yantra and Drishti AI kits.", href: "/hq/shop", cta: "Online shop", done: c.products.records.some((p) => String(p.status) === "active") },
       { id: "plan", title: "Work the 90-day launch plan", detail: "The shared board is pre-loaded with the Oct–Jan launch plan.", href: "/hq/tasks", cta: "Tasks", done: c.tasks.records.some((t) => String(t.status) === "done") },
     );
     return list;

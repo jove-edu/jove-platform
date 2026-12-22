@@ -138,7 +138,7 @@ const GRADE_BAND_OPTS = opts(["g1-2", "Grades 1–2"], ["g3-5", "Grades 3–5"],
 const INTEREST_OPTS = opts(["kits-training", "Kits + Teacher Training"], ["kits", "Kits for schools"], ["training", "Teacher training"], ["lab-setup", "Lab setup"], ["custom", "Not sure yet"], ["jove-day", "JOVE Day (old)"], ["jove-quarter", "JOVE Quarter (old)"], ["jove-year", "JOVE Year (old)"], ["jove-club", "JOVE Club (old)"]);
 /** what a proposal or a training is for; the student packages stay for records made before Nov 2026 */
 const PACKAGE_OPTS = opts(["kits-training", "Kits + Teacher Training"], ["custom", "Custom"], ["jove-day", "JOVE Day (old)"], ["jove-quarter", "JOVE Quarter (old)"], ["jove-year", "JOVE Year (old)"], ["jove-club", "JOVE Club (old)"]);
-const KIT_OPTS = opts(["spark", "Spark Kit"], ["explorer", "Explorer Kit"], ["builder", "Builder Kit"], ["innovator", "Innovator AI Kit"]);
+const KIT_OPTS = opts(["spark", "Jugnu Kit"], ["explorer", "Jugaad Kit"], ["builder", "Yantra Kit"], ["innovator", "Drishti AI Kit"]);
 const PAY_MODES = opts(["upi", "UPI"], ["bank", "Bank transfer"], ["cheque", "Cheque"], ["card", "Card"], ["cash", "Cash"], ["gateway", "Payment gateway"]);
 
 export const collections: CollectionDef[] = [

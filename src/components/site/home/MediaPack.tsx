@@ -60,7 +60,7 @@ export function MediaPack() {
       <div className="container-bp relative py-24 sm:py-32 lg:py-40">
         <div className="grid gap-14 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-6 xl:col-span-5">
-            <SectionLabel index="04" light>
+            <SectionLabel light>
               Training film · {site.studio.name}
             </SectionLabel>
             <h2 id="media-title" className="mt-5 text-[clamp(2.2rem,1.2rem+3.6vw,4.5rem)] font-bold leading-[1] tracking-[-0.035em]">
@@ -80,7 +80,7 @@ export function MediaPack() {
             <ol className="mt-10 divide-y divide-paper/10 border-y border-paper/10">
               {trainingFilm.items.map((item, i) => (
                 <Reveal as="li" key={item.title} delay={i * 0.05} className="grid grid-cols-[2rem_1fr] gap-x-3 py-4 sm:grid-cols-[2rem_1fr_auto] sm:gap-x-5">
-                  <span className="font-mono text-xs text-paper/40">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="font-mono text-xs text-paper/65">{String(i + 1).padStart(2, "0")}</span>
                   <div>
                     <h3 className="font-semibold">{item.title}</h3>
                     <p className="mt-1 text-sm leading-relaxed text-paper/60">{item.detail}</p>
@@ -104,10 +104,10 @@ export function MediaPack() {
                 </Reveal>
               ))}
             </div>
-            <p className="annot mt-10 text-center text-paper/40 lg:mt-24">Illustrative footage · your film is shot at your teacher training</p>
+            <p className="annot mt-10 text-center text-paper/65 lg:mt-24">Illustrative footage · your film is shot at your teacher training</p>
           </div>
         </div>
-        <p className="mt-14 max-w-3xl text-xs leading-relaxed text-paper/40">{trainingFilm.rights}</p>
+        <p className="mt-14 max-w-3xl text-xs leading-relaxed text-paper/65">{trainingFilm.rights}</p>
       </div>
     </section>
   );

@@ -23,13 +23,8 @@ export const norm = (v: unknown) => str(v).trim().toLowerCase().replace(/\s+/g, 
 export const inr = (v: number) => formatINR(v, { decimals: !Number.isInteger(Math.round(v * 100) / 100) });
 
 /* ── kits ──────────────────────────────────────────────────────────────── */
-export const KIT_SLUGS: Record<KitId, string> = {
-  spark: "spark-kit",
-  explorer: "explorer-kit",
-  builder: "builder-kit",
-  innovator: "innovator-ai-kit",
-};
-export const kitSlug = (id: KitId) => KIT_SLUGS[id];
+/** the public address of a kit: /kits/<slug> */
+export const kitSlug = (id: KitId) => kits.find((k) => k.id === id)?.slug ?? "";
 export const getKit = (id: unknown): Kit | undefined => kits.find((k) => k.id === id);
 export { kits };
 

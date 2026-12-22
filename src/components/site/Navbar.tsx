@@ -3,11 +3,10 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
 import { Menu, ShoppingBag, X, ArrowUpRight } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
 import { Button } from "@/components/ui/Button";
-import { mainNav, site } from "@/lib/site";
+import { mainNav, prefetchFor, site } from "@/lib/site";
 import { cn, pad2 } from "@/lib/utils";
 import { CHECKOUT_LIVE } from "@/lib/shop";
 import { useCart } from "./CartProvider";
@@ -51,6 +50,7 @@ export function Navbar() {
               <li key={item.href}>
                 <Link
                   href={item.href}
+                  prefetch={prefetchFor(item.href)}
                   className={cn(
                     "group relative px-3 py-2 text-[13px] font-medium tracking-wide text-charcoal transition-colors hover:text-graphite",
                     isActive(item.href) && "text-graphite",
@@ -85,15 +85,8 @@ export function Navbar() {
         </nav>
       </header>
 
-      <AnimatePresence>
         {open && (
-          <motion.div
-            className="fixed inset-0 z-[60] flex flex-col bg-graphite text-paper lg:hidden"
-            initial={{ clipPath: "inset(0 0 100% 0)" }}
-            animate={{ clipPath: "inset(0 0 0% 0)" }}
-            exit={{ clipPath: "inset(0 0 100% 0)" }}
-            transition={{ duration: 0.6, ease: [0.76, 0, 0.24, 1] }}
-          >
+          <div className="fixed inset-0 z-[60] flex animate-[menu-open_0.5s_cubic-bezier(0.76,0,0.24,1)] flex-col bg-graphite text-paper lg:hidden">
             <div className="bp-grid-dark pointer-events-none absolute inset-0 opacity-60" />
             <div className="container-bp relative flex items-center justify-between py-4">
               <div className="w-[112px]">
@@ -105,29 +98,28 @@ export function Navbar() {
             </div>
             <ul className="container-bp relative mt-6 flex-1 space-y-1 overflow-y-auto">
               {mainNav.map((item, i) => (
-                <motion.li key={item.href} initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 + i * 0.05, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}>
-                  <Link href={item.href} className="group flex items-baseline gap-4 border-b border-paper/10 py-3.5">
-                    <span className="font-mono text-xs text-paper/40">{pad2(i + 1)}</span>
+                <li key={item.href} className="animate-[rise_0.5s_var(--ease-out-expo)_both]" style={{ animationDelay: `${150 + i * 40}ms` }}>
+                  <Link href={item.href} prefetch={prefetchFor(item.href)} className="group flex items-baseline gap-4 border-b border-paper/10 py-3.5">
+                    <span className="font-mono text-xs text-paper/65">{pad2(i + 1)}</span>
                     <span className="text-3xl font-bold tracking-tight transition-transform group-hover:translate-x-1">{item.label}</span>
-                    {item.description && <span className="ml-auto hidden text-xs text-paper/50 sm:block">{item.description}</span>}
+                    {item.description && <span className="ml-auto hidden text-xs text-paper/65 sm:block">{item.description}</span>}
                   </Link>
-                </motion.li>
+                </li>
               ))}
             </ul>
             <div className="container-bp relative space-y-3 pb-8 pt-4">
               <Button href="/contact" variant="light" size="lg" arrow className="w-full">
                 Get a Quote
               </Button>
-              <div className="annot flex flex-wrap justify-between gap-2 text-paper/50">
+              <div className="annot flex flex-wrap justify-between gap-2 text-paper/65">
                 <span>{site.tagline}</span>
                 <Link href="/hq" className="inline-flex items-center gap-1 hover:text-paper">
                   Team HQ <ArrowUpRight className="size-3" />
                 </Link>
               </div>
             </div>
-          </motion.div>
+          </div>
         )}
-      </AnimatePresence>
     </>
   );
 }

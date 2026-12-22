@@ -99,7 +99,7 @@ export const schoolDeck: Deck = {
         [teacherTraining.name, teacherTraining.price, `before GST · from ${teacherTraining.minimumTeachers} teachers`],
       ],
       foot: `${joveDayRules.advancePercent}% advance confirms the order · balance within ${joveDayRules.balanceDueDays} days of the training · GST ${joveDayRules.gstPercent}% on training`,
-      notes: "Do the arithmetic for their school aloud: kits for the grades they want, plus their teachers, on the estimator at jove.website/packages.",
+      notes: "Do the arithmetic for their school aloud: kits for the grades they want, plus their teachers, at the prices in this table.",
     },
     {
       kind: "cards",
@@ -122,7 +122,7 @@ export const schoolDeck: Deck = {
       kind: "closing",
       title: "Thank you",
       sub: "jove.website",
-      points: ["Questions?", "Try the free 3D bench: jove.website/labs", "Estimate for your school: jove.website/packages"],
+      points: ["Questions?", "Try the free 3D bench: jove.website/labs", "Kits and training for your school: jove.website/schools"],
     },
   ],
 };

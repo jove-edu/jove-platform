@@ -46,7 +46,7 @@ const REVALIDATE = 86400;
 function catalogFallback(): PublicProduct[] {
   return kits.map((k, i) => ({
     id: `kit-${k.id}`,
-    slug: k.id === "innovator" ? "innovator-ai-kit" : `${k.id}-kit`,
+    slug: k.slug,
     name: k.name,
     category: "Kits",
     kitId: k.id,
@@ -68,7 +68,14 @@ export async function getPublicProducts(): Promise<PublicProduct[]> {
     const rows = await listRecords<BaseRecord & PublicProduct>("products", { revalidate: REVALIDATE });
     const active = rows.filter((p) => p.status === "active" || p.status === "out-of-stock");
     if (!active.length) return catalogFallback();
-    return active.sort((a, b) => (Number(a.sort) || 99) - (Number(b.sort) || 99));
+    // what a kit is called, costs and contains comes from the code and the price book; the record keeps stock and status
+    const current = new Map(catalogFallback().map((k) => [k.kitId, k]));
+    return active
+      .map((p) => {
+        const kit = current.get(p.kitId);
+        return kit ? { ...kit, id: p.id, status: p.status, stock: p.stock, sort: p.sort ?? kit.sort } : p;
+      })
+      .sort((a, b) => (Number(a.sort) || 99) - (Number(b.sort) || 99));
   } catch {
     return catalogFallback();
   }

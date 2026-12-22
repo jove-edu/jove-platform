@@ -50,7 +50,7 @@ export function KitStickers({ q }: { q: Q }) {
 
   const { settings, loading } = useSettings();
   const info = useBrochureInfo(q);
-  const url = info.link(`/shop/${kitSlug(kit.id)}`);
+  const url = info.link(`/kits/${kitSlug(kit.id)}`);
   const qr = useQr(url);
   const band = gradeBands.find((b) => b.kitId === kit.id);
 

@@ -14,8 +14,8 @@ function JourneyDiagram() {
     <div className="relative mt-14 rounded-[var(--radius-md)] border border-graphite/15 bg-paper-50/80 p-6 shadow-[var(--shadow-paper)] sm:p-8 lg:mt-16">
       <CornerMarks />
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="annot text-blueprint">Fig. 05 — Every build on the 3D bench</p>
-        <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-charcoal">Same parts as our kits · free · no sign-up</p>
+        <p className="annot text-blueprint">Every build on the 3D bench</p>
+        <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-charcoal">Free · no sign-up</p>
       </div>
       <ol className="mt-8 grid grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-4 lg:gap-0">
         {labStages.map((s, i) => (
@@ -48,10 +48,9 @@ export function LabsTeaser() {
       <div className="container-bp relative">
         <SectionHeading
           id="labs-title"
-          index="05"
           eyebrow="Virtual Labs · free"
           title={["Try the kits", "before they arrive."]}
-          intro="A free 3D bench with the same parts as our kits: wire a circuit pin by pin, switch on and see it work. No sign-up, no install. At home or on the classroom projector."
+          intro="A free 3D bench: wire a circuit pin by pin, switch on and see it work. No sign-up, no install. At home or on the classroom projector."
           action={
             <Button href="/labs" variant="secondary" arrow>
               Open the 3D bench
@@ -66,6 +65,7 @@ export function LabsTeaser() {
             <Reveal as="li" key={lab.slug} delay={(i % 3) * 0.08} className={RAIL_ITEM}>
               <Link
                 href={`/labs#${lab.slug}`}
+                prefetch={false}
                 className="group flex h-full flex-col overflow-hidden rounded-[var(--radius-md)] border border-graphite/15 bg-paper-50 shadow-[var(--shadow-paper)] transition-all duration-500 ease-[var(--ease-out-expo)] hover:-translate-y-1 hover:shadow-[var(--shadow-lift)]"
               >
                 <div className="relative aspect-[16/10] overflow-hidden border-b border-graphite/10 bg-paper">

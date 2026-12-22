@@ -682,7 +682,7 @@ function InsideOffers() {
 
 export function PricingBrochure({ q }: { q: Q }) {
   const info = useBrochureInfo(q);
-  const qrSrc = useQr(info.link("/packages"), "#2b2b2b", "#f5f1e8");
+  const qrSrc = useQr(info.link("/schools"), "#2b2b2b", "#f5f1e8");
   const valid = (q.valid ?? "").trim();
 
   return (

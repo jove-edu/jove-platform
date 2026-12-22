@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Montserrat, JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -14,6 +15,16 @@ const mono = JetBrains_Mono({
   subsets: ["latin"],
   display: "swap",
   weight: ["400", "500"],
+});
+
+/** Montserrat's ₹ on its own (1 KB). Without it, one ₹ downloads the whole 67 KB extended-Latin file. */
+const rupee = localFont({
+  src: "./fonts/rupee-montserrat.woff2",
+  variable: "--font-rupee",
+  display: "swap",
+  weight: "100 900",
+  adjustFontFallback: false,
+  declarations: [{ prop: "unicode-range", value: "U+20B9" }],
 });
 
 export const metadata: Metadata = {
@@ -56,7 +67,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en-IN" className={`${montserrat.variable} ${mono.variable}`} suppressHydrationWarning>
+    <html lang="en-IN" className={`${rupee.variable} ${montserrat.variable} ${mono.variable}`} suppressHydrationWarning>
       <body className="min-h-dvh antialiased">{children}</body>
     </html>
   );

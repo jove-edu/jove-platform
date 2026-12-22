@@ -13,6 +13,9 @@
  */
 import type { GradeBandId, KitId } from "@/lib/content/business";
 
+/** The kit range the prices belong to. A price book saved for an earlier range does not price today's kits. */
+export const KIT_RANGE = "2026-12";
+
 /** How an automatically worked-out price is rounded up. */
 export type Rounding = "none" | "9" | "49-99" | "99";
 
@@ -126,6 +129,8 @@ export const RESERVED_COST_LINES = ["consumables", "worksheets", "certificates",
 export interface PublicPrices {
   /** short fingerprint of everything below: HQ compares it with the one in the running build */
   stamp: string;
+  /** the range the kit prices were saved for (KIT_RANGE); missing on books saved before Dec 2026 */
+  kitRange?: string;
   kits: Record<KitId, { mrp: number; schoolPrice: number }>;
   schoolDiscountPercent: number;
   bands: Record<GradeBandId, BandPrices>;

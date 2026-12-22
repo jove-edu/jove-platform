@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowRight, BellRing, Zap } from "lucide-react";
 import { Button, buttonClass } from "@/components/ui/Button";
 import { useCart } from "@/components/site/CartProvider";
@@ -23,7 +22,6 @@ export function PurchasePanel({ product }: { product: ShopProduct }) {
 /** Quantity, Add to cart and Buy now for a product page — plus a sticky mobile buy bar once the panel scrolls away. */
 function BuyPanel({ product }: { product: ShopProduct }) {
   const router = useRouter();
-  const reduce = useReducedMotion();
   const { add, ready, lines, subtotal } = useCart();
   const [qty, setQty] = useState(1);
   const [buying, setBuying] = useState(false);
@@ -65,7 +63,7 @@ function BuyPanel({ product }: { product: ShopProduct }) {
           <Button href="/contact" variant="secondary">
             <BellRing className="size-4" aria-hidden /> Ask about restock
           </Button>
-          <Button href="/shop" variant="ghost">
+          <Button href="/#kits" variant="ghost">
             See other kits
           </Button>
         </div>
@@ -110,15 +108,8 @@ function BuyPanel({ product }: { product: ShopProduct }) {
       </div>
 
       {/* Sticky buy bar (mobile & tablet) */}
-      <AnimatePresence>
         {showBar && (
-          <motion.div
-            initial={reduce ? { opacity: 0 } : { y: "100%" }}
-            animate={reduce ? { opacity: 1 } : { y: 0 }}
-            exit={reduce ? { opacity: 0 } : { y: "100%" }}
-            transition={{ duration: reduce ? 0.01 : 0.4, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed inset-x-0 bottom-[var(--consent-offset,0px)] z-40 border-t border-graphite/15 bg-paper/95 shadow-[0_-8px_30px_rgb(22_22_22/0.08)] backdrop-blur-md lg:hidden"
-          >
+          <div className="fixed animate-[line-up_0.4s_var(--ease-out-expo)] inset-x-0 bottom-[var(--consent-offset,0px)] z-40 border-t border-graphite/15 bg-paper/95 shadow-[0_-8px_30px_rgb(22_22_22/0.08)] backdrop-blur-md lg:hidden">
             <div className="container-bp flex items-center gap-3 py-3">
               <div className="min-w-0 flex-1">
                 <p className="truncate text-sm font-semibold text-graphite">{product.name}</p>
@@ -128,9 +119,8 @@ function BuyPanel({ product }: { product: ShopProduct }) {
               </div>
               <AddToCartButton product={product} qty={qty} size="md" label="Add" className={cn("shrink-0")} />
             </div>
-          </motion.div>
+          </div>
         )}
-      </AnimatePresence>
     </>
   );
 }

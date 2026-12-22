@@ -45,15 +45,15 @@ const sections: LegalSection[] = [
         <UL
           items={[
             <span key="1">
-              <strong>Kits for schools:</strong> Robotics, AI &amp; Machine Learning kits for Grades 1 to 10 in class sets, with lesson plans, at the school price shown on our{" "}
-              <A href="/packages">pricing</A> page.
+              <strong>Kits for schools:</strong> Robotics, AI &amp; Machine Learning kits for Grades 1 to 10 in class sets, with lesson plans, with teacher training, on quote, as set out on our{" "}
+              <A href="/schools">schools</A> page.
             </span>,
             <span key="2">
               <strong>{teacherTraining.name}:</strong> hands-on training on the school’s campus that prepares its teachers to teach with our kits, with a certificate for every teacher who completes it. With Kits + Teacher
               Training, {site.studio.name} films the training for the school.
             </span>,
             <span key="3">
-              <strong>Virtual Labs:</strong> a free, browser-based 3D bench where learners wire and run builds made with the same parts as our kits.
+              <strong>Virtual Labs:</strong> a free, browser-based 3D bench where learners wire and run electronics builds.
             </span>,
             <span key="4">
               <strong>Online store:</strong> robotics and AI kits sold to parents, students, schools and clubs.

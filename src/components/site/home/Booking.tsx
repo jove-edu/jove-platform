@@ -10,7 +10,7 @@ const STEPS = [
   { title: "A call with a founder", body: "Shivaprasad, our Founder & CEO, calls to understand your classes and suggest the right kits for each grade." },
   {
     title: "Written quote",
-    body: `Kits at the school price (GST included, from ${trainingRules.minimumKits} kits) and training at ${teacherTraining.price} plus GST, from ${teacherTraining.minimumTeachers} teachers.`,
+    body: `Kits for the classes you choose (GST included, from ${trainingRules.minimumKits} kits) and training at ${teacherTraining.price} plus GST, from ${teacherTraining.minimumTeachers} teachers.`,
   },
   { title: "Kits delivered, teachers trained", body: `We deliver the kits and train your teachers on campus in ${teacherTraining.hours} hours, with the film crew. Your teachers start teaching the next week.` },
 ];
@@ -29,7 +29,7 @@ export function Booking() {
       <div className="container-bp relative">
         <div className="sketch-frame grid bg-paper-50/85 shadow-[var(--shadow-lift)] lg:grid-cols-12">
           <div className="border-b border-graphite/15 p-6 sm:p-10 lg:col-span-5 lg:border-b-0 lg:border-r lg:p-12">
-            <SectionLabel index="11">Get a quote</SectionLabel>
+            <SectionLabel>Get a quote</SectionLabel>
             <h2 id="book-title" className="mt-5 text-[clamp(2rem,1.2rem+3vw,3.5rem)] font-bold leading-[1.02] tracking-[-0.03em] text-graphite">
               <RevealLines lines={["Kits and training", "for your school."]} />
             </h2>

@@ -22,7 +22,7 @@
  *  are INCLUSIVE of GST.
  * ─────────────────────────────────────────────────────────────────────────────
  */
-import type { PublicPrices } from "@/lib/pricebook/types";
+import { KIT_RANGE, type PublicPrices } from "@/lib/pricebook/types";
 
 const live: Partial<PublicPrices> = (() => {
   try {
@@ -428,6 +428,8 @@ export type KitId = "spark" | "explorer" | "builder" | "innovator";
 
 export interface Kit {
   id: KitId;
+  /** public address: /kits/<slug> */
+  slug: "jugnu" | "jugaad" | "yantra" | "drishti";
   sku: string;
   name: string;
   grades: string;
@@ -445,79 +447,87 @@ export interface Kit {
   box: { label: string; length: number; width: number; height: number };
 }
 
+/**
+ * The kit range on sale. The ids (spark, explorer, builder, innovator) are the ones every saved HQ record uses, so they
+ * stay; since Dec 2026 they stand for Jugnu, Jugaad, Yantra and Drishti AI. What the public pages say about each kit
+ * comes from content/public/<slug>.json. Weights and box sizes are still those of the earlier kits: check before printing.
+ */
 const KITS: Kit[] = [
   {
     id: "spark",
-    sku: "JOVE-KIT-SPK",
-    name: "JOVE Spark Kit",
-    grades: "Grades 1–2 · Ages 6–8",
-    project: "Light-up Cardboard Robot + Spinning Fan Hat",
-    description:
-      "A first robot for little hands. No soldering, no screens — just a battery, a switch, lights, a buzzer and a motor that turn a die-cut cardboard robot into a glowing, buzzing, spinning buddy.",
-    mrp: 599,
-    schoolPrice: 539,
+    slug: "jugnu",
+    sku: "JOVE-KIT-JGN",
+    name: "JOVE Jugnu Kit",
+    grades: "Class 1–2 · Ages 6–8",
+    project: "25 light, sound and motion projects",
+    description: "A first electronics kit: lights, a buzzer, a motor and magnets that clip together. No coding, no breadboard and no soldering.",
+    mrp: 1299,
+    schoolPrice: 1169,
     image: "/images/kits/kit-spark.webp",
-    highlights: ["No soldering", "Learn circuits by playing", "8-page illustrated activity book", "Free 3D bench build: Robot Buddy"],
-    inTheBox: ["Die-cut cardboard robot sheet", "Battery holder with switch + 2 AA cells", "4 LEDs, buzzer, mini motor + fan", "Crocodile-clip wires & copper tape", "Stickers & googly eyes", "Activity booklet"],
+    highlights: ["No soldering", "No coding, no screen", "25 projects in one box", "Picture build-book"],
+    inTheBox: ["2×AA battery box with switch", "AA batteries", "Crocodile-clip leads", "LEDs, 5 mm assorted + 2 colour-changing", "Active buzzer", "130 DC motor", "Propeller, 2 wheels, pulley set", "Push buttons + slide switch", "Tilt switch", "Reed switch + magnet", "Dark-sensor module (LDR)", "Copper tape, 3 m", "CR2032 coin cells", "Aluminium foil + 1 m bare wire", "Die-cut printed card sheets (9)", "Craft pack: sticks, straws, bands, tape", "Picture build-book, 24 pages + 12 challenge cards"],
     weightGrams: 280,
     aaCells: 2,
     box: { label: "7 × 7 × 2 in", length: 178, width: 178, height: 51 },
   },
   {
     id: "explorer",
-    sku: "JOVE-KIT-EXP",
-    name: "JOVE Explorer Kit",
-    grades: "Grades 3–5 · Ages 8–11",
-    project: "Light-Seeking Robot Car",
-    description:
-      "Build a two-motor robot car with real light sensors that chases a torch around the room. Breadboard circuits, transistors and screws — a genuine engineering build sized for young makers.",
-    mrp: 1299,
-    schoolPrice: 1169,
+    slug: "jugaad",
+    sku: "JOVE-KIT-JGD",
+    name: "JOVE Jugaad Kit",
+    grades: "Class 3–5 · Ages 8–11",
+    project: "27 plug-in robotics and block coding projects",
+    description: "Sensors, motors and a servo that plug into one board, programmed with blocks. No soldering and no breadboard.",
+    mrp: 3499,
+    schoolPrice: 3149,
     image: "/images/kits/kit-explorer.webp",
-    highlights: ["Real sensors & transistor logic", "Solder-free breadboard build", "16-page colour build guide", "Free 3D bench build: Mission 1 LED"],
-    inTheBox: ["Laser-cut chassis + castor", "2 geared BO motors + wheels", "4×AA holder + cells", "Mini breadboard, 2 light sensors, transistors", "LEDs, resistors, jumper wires", "Mini screwdriver & hardware", "Build guide"],
+    highlights: ["No soldering", "Block coding", "27 projects in one box", "Plug-in sensors and motors"],
+    inTheBox: ["Uno-compatible board (CH340, Type-C)", "Sensor shield with built-in motor driver", "USB cable", "IR sensor modules", "LDR (light) modules", "Ultrasonic sensor HC-SR04", "Soil / rain probe module", "Buzzer module", "Traffic-light LED module", "Button modules", "SG90 servo", "BO gear motors", "Wheels + caster", "4×AA holder + batteries", "Laser-cut chassis + mounts", "Card build sheets (gate, bin, street, house)", "3-pin plug-in cables", "Screws, standoffs, screwdriver", "Build guide, 40 pages + 12 challenge cards"],
     weightGrams: 520,
     aaCells: 4,
     box: { label: "7 × 5 × 2.5 in", length: 178, width: 127, height: 64 },
   },
   {
     id: "builder",
-    sku: "JOVE-KIT-BLD",
-    name: "JOVE Builder Kit",
-    grades: "Grades 6–8 · Ages 11–14",
-    project: "Smart Obstacle-Avoiding Robot Car (Arduino)",
-    description:
-      "An Arduino-powered smart car with an ultrasonic 'eye' on a servo, line-following IR sensors and a motor driver. Program it to dodge walls, follow lines and play tunes — 10 projects in one box.",
-    mrp: 2999,
-    schoolPrice: 2699,
+    slug: "yantra",
+    sku: "JOVE-KIT-YNT",
+    name: "JOVE Yantra Kit",
+    grades: "Class 6–8 · Ages 11–14",
+    project: "27 ESP32 robotics and IoT projects",
+    description: "Breadboard wiring, text code and the internet of things on one ESP32 board: a rover, a weather station, alarms and more.",
+    mrp: 4799,
+    schoolPrice: 4319,
     image: "/images/kits/kit-builder.webp",
-    highlights: ["Arduino-compatible board + USB", "10 guided projects", "32-page guide + video lessons", "Free 3D bench build: Blink"],
-    inTheBox: ["Arduino Uno-compatible board + cable", "Motor driver shield", "2WD chassis with motors & wheels", "Ultrasonic sensor + servo mount", "2 IR line sensors", "6×AA battery holder", "Breadboard, buzzer, LEDs, wires", "Screwdriver & hardware", "Project guide"],
+    highlights: ["ESP32 with Wi-Fi and Bluetooth", "Real breadboard wiring", "27 projects in one box", "Arduino C code"],
+    inTheBox: ["ESP32 dev board (WiFi + Bluetooth)", "ESP32 expansion / terminal board", "USB cable", "Breadboard (400) + jumper set", "Motor driver (TB6612 / L298)", "BO gear motors", "Wheels + caster", "Laser-cut chassis", "0.96\" OLED display (I2C)", "DHT11 temperature and humidity", "PIR motion sensor", "MQ-2 gas / smoke sensor", "Ultrasonic sensor HC-SR04", "IR sensor modules", "LDR + soil probe", "SG90 servo", "Mini water pump + 1 m tube", "Relay module (batteries only)", "Buzzer, RGB LED, buttons, resistors", "6×AA holder with switch + cells", "Screws, standoffs, screwdriver", "Build guide, 56 pages + 12 challenge cards"],
     weightGrams: 900,
     aaCells: 6,
     box: { label: "8 × 6 × 3 in", length: 203, width: 152, height: 76 },
   },
   {
     id: "innovator",
-    sku: "JOVE-KIT-INV",
-    name: "JOVE Innovator AI Kit",
-    grades: "Grades 9–10 · Ages 14–16",
-    project: "AI Vision Pan-Tilt Robot",
-    description:
-      "A camera robot that sees. Train your own image-recognition model, run it with an ESP32 camera and make a pan-tilt head track faces and objects. Includes IoT sensors and a mini display for 15+ AI & IoT projects.",
-    mrp: 4499,
-    schoolPrice: 4049,
+    slug: "drishti",
+    sku: "JOVE-KIT-DRS",
+    name: "JOVE Drishti AI Kit",
+    grades: "Class 9–10 · Ages 14–16",
+    project: "Teach a camera and a microphone: 27 AI projects",
+    description: "Students collect data, train their own models and connect them to servos and sensors, and question what the AI gets wrong.",
+    mrp: 7499,
+    schoolPrice: 6749,
     image: "/images/kits/kit-innovator.webp",
-    highlights: ["ESP32 camera + Wi-Fi", "Train real AI models", "15+ AI & IoT projects", "48-page guide + online AI course"],
-    inTheBox: ["ESP32-CAM + programmer board", "ESP32 DevKit", "Pan-tilt bracket + 2 servos", "0.96\" OLED display", "IMU, ultrasonic, PIR & temperature sensors", "830-point breadboard + wires", "Power module + cables", "Acrylic base & hardware", "AI project guide"],
+    highlights: ["Camera and microphone", "Train your own AI models", "27 projects in one box", "Bias, privacy and consent covered"],
+    inTheBox: ["ESP32-S3 dev board", "ESP32-CAM + USB programmer", "USB cables", "Pan-tilt bracket + 2 SG90 servos", "Extra SG90 servo", "INMP441 I2S microphone", "0.96\" OLED display", "Ultrasonic sensor", "PIR motion sensor", "DHT11 temperature and humidity", "130 motor + fan + driver", "Breadboard + jumpers", "Buzzer, RGB LED, buttons", "5 V 2 A adapter", "Acrylic base + camera stand", "AI cards and props (waste, leaves, fruit, helmet)", "Screws and standoffs", "Guide, 64 pages + challenge cards"],
     weightGrams: 1100,
     aaCells: null,
     box: { label: "9 × 8 × 2.5 in", length: 229, width: 203, height: 64 },
   },
 ];
 
+/** Kit prices saved in HQ count only when they were saved for this range, never the prices of the kits it replaced. */
+const savedKits = live.kitRange === KIT_RANGE ? live.kits : undefined;
+
 export const kits: Kit[] = KITS.map((k) => {
-  const saved = live.kits?.[k.id];
+  const saved = savedKits?.[k.id];
   return { ...k, mrp: pick(saved?.mrp, k.mrp), schoolPrice: pick(saved?.schoolPrice, k.schoolPrice) };
 });
 
@@ -548,7 +558,7 @@ export const offers: Offer[] = [
     name: "Kits for schools",
     headline: "JOVE kits in class sets, at the school price.",
     priceNote: `${schoolPrices()} per kit (incl. GST) · from ${trainingRules.minimumKits} kits · ${schoolDiscountPercent}% off MRP`,
-    includes: ["Spark, Explorer, Builder and Innovator kits for Grades 1–10", "A printed build guide in every kit", "Lesson plans for teachers", "The free 3D practice bench"],
+    includes: ["Jugnu, Jugaad, Yantra and Drishti AI kits for Class 1–10", "A printed build guide in every kit", "Lesson plans for teachers", "The free 3D practice bench"],
     idealFor: "Schools whose teachers already run hands-on science or ATL sessions.",
   },
   {
@@ -582,11 +592,11 @@ export const showpieces = "6-axis arm, robot dog, AI camera, arena mats";
 
 export const faqs = [
   { q: "What does JOVE do for a school?", a: `We supply Robotics & AI kits in class sets and train your teachers to teach with them. Teachers get ${teacherTraining.hours} hours of hands-on training on your campus, lesson plans for every project and a JOVE certificate, so robotics runs in your classes all year.` },
-  { q: "How is pricing calculated?", a: `Kits are priced per kit at the school price (${schoolPrices()} by kit, GST included, from ${trainingRules.minimumKits} kits). Teacher training is ${teacherTraining.price} plus GST, from ${teacherTraining.minimumTeachers} teachers. Ask us for a quote for the grades you want.` },
+  { q: "How is pricing calculated?", a: `Kits for a school are quoted for the classes and quantity you need, GST included, from ${trainingRules.minimumKits} kits. Teacher training is ${teacherTraining.price} plus GST, from ${teacherTraining.minimumTeachers} teachers. Ask us for a quote for the grades you want.` },
   { q: "Which kit is right for which grade?", a: listAnd(kits.map((k) => `${k.name.replace(/^JOVE\s+/, "")} for ${k.grades.split("·")[0].trim()}`)) + "." },
   { q: "What do teachers get from the training?", a: "They build every project themselves, learn how to run it in class and how to fix the usual faults, and receive lesson plans, teacher guides and a certificate. They can rehearse each build on the free 3D practice bench before the class." },
   { q: "Is the training filmed?", a: "Yes. Our in-house studio, FrameMind AI Studio, films the training day and gives the school a short film and edited photos for its website and social media." },
   { q: "What do you need from the school?", a: "A room with tables and power points, a projector or screen, and the teachers for the session. We bring the kits, tools and everything for the training." },
-  { q: "Can we try it first?", a: "Yes. The free Virtual Lab is a 3D bench with the same parts as our kits: anyone can wire a circuit, switch on and see it work. We can also show a kit at your school." },
-  { q: "Which boards and syllabi do you align to?", a: "The kits and lesson plans support CBSE, ICSE and State Board science and computer-science outcomes, NEP 2020's emphasis on experiential learning and coding, and the Atal Tinkering Lab framework." },
+  { q: "Can we try it first?", a: "Yes. The free Virtual Lab is a 3D bench: anyone can wire a circuit, switch on and see it work. We can also show a kit at your school." },
+  { q: "Which boards and syllabi do you align to?", a: "Each guided project names the topic it maps to: NCF Foundational Stage for Class 1–2, NCERT Our Wondrous World for Class 3–5, NCERT Curiosity for Class 6–8, and CBSE AI (417) with Science for Class 9–10. Teachers should confirm against their current syllabus." },
 ];

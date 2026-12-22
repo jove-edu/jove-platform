@@ -67,10 +67,10 @@ const nameParts = [
 
 const mrps = kits.map((k) => k.mrp);
 const loopNodes: LoopNode[] = [
-  { n: "01", mode: "In class · kits", title: "Kits", line: "Class sets for Grades 1–10, with lesson plans.", href: "/programs" },
-  { n: "02", mode: "On campus · training", title: "Teacher training", line: "Teachers trained and certified to teach the kits.", href: "/programs#training" },
+  { n: "01", mode: "In class · kits", title: "Kits", line: "Four kits for Class 1–10, at home or in class sets.", href: "/schools" },
+  { n: "02", mode: "On campus · training", title: "Teacher training", line: "Teachers trained and certified to teach the kits.", href: "/schools#training" },
   { n: "03", mode: "Online · free", title: "Virtual Labs", line: labStages.map((s) => s.label).join(" → "), href: "/labs" },
-  { n: "04", mode: "Online · at home", title: "Kit Store", line: `Kits from ${formatINR(Math.min(...mrps))} to ${formatINR(Math.max(...mrps))} to keep building.`, href: "/shop" },
+  { n: "04", mode: "Online · at home", title: "Kits at home", line: `Kits from ${formatINR(Math.min(...mrps))} to ${formatINR(Math.max(...mrps))} to keep building.`, href: "/#kits" },
 ];
 
 const founderRoles: Record<string, { area: string; detail: string }[]> = {
@@ -109,7 +109,7 @@ const commitments = [
   },
   {
     icon: GraduationCap,
-    title: "NEP 2020-aligned",
+    title: "Mapped to the syllabus",
     body: "Experiential, hands-on, coding-from-early-grades learning — supporting CBSE, ICSE and State Board outcomes and the Atal Tinkering Lab framework.",
   },
 ];
@@ -328,7 +328,7 @@ export default async function AboutPage() {
             <Reveal delay={0.15} className="lg:col-span-5">
               <div className="relative rounded-[var(--radius-lg)] border border-paper/15 bg-ink/40 p-5 sm:p-8">
                 <CornerMarks className="text-paper/40" />
-                <p className="annot mb-3 flex items-center justify-between text-paper/45">
+                <p className="annot mb-3 flex items-center justify-between text-paper/65">
                   <span>Fig. 03 — Definition</span>
                   <span className="font-mono">vi·sion·a·tion</span>
                 </p>
@@ -477,10 +477,10 @@ export default async function AboutPage() {
               {[
                 { k: "In class", t: "Kits and lesson plans", d: "Grade-wise kits in class sets for Grades 1–10, with a lesson plan for every project." },
                 { k: "Training", t: "Teachers trained and certified", d: `Hands-on training on campus, filmed by ${site.studio.name} for the school.` },
-                { k: "Online", t: "Virtual Labs & kit store", d: `A free 3D bench with the same parts as our kits (${labs.length} builds: ${labStages.map((s) => s.label.toLowerCase()).join(" → ")}) and take-home kits to keep building.` },
+                { k: "Online", t: "Virtual Labs & kit store", d: `A free 3D bench to practise on (${labs.length} builds: ${labStages.map((s) => s.label.toLowerCase()).join(" → ")}) and take-home kits to keep building.` },
               ].map((r, i) => (
                 <Reveal as="li" key={r.k} delay={0.1 + i * 0.08} className="grid grid-cols-[84px_1fr] gap-4 border-t border-paper/15 pt-5">
-                  <span className="annot pt-1 text-paper/50">{r.k}</span>
+                  <span className="annot pt-1 text-paper/65">{r.k}</span>
                   <div>
                     <p className="font-semibold">{r.t}</p>
                     <p className="mt-1 text-sm leading-relaxed text-paper/60">{r.d}</p>
@@ -503,7 +503,7 @@ export default async function AboutPage() {
               { k: "Teacher training", v: `${teacherTraining.hours} h`, s: "Hands-on, on campus, certified" },
             ].map((s) => (
               <div key={s.k} className="bg-ink px-5 py-6">
-                <dt className="annot text-paper/45">{s.k}</dt>
+                <dt className="annot text-paper/65">{s.k}</dt>
                 <dd>
                   <span className="mt-2 block font-mono text-3xl font-medium tracking-tight">{s.v}</span>
                   <span className="mt-1 block text-xs leading-snug text-paper/55">{s.s}</span>
@@ -614,7 +614,7 @@ export default async function AboutPage() {
                 <span className="grid size-12 place-items-center rounded-full border border-paper/25 transition-colors duration-500 group-hover:border-paper/60">
                   <c.icon className="size-5" strokeWidth={1.5} aria-hidden />
                 </span>
-                <p className="mt-6 font-mono text-[11px] tracking-[0.15em] text-paper/45">C-{String(i + 1).padStart(2, "0")}</p>
+                <p className="mt-6 font-mono text-[11px] tracking-[0.15em] text-paper/65">C-{String(i + 1).padStart(2, "0")}</p>
                 <h3 className="mt-2 text-lg font-bold leading-snug">{c.title}</h3>
                 <p className="mt-3 text-[14px] leading-relaxed text-paper/65">{c.body}</p>
               </Reveal>
@@ -654,7 +654,7 @@ export default async function AboutPage() {
         title={["Be one of our", "first schools."]}
         body="We're taking our first school orders now. Kits for your classes, your teachers trained to teach them, and a film of the training to share."
         primary={{ label: "Get a quote", href: "/contact" }}
-        secondary={{ label: "Explore programmes", href: "/programs" }}
+        secondary={{ label: "Explore programmes", href: "/schools" }}
       />
     </>
   );

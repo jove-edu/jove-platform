@@ -36,7 +36,7 @@ export function buildContactTabs(): ContactTabData[] {
       title: "Kits and teacher training for your school",
       blurb: "Tell us a little about your school. A founder will call you, understand your classes and come back with a written quote.",
       points: [
-        `Class sets of kits for Grades 1–10 at the school price, from ${trainingRules.minimumKits} kits (GST included).`,
+        `Class sets of kits for Grades 1–10 from ${trainingRules.minimumKits} kits, on a written quote.`,
         `Teacher training at ${teacherTraining.price} plus GST, ${teacherTraining.hours} hours on your campus, from ${teacherTraining.minimumTeachers} teachers. A ${joveDayRules.advancePercent}% advance confirms the order.`,
         "Lesson plans, teacher certificates and a short film of the training day are included.",
       ],
@@ -49,8 +49,8 @@ export function buildContactTabs(): ContactTabData[] {
       title: "Robotics kits for your school or club",
       blurb: "Ordering for a classroom, a tinkering lab or a whole grade? Tell us the kit and the quantity and we will send a quote.",
       points: [
-        "Four kits, from the Spark Kit for Grades 1–2 to the Innovator AI Kit for Grades 9–10.",
-        "Single kits can be ordered straight from the online store, no enquiry needed.",
+        "Four kits: Jugnu for Class 1–2, Jugaad for Class 3–5, Yantra for Class 6–8 and Drishti AI for Class 9–10.",
+        "Buying one kit for a child? Join the waitlist on the kit's own page.",
         `Store orders ship free above ${formatINR(FREE_SHIPPING_ABOVE)}; bulk orders are quoted individually.`,
       ],
       submitLabel: "Request a kit quote",

@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { usePathname } from "next/navigation";
-import { motion, AnimatePresence } from "motion/react";
 import { CheckCircle2, Loader2, Send } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Checkbox, Field, Input, Select, Textarea } from "@/components/ui/form";
@@ -53,9 +52,8 @@ export function LeadForm({ kind = "workshop", className, submitLabel, dark }: { 
 
   return (
     <div className={cn("relative", className)}>
-      <AnimatePresence mode="wait">
         {state === "done" ? (
-          <motion.div key="done" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="flex flex-col items-start gap-4 py-10">
+          <div role="status" className="flex animate-[rise_0.5s_var(--ease-out-expo)] flex-col items-start gap-4 py-10">
             <CheckCircle2 className={cn("size-12", dark ? "text-paper" : "text-graphite")} strokeWidth={1.25} />
             <h3 className="text-2xl font-bold">Received — thank you!</h3>
             <p className={cn("max-w-md text-sm leading-relaxed", dark ? "text-paper/70" : "text-charcoal")}>
@@ -66,9 +64,9 @@ export function LeadForm({ kind = "workshop", className, submitLabel, dark }: { 
             <Button variant={dark ? "outline-light" : "secondary"} size="sm" onClick={() => setState("idle")}>
               Send another
             </Button>
-          </motion.div>
+          </div>
         ) : (
-          <motion.form key="form" onSubmit={onSubmit} className={cn("grid gap-5 sm:grid-cols-2", labelTone)} initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+          <form onSubmit={onSubmit} className={cn("grid gap-5 sm:grid-cols-2", labelTone)}>
             {/* honeypot */}
             <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
 
@@ -151,16 +149,15 @@ export function LeadForm({ kind = "workshop", className, submitLabel, dark }: { 
             </Field>
 
             <div className="flex flex-col gap-3 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
-              <p className={cn("text-xs", dark ? "text-paper/50" : "text-blueprint")}>We reply within one working day. No spam, ever.</p>
+              <p className={cn("text-xs", dark ? "text-paper/65" : "text-blueprint")}>We reply within one working day. No spam, ever.</p>
               <Button type="submit" variant={dark ? "light" : "primary"} size="lg" disabled={state === "sending"}>
                 {state === "sending" ? <Loader2 className="size-4 animate-spin" /> : <Send className="size-4" />}
                 {submitLabel || (kind === "trainer" ? "Apply as trainer" : kind === "workshop" ? "Request a quote" : "Send message")}
               </Button>
             </div>
             {state === "error" && <p className="text-sm text-bad sm:col-span-2">{error}</p>}
-          </motion.form>
+          </form>
         )}
-      </AnimatePresence>
     </div>
   );
 }

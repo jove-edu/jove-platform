@@ -11,7 +11,7 @@ export const site = {
   pillars: ["Robotics", "AI", "STEM Education", "Real-World Skills"],
   headline: "Building Real-World Skills Through Robotics & AI",
   description:
-    "JOVE supplies Robotics & AI kits to schools and trains their teachers to teach with them, Grades 1 to 10: class sets of kits, hands-on teacher training and certification, lesson plans for every project and a free 3D practice bench. Our in-house studio, FrameMind AI Studio, films your teachers' training day.",
+    "JOVE makes robotics and AI kits for Class 1 to 10, for children at home and for whole classes at school. Schools can also have their teachers trained on campus. There is a free 3D bench to practise on.",
   // the live domain is the default in production, so links, QR codes and share previews are right even if the env var is missing
   url: (process.env.NEXT_PUBLIC_SITE_URL || (process.env.NODE_ENV === "production" ? "https://www.jove.website" : "http://localhost:3000")).replace(/\/+$/, ""),
   location: process.env.NEXT_PUBLIC_LOCATION || "Bagalkot, Karnataka",
@@ -54,40 +54,50 @@ export const site = {
 
 export type NavItem = { label: string; href: string; description?: string };
 
+/** The 3D bench pulls in a whole 3D engine, so its links must not be fetched ahead of a click. */
+export const prefetchFor = (href: string) => (/^\/labs([/#?]|$)/.test(href) ? false : undefined);
+
 export const mainNav: NavItem[] = [
   { label: "Home", href: "/" },
-  { label: "About", href: "/about", description: "Our story, mission and founders" },
-  { label: "Programs", href: "/programs", description: "Kits and lessons for Grades 1–10" },
-  { label: "Packages", href: "/packages", description: "Kits + teacher training, and pricing" },
-  { label: "Virtual Labs", href: "/labs", description: "A free 3D bench with our kit parts" },
-  { label: "Shop", href: "/shop", description: "Robotics & AI kits" },
+  { label: "Jugnu", href: "/kits/jugnu", description: "Class 1–2" },
+  { label: "Jugaad", href: "/kits/jugaad", description: "Class 3–5" },
+  { label: "Yantra", href: "/kits/yantra", description: "Class 6–8" },
+  { label: "Drishti AI", href: "/kits/drishti", description: "Class 9–10" },
+  { label: "Projects", href: "/projects", description: "Everything the kits build" },
+  { label: "Schools", href: "/schools", description: "Kits for classes, and teacher training" },
+  { label: "3D bench", href: "/labs", description: "Free, in the browser" },
+  { label: "About", href: "/about", description: "Our story and founders" },
 ];
 
 export const footerNav: { title: string; items: NavItem[] }[] = [
   {
-    title: "For Schools",
+    title: "Kits",
     items: [
-      { label: "Programs", href: "/programs" },
-      { label: "Packages & Pricing", href: "/packages" },
-      { label: "Get a Quote", href: "/contact" },
-      { label: "Where We Work", href: "/areas" },
-      { label: "Testimonials", href: "/testimonials" },
+      { label: "Jugnu, Class 1–2", href: "/kits/jugnu" },
+      { label: "Jugaad, Class 3–5", href: "/kits/jugaad" },
+      { label: "Yantra, Class 6–8", href: "/kits/yantra" },
+      { label: "Drishti AI, Class 9–10", href: "/kits/drishti" },
+      { label: "All projects", href: "/projects" },
+      { label: "Free 3D bench", href: "/labs" },
     ],
   },
   {
-    title: "Learn & Shop",
+    title: "Schools",
     items: [
-      { label: "Virtual Labs", href: "/labs" },
-      { label: "Robotics Kits", href: "/shop" },
-      { label: "Verify a Certificate", href: "/verify" },
-      { label: "Careers", href: "/careers" },
+      { label: "Kits and training", href: "/schools" },
+      { label: "Get a quote", href: "/contact" },
+      { label: "Where we work", href: "/areas" },
+      { label: "Testimonials", href: "/testimonials" },
+      { label: "Verify a certificate", href: "/verify" },
     ],
   },
   {
     title: "Company",
     items: [
+      { label: "Help with your kit", href: "/support" },
       { label: "About JOVE", href: "/about" },
       { label: "Contact", href: "/contact" },
+      { label: "Careers", href: "/careers" },
       { label: "Privacy Policy", href: "/privacy" },
       { label: "Terms of Service", href: "/terms" },
       { label: "Refund & Cancellation", href: "/refund-policy" },

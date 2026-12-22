@@ -13,7 +13,7 @@ const bb1: PlacedPart = { id: "bb", type: "breadboard", at: [1.5, 0, 0] };
 export const missionProject: BenchProject = {
   id: "first-led",
   title: "Mission 1: Light one LED",
-  audience: "Grades 3–5 · Explorer Kit",
+  audience: "Grades 3–5",
   kit: "Explorer",
   summary: "Your first breadboard circuit: a battery, a resistor and an LED. Learn how the hidden strips join the holes.",
   public: true,
@@ -46,7 +46,7 @@ const R = { ldr: "ldrR", r: "rR", q: "qR" };
 export const seekerProject: BenchProject = {
   id: "light-seeker",
   title: "Light-seeking Car",
-  audience: "Grades 3–5 · Explorer Kit",
+  audience: "Grades 3–5",
   kit: "Explorer",
   summary: "Two light sensors, two transistors and two motors: a car with no code that chases a torch.",
   behaviour: "seeker",

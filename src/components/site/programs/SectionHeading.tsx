@@ -2,7 +2,7 @@ import { SectionLabel } from "@/components/brand/Blueprint";
 import { Reveal, RevealLines } from "@/components/site/Reveal";
 import { cn } from "@/lib/utils";
 
-/** Consistent section opener for /programs and /packages: eyebrow, line-revealed h2, intro. */
+/** Consistent section opener for /schools: eyebrow, line-revealed h2, intro. */
 export function SectionHeading({
   index,
   eyebrow,

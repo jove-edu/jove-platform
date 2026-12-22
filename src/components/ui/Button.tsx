@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { prefetchFor } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 type Variant = "primary" | "secondary" | "ghost" | "light" | "outline-light" | "danger";
@@ -51,7 +52,7 @@ export function Button({ variant = "primary", size = "md", arrow, href, external
       );
     }
     return (
-      <Link href={href} className={buttonClass(variant, size, className)}>
+      <Link href={href} prefetch={prefetchFor(href)} className={buttonClass(variant, size, className)}>
         {content}
       </Link>
     );

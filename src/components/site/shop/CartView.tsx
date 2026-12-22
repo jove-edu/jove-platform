@@ -250,7 +250,7 @@ export function CartView({ catalog }: { catalog: ShopProduct[] }) {
                 <h2 id="cart-lines-title" className="flex items-center gap-3 text-lg font-bold tracking-[-0.01em] text-graphite">
                   <StepDot n="01" /> Your kits
                 </h2>
-                <Link href="/shop" className="annot inline-flex items-center gap-1.5 text-blueprint transition-colors hover:text-graphite">
+                <Link href="/#kits" className="annot inline-flex items-center gap-1.5 text-blueprint transition-colors hover:text-graphite">
                   <ShoppingBag className="size-3.5" aria-hidden /> Continue shopping
                 </Link>
               </header>
@@ -270,7 +270,7 @@ export function CartView({ catalog }: { catalog: ShopProduct[] }) {
                       >
                         <div className="flex gap-4 p-4 sm:gap-5 sm:p-5">
                           <Link
-                            href={`/shop/${l.slug}`}
+                            href={`/kits/${l.slug}`}
                             tabIndex={-1}
                             aria-hidden
                             className="relative aspect-[4/3] w-24 shrink-0 overflow-hidden rounded-[var(--radius-md)] border border-graphite/10 bg-paper sm:w-32"
@@ -282,7 +282,7 @@ export function CartView({ catalog }: { catalog: ShopProduct[] }) {
                               <div className="min-w-0">
                                 {gradeLine && <p className="annot text-blueprint">{gradeLine}</p>}
                                 <h3 className="mt-0.5 font-bold leading-tight tracking-[-0.01em] text-graphite">
-                                  <Link href={`/shop/${l.slug}`} className="hover:underline hover:decoration-graphite/40 hover:underline-offset-4">
+                                  <Link href={`/kits/${l.slug}`} className="hover:underline hover:decoration-graphite/40 hover:underline-offset-4">
                                     {l.name}
                                   </Link>
                                 </h3>
@@ -401,7 +401,7 @@ export function CartView({ catalog }: { catalog: ShopProduct[] }) {
                       <dd className="tabular text-3xl font-bold tracking-[-0.02em]">{formatINR(total)}</dd>
                     </div>
                   </dl>
-                  <p className="annot mt-1 text-right text-paper/45">All prices include GST</p>
+                  <p className="annot mt-1 text-right text-paper/65">All prices include GST</p>
 
                   <FreeShippingMeter subtotal={subtotal} />
 
@@ -550,7 +550,7 @@ function FreeShippingMeter({ subtotal }: { subtotal: number }) {
       >
         <div className="h-full origin-left rounded-full bg-paper transition-transform duration-700 ease-[var(--ease-out-expo)]" style={{ transform: `scaleX(${pct})` }} />
       </div>
-      <p className="annot mt-2 flex justify-between text-paper/40">
+      <p className="annot mt-2 flex justify-between text-paper/65">
         <span>{formatINR(SHIPPING_FLAT)} shipping</span>
         <span>Free ≥ {formatINR(FREE_SHIPPING_ABOVE)}</span>
       </p>
@@ -618,7 +618,7 @@ function EmptyCart({ catalog }: { catalog: ShopProduct[] }) {
             Pick a kit for your child&rsquo;s grade. Each one is designed by the JOVE team and pairs with a free Virtual Lab — learn the idea online, then build it for real.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Button href="/shop" size="lg" arrow>
+            <Button href="/#kits" size="lg" arrow>
               Browse the kits
             </Button>
             <Button href="/labs" size="lg" variant="secondary">
@@ -809,7 +809,7 @@ function OrderSuccess({ order }: { order: PlacedOrder }) {
       )}
 
       <div className="mt-12 flex flex-wrap gap-3 border-t border-graphite/15 pt-8">
-        <Button href="/shop" arrow>
+        <Button href="/#kits" arrow>
           Continue shopping
         </Button>
         <Button href="/labs" variant="secondary">

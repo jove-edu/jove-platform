@@ -100,7 +100,7 @@ export function ModelLoop({ nodes, className }: { nodes: LoopNode[]; className?:
         <div className="absolute left-1/2 top-1/2 w-[17%] -translate-x-1/2 -translate-y-[54%]">
           <Image src="/brand/jove-mark-white.png" alt="" width={1024} height={1178} sizes="110px" className="h-auto w-full" />
         </div>
-        <p className="annot absolute left-1/2 top-[58.5%] -translate-x-1/2 whitespace-nowrap text-[9px] text-paper/45">The JOVE loop</p>
+        <p className="annot absolute left-1/2 top-[58.5%] -translate-x-1/2 whitespace-nowrap text-[9px] text-paper/65">The JOVE loop</p>
 
         {nodes.slice(0, 4).map((node, i) => (
           <div key={node.n} className="absolute w-[38%] max-w-[210px] -translate-x-1/2 -translate-y-1/2" style={ANCHORS[i]}>
@@ -109,7 +109,7 @@ export function ModelLoop({ nodes, className }: { nodes: LoopNode[]; className?:
               className="group block rounded-[var(--radius-md)] border border-paper/20 bg-graphite/95 px-4 py-3.5 shadow-[0_20px_40px_-20px_rgb(0_0_0/0.6)] backdrop-blur-sm transition-all duration-500 ease-[var(--ease-out-expo)] hover:-translate-y-1 hover:border-paper/50"
             >
               <span className="flex items-center justify-between gap-2">
-                <span className="font-mono text-[10px] tracking-[0.15em] text-paper/45">{node.n}</span>
+                <span className="font-mono text-[10px] tracking-[0.15em] text-paper/65">{node.n}</span>
                 <span className="annot text-[9px] text-paper/55">{node.mode}</span>
               </span>
               <span className="mt-1.5 flex items-center gap-1.5 text-[15px] font-bold leading-tight text-paper">
@@ -128,7 +128,7 @@ export function ModelLoop({ nodes, className }: { nodes: LoopNode[]; className?:
           <li key={node.n} className="relative flex gap-4">
             <span className="relative z-10 grid size-10 shrink-0 place-items-center rounded-full border border-paper/30 bg-ink font-mono text-xs text-paper/80">{node.n}</span>
             <Link href={node.href} className="flex-1 rounded-[var(--radius-md)] border border-paper/15 bg-paper/[0.04] px-4 py-3">
-              <span className="annot block text-[9px] text-paper/50">{node.mode}</span>
+              <span className="annot block text-[9px] text-paper/65">{node.mode}</span>
               <span className="mt-0.5 block font-bold text-paper">{node.title}</span>
               <span className="mt-0.5 block text-sm leading-snug text-paper/60">{node.line}</span>
             </Link>

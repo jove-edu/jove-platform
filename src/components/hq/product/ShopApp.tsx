@@ -20,6 +20,8 @@ import { ORDER_FLOW, ORDER_STATUSES, getKit, kitCostExact, num, orderUnits, orde
 
 type Tab = "orders" | "products";
 
+const kitPath = (kitId: unknown) => `/kits/${getKit(kitId)?.slug ?? ""}`;
+
 export function ShopApp({ initialTab }: { initialTab?: string }) {
   const [tab, setTab] = useState<Tab>(initialTab === "products" ? "products" : "orders");
   return (
@@ -30,7 +32,7 @@ export function ShopApp({ initialTab }: { initialTab?: string }) {
         icon="ShoppingBag"
         description="Customer orders from the public kit store, and the products it sells. Orders arrive here automatically with prices re-checked on the server."
         actions={
-          <Button href="/shop" external variant="secondary" size="sm">
+          <Button href="/#kits" external variant="secondary" size="sm">
             <ExternalLink className="size-3.5" aria-hidden /> View shop
           </Button>
         }
@@ -320,10 +322,10 @@ function ProductsTab() {
         defaults={{ category: "Kits", status: "draft", stock: 0 }}
         newLabel="New product"
         beforeSave={beforeSave}
-        emptyText="Add a product to sell it on /shop."
+        emptyText="No products yet."
         rowActions={(r) =>
-          isPublic(r) && r.slug ? (
-            <IconLink label={`View ${str(r.name)} on site`} href={`/shop/${str(r.slug)}`} external>
+          isPublic(r) && getKit(r.kitId) ? (
+            <IconLink label={`View ${str(r.name)} on site`} href={kitPath(r.kitId)} external>
               <ExternalLink className="size-3.5" aria-hidden />
             </IconLink>
           ) : (
@@ -331,9 +333,9 @@ function ProductsTab() {
           )
         }
         drawerActions={(r) =>
-          r.id && r.slug ? (
+          r.id && getKit(r.kitId) ? (
             isPublic(r) ? (
-              <Button href={`/shop/${str(r.slug)}`} external variant="ghost" size="sm">
+              <Button href={kitPath(r.kitId)} external variant="ghost" size="sm">
                 <ExternalLink className="size-3.5" aria-hidden /> View on site
               </Button>
             ) : (

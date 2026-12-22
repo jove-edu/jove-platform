@@ -13,7 +13,7 @@ export function SectionHeading({
   className,
   id,
 }: {
-  index: string;
+  index?: string;
   eyebrow: string;
   title: string[];
   intro?: React.ReactNode;

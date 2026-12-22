@@ -4,7 +4,7 @@
  "accent": "#D9822B",
  "grades": "Class 1–2",
  "ages": "6–8 years",
- "tagline": "Light, sound and motion for little inventors. No coding, no breadboard: 25 projects from 19 parts.",
+ "tagline": "Light, sound and motion for little inventors. No coding, no breadboard.",
  "outcomes": [
   "Build a closed circuit and explain why it must be a loop",
   "Tell conductors from insulators",
@@ -104,7 +104,33 @@
     "title": "Light-up Robot Buddy: Class 1–2 project",
     "meta": "Children wonder what makes a torch or a toy light up. Build it with the JOVE Jugnu kit for Class 1–2."
    },
-   "sample": false
+   "sample": true,
+   "full": {
+    "steps": [
+     "Pop out the robot from card sheet 1 and fold it.",
+     "Push one LED through the robot's eye hole.",
+     "Clip the red lead from the battery's + to the LED's long leg.",
+     "Clip the black lead from the LED's short leg to the battery's -.",
+     "Switch on. The robot's eye glows."
+    ],
+    "logic": "Battery pushes electricity out of +, through the LED, and back into -.\nIf the loop is broken anywhere, the light goes off.",
+    "test": "Open one clip. Does the light go off? Close it again.",
+    "extend": "Add a second LED as the other eye.",
+    "quiz": [
+     [
+      "What does a circuit need to be?",
+      "A closed loop"
+     ],
+     [
+      "Which LED leg goes to +?",
+      "The long leg"
+     ],
+     [
+      "What happens if one clip comes off?",
+      "The light goes off"
+     ]
+    ]
+   }
   },
   {
    "kit": "jugnu",

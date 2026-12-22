@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 
 /** Server wrapper: passes the live catalog so the client cart re-prices lines exactly like the order API. */
 export default async function CartPage() {
-  if (!CHECKOUT_LIVE) redirect("/shop");
+  if (!CHECKOUT_LIVE) redirect("/#kits");
   const catalog = (await getPublicProducts()).map(toShopProduct);
   return <CartView catalog={catalog} />;
 }

@@ -1,14 +1,16 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import dynamic from "next/dynamic";
 import Image from "next/image";
-import { motion, useTransform, type MotionValue } from "motion/react";
 import { cn } from "@/lib/utils";
 import { useHydrated, useInView, useMediaQuery, useWebGL } from "./hooks";
 import { LazyVideo } from "./LazyVideo";
 
 const HeroScene = dynamic(() => import("@/components/three/HeroScene"), { ssr: false, loading: () => null });
+
+/** how far the hero has scrolled away, 0 to 1; read by the 3D scene on each frame */
+const progress = { get: () => Math.min(1, Math.max(0, window.scrollY / window.innerHeight)) };
 
 /**
  * The hero's right-hand visual:
@@ -16,36 +18,17 @@ const HeroScene = dynamic(() => import("@/components/three/HeroScene"), { ssr: f
  *  otherwise → the looping pencil-arm film, multiplied onto the paper.
  * Media sits directly in the hero's isolated stacking context so `mix-blend-multiply` reaches the grid.
  */
-export function HeroVisual({ started, progress, className }: { started: boolean; progress: MotionValue<number>; className?: string }) {
+export function HeroVisual({ started, className }: { started: boolean; className?: string }) {
   const hydrated = useHydrated();
   const wide = useMediaQuery("(min-width: 768px)");
   const reduce = useMediaQuery("(prefers-reduced-motion: reduce)");
   const webgl = useWebGL();
   const mode: "poster" | "canvas" | "video" = !hydrated ? "poster" : wide && !reduce && webgl ? "canvas" : "video";
   const [ready, setReady] = useState(false);
-  // true when the scene became ready while the preloader still covered the page → swap without a visible cross-fade
-  const [instant, setInstant] = useState(false);
   // the still sits under the film until the film is really playing — then it would only ghost the moving parts
   const [filmPlaying, setFilmPlaying] = useState(false);
   const [ref, inView] = useInView<HTMLDivElement>("80px 0px", true);
 
-  // Ask the preloader to keep the page covered until the 3D scene has drawn (it gives up after a bounded wait).
-  useEffect(() => {
-    if (mode !== "canvas" || ready) return;
-    const html = document.documentElement;
-    if (!html.classList.contains("jove-preloading")) return;
-    html.dataset.joveHold = "hero";
-    return () => {
-      delete html.dataset.joveHold;
-    };
-  }, [mode, ready]);
-
-  const onSceneReady = () => {
-    performance.mark?.("jove:hero-ready");
-    setInstant(document.documentElement.classList.contains("jove-preloading"));
-    setReady(true);
-  };
-  const canvasY = useTransform(progress, [0, 1], [0, 140]);
   const live = mode === "canvas" && ready;
 
   return (
@@ -62,7 +45,6 @@ export function HeroVisual({ started, progress, className }: { started: boolean;
         className={cn(
           "object-cover object-[78%_50%] mix-blend-multiply transition-opacity duration-[1400ms] ease-[var(--ease-out-expo)] [mask-image:radial-gradient(ellipse_74%_70%_at_56%_52%,#000_52%,transparent_100%)] lg:[mask-image:linear-gradient(to_right,transparent,#000_42%)] lg:object-[85%_50%]",
           (live || (mode === "video" && filmPlaying)) && "opacity-0",
-          instant && "duration-0",
         )}
       />
 
@@ -78,22 +60,20 @@ export function HeroVisual({ started, progress, className }: { started: boolean;
       )}
 
       {mode === "canvas" && (
-        <motion.div
-          style={{ y: canvasY }}
+        <div
           className={cn(
             "absolute inset-0 transition-opacity duration-[1400ms] ease-[var(--ease-out-expo)]",
             ready ? "opacity-100" : "opacity-0",
-            instant && "duration-0",
           )}
         >
           <HeroScene
             active={inView}
             started={started}
             progress={progress}
-            onReady={onSceneReady}
+            onReady={() => setReady(true)}
             canvasClassName="[mask-image:radial-gradient(ellipse_80%_78%_at_52%_50%,#000_62%,transparent_100%)]"
           />
-        </motion.div>
+        </div>
       )}
 
       {/* engineering title block */}

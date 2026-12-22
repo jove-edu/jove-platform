@@ -53,8 +53,12 @@ const Kit = z.looseObject({
 const Overrides = z.strictObject({
   /** id of the one guided project published in full; null until a founder picks it */
   sample: z.string().nullable(),
+  /** public tagline, in place of the one in kit.json */
+  tagline: text.optional(),
   /** reason the pictures are not published, or null */
   holdImages: z.string().nullable(),
+  /** project id → why its picture is not used yet; the drawn picture is shown instead */
+  holdPictures: z.record(z.string(), z.string()).default({}),
   /** picture kind per project id; everything else is an AI render */
   imageKind: z.record(z.string(), z.enum(["ai-render", "product-photo", "lifestyle"])),
   warnings: z.array(text),
@@ -106,7 +110,7 @@ function kitRecord(kit, over, projects) {
     accent: kit.accent,
     grades: kit.grades,
     ages: kit.ages,
-    tagline: kit.tagline,
+    tagline: over.tagline ?? kit.tagline,
     outcomes: kit.outcomes,
     warnings: over.warnings,
     specs: patched(kit.specs, over.specs, `${kit.slug} specs`),
@@ -123,6 +127,10 @@ async function pictures(kit, p, dir) {
   const out = path.join(IMAGE_DIR, kit.slug);
   fs.mkdirSync(out, { recursive: true });
   const base = p.id.toLowerCase();
+  // finished pictures are kept while they are newer than the source: making them all takes minutes
+  const made = [`${base}.jpg`, ...[480, 768, 960].flatMap((w) => [`${base}-${w}.avif`, `${base}-${w}.webp`])].map((f) => path.join(out, f));
+  const since = fs.statSync(file).mtimeMs;
+  if (made.every((f) => fs.existsSync(f) && fs.statSync(f).size > 0 && fs.statSync(f).mtimeMs > since)) return `/images/projects/${kit.slug}/${base}`;
   // sharp drops EXIF unless asked to keep it
   for (const width of [480, 768, 960]) {
     const img = sharp(file).resize({ width, withoutEnlargement: true });
@@ -151,7 +159,11 @@ for (const slug of KITS) {
   if (over.sample && !kit.projects.some((p) => p.id === over.sample && p.type === "guided")) fail(`${slug}: the sample ${over.sample} is not a guided project`);
 
   const projects = [];
-  for (const p of kit.projects) projects.push(projectRecord(p, kit, over, over.holdImages ? null : await pictures(kit, p, dir)));
+  for (const p of kit.projects) projects.push(projectRecord(p, kit, over, over.holdImages || over.holdPictures[p.id] ? null : await pictures(kit, p, dir)));
+  // a picture put on hold must not stay reachable on the site
+  const shown = new Set(projects.filter((p) => p.image).map((p) => p.id.toLowerCase()));
+  const outDir = path.join(IMAGE_DIR, slug);
+  if (fs.existsSync(outDir)) for (const f of fs.readdirSync(outDir)) if (/^[pc]\d{2}(-\d+)?\.(avif|webp|jpg)$/.test(f) && !shown.has(f.slice(0, 3))) fs.rmSync(path.join(outDir, f));
   const record = kitRecord(kit, over, projects);
 
   for (const key of ["id", "slug"]) {

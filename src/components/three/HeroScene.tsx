@@ -4,7 +4,6 @@ import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "rea
 import * as THREE from "three";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { ContactShadows, Grid, PerformanceMonitor } from "@react-three/drei";
-import type { MotionValue } from "motion/react";
 import { SketchArm, ARM_HEIGHT } from "./SketchArm";
 import { DECOR_LAYER, INK } from "./materials";
 
@@ -16,7 +15,7 @@ export interface HeroSceneProps {
   /** Starts the intro dolly (after the preloader has lifted). */
   started: boolean;
   /** 0 → 1 as the hero scrolls out of view. */
-  progress?: MotionValue<number>;
+  progress?: { get: () => number };
   onReady?: () => void;
   /** Classes for the <canvas> wrapper only (e.g. an edge fade mask) — the joint labels stay crisp. */
   canvasClassName?: string;
@@ -43,7 +42,7 @@ const LABELS: { name: string; side: "left" | "right" }[] = [
 ];
 
 /** Cinematic camera: intro dolly-in, slow idle orbit, pointer parallax, scroll-linked pull-back. */
-function CameraRig({ started, progress, pointer }: { started: boolean; progress?: MotionValue<number>; pointer: PointerRef }) {
+function CameraRig({ started, progress, pointer }: { started: boolean; progress?: { get: () => number }; pointer: PointerRef }) {
   const startedRef = useRef(started);
   const st = useRef({ intro: 0, time: 0, px: 0, py: 0 });
   useEffect(() => {

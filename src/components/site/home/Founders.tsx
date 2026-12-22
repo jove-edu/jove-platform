@@ -42,7 +42,6 @@ export function Founders() {
       <div className="container-bp relative">
         <SectionHeading
           id="founders-title"
-          index="08"
           eyebrow="The founders"
           light
           title={["Two founders.", "In the room, every time."]}
@@ -63,12 +62,12 @@ export function Founders() {
                     ) : (
                       <Monogram initials={f.initials} />
                     )}
-                    <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 bg-graphite px-2 font-mono text-[10px] tracking-[0.2em] text-paper/50">
+                    <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 bg-graphite px-2 font-mono text-[10px] tracking-[0.2em] text-paper/65">
                       0{i + 1}
                     </span>
                   </div>
                   <div className="flex min-w-0 flex-1 flex-col">
-                    <p className="annot text-paper/50">{f.role}</p>
+                    <p className="annot text-paper/65">{f.role}</p>
                     <h3 className="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">{f.name}</h3>
                     <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="Focus areas">
                       {f.focus.split("·").map((x) => (

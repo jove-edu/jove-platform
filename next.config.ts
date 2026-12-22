@@ -47,7 +47,18 @@ const nextConfig: NextConfig = {
     return [
       { source: "/labs/:slug", destination: "/labs", permanent: true },
       // the public Studio page closed with the Nov 2026 move to kits and teacher training
-      { source: "/studio", destination: "/packages", permanent: false },
+      { source: "/studio", destination: "/schools", permanent: false },
+      // the kit range and the site plan changed in Dec 2026
+      { source: "/shop/spark-kit", destination: "/kits/jugnu", permanent: true },
+      { source: "/shop/explorer-kit", destination: "/kits/jugaad", permanent: true },
+      { source: "/shop/builder-kit", destination: "/kits/yantra", permanent: true },
+      { source: "/shop/innovator-ai-kit", destination: "/kits/drishti", permanent: true },
+      { source: "/shop/:slug*", destination: "/#kits", permanent: true },
+      { source: "/kits", destination: "/#kits", permanent: false },
+      { source: "/programs", destination: "/schools", permanent: true },
+      { source: "/packages", destination: "/schools", permanent: true },
+      // QR codes in the printed guides: /p/jugaad-P03
+      { source: "/p/:kit(jugnu|jugaad|yantra|drishti)-:id", destination: "/support/:kit/:id", permanent: false },
     ];
   },
   async headers() {

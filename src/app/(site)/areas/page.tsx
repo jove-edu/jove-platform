@@ -38,7 +38,7 @@ export default function AreasPage() {
         }
       >
         <div className="flex flex-wrap gap-3">
-          <Button href="/packages#estimate" size="lg" arrow>
+          <Button href="/schools#book" size="lg" arrow>
             Request a proposal
           </Button>
           <Button href="/contact" variant="secondary" size="lg">

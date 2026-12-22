@@ -14,8 +14,8 @@ export const metadata: Metadata = {
 
 const links: { href: string; label: string; note: string; icon: LucideIcon }[] = [
   { href: "/", label: "Home", note: "Back to the start of the blueprint", icon: Home },
-  { href: "/programs", label: "Programs", note: "Kits and lessons, Grades 1 to 10", icon: Layers },
-  { href: "/labs", label: "Virtual Labs", note: "Free robotics and AI journeys", icon: FlaskConical },
+  { href: "/projects", label: "Projects", note: "Everything the kits build", icon: Layers },
+  { href: "/labs", label: "Virtual Labs", note: "A free 3D electronics bench", icon: FlaskConical },
   { href: "/contact", label: "Contact", note: "Get a quote or ask us anything", icon: CalendarCheck },
 ];
 

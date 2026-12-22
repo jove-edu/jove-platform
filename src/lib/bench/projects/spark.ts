@@ -7,7 +7,7 @@ import type { BenchProject } from "../types";
 export const sparkProject: BenchProject = {
   id: "robot-buddy",
   title: "Light-up Robot Buddy",
-  audience: "Grades 1–2 · Spark Kit",
+  audience: "Grades 1–2",
   kit: "Spark",
   summary: "Clip a battery, an LED, a fan motor and a buzzer into circles of electricity, and make the Robot Buddy glow, spin and beep.",
   public: true,

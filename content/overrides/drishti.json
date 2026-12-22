@@ -1,6 +1,12 @@
 {
-  "sample": null,
+  "sample": "P03",
+  "tagline": "See, hear and decide: AI projects with a camera, a microphone and models students train themselves.",
   "holdImages": null,
+  "holdPictures": {
+    "C01": "Shows realistic Indian banknotes",
+    "C04": "Shows a gripper that is not in the box",
+    "C09": "Shows a lit mirror that is not in the box"
+  },
   "imageKind": {},
   "warnings": [
     "Not for children under 3 years: small parts."

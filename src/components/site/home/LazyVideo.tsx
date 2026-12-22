@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useInView, useMediaQuery } from "./hooks";
 
 /**
@@ -28,6 +28,9 @@ export function LazyVideo({
   onPlaying?: () => void;
 }) {
   const [ref, inView] = useInView<HTMLVideoElement>(rootMargin);
+  // the still and the film are only fetched once the player is close to the screen
+  const [near, setNear] = useState(false);
+  if (inView && !near) setNear(true);
   const reduce = useMediaQuery("(prefers-reduced-motion: reduce)");
 
   useEffect(() => {
@@ -50,8 +53,8 @@ export function LazyVideo({
       muted
       loop
       playsInline
-      preload="metadata"
-      poster={poster}
+      preload={near ? "metadata" : "none"}
+      poster={near ? poster : undefined}
       onPlaying={onPlaying}
       aria-hidden={label ? undefined : true}
       aria-label={label}

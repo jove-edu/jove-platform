@@ -1,6 +1,15 @@
 {
-  "sample": null,
+  "sample": "P03",
+  "tagline": "Plug-in robotics and block coding. No soldering, no breadboard.",
   "holdImages": null,
+  "holdPictures": {
+    "P10": "Shows a motorised awning; the project is a buzzer alarm",
+    "C04": "Shows an LCD screen that is not in the box",
+    "C05": "Shows a solar panel and gear that are not in the box",
+    "C07": "Shows an LCD screen that is not in the box",
+    "C08": "Shows a seed hopper and disc that are not in the box",
+    "C10": "Shows an LCD screen that is not in the box"
+  },
   "imageKind": {},
   "warnings": [
     "Not for children under 3 years: small parts."
