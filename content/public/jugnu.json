@@ -1,0 +1,746 @@
+{
+ "slug": "jugnu",
+ "name": "Jugnu",
+ "accent": "#D9822B",
+ "grades": "Class 1–2",
+ "ages": "6–8 years",
+ "tagline": "Light, sound and motion for little inventors. No coding, no breadboard: 25 projects from 19 parts.",
+ "outcomes": [
+  "Build a closed circuit and explain why it must be a loop",
+  "Tell conductors from insulators",
+  "Use switches and sensors: button, tilt, magnet, light",
+  "Link each circuit to a real problem and a person it helps",
+  "Present an invention to the class"
+ ],
+ "warnings": [
+  "Not for children under 3 years: small parts.",
+  "Contains coin cells, which are dangerous if swallowed. An adult fits and removes them; keep spare cells out of reach."
+ ],
+ "specs": [
+  [
+   "Power",
+   "2×AA battery box (3 V) and CR2032 coin cells"
+  ],
+  [
+   "Connections",
+   "Crocodile clips and copper tape. No breadboard"
+  ],
+  [
+   "Coding",
+   "None"
+  ],
+  [
+   "Build time",
+   "15–25 minutes per project"
+  ],
+  [
+   "Group size",
+   "1 kit per 2 students in class"
+  ]
+ ],
+ "faq": [
+  [
+   "Which kit is right for my child's age?",
+   "Pick by school class: Jugnu for Class 1–2, Jugaad for 3–5, Yantra for 6–8, Drishti AI for 9–10."
+  ],
+  [
+   "What if a part is broken?",
+   "We replace faulty parts within 7 days of delivery."
+  ],
+  [
+   "Does my child need a computer?",
+   "No. Jugnu has no coding."
+  ],
+  [
+   "Are batteries included?",
+   "Yes: 2 AA cells and 2 coin cells."
+  ],
+  [
+   "Is it safe for a 6-year-old?",
+   "It runs on 3 V. Coin cells and magnets should be handed out by an adult."
+  ]
+ ],
+ "components": [
+  "2×AA battery box with switch",
+  "AA batteries",
+  "Crocodile-clip leads",
+  "LEDs, 5 mm assorted + 2 colour-changing",
+  "Active buzzer",
+  "130 DC motor",
+  "Propeller, 2 wheels, pulley set",
+  "Push buttons + slide switch",
+  "Tilt switch",
+  "Reed switch + magnet",
+  "Dark-sensor module (LDR)",
+  "Copper tape, 3 m",
+  "CR2032 coin cells",
+  "Aluminium foil + 1 m bare wire",
+  "Die-cut printed card sheets (9)",
+  "Craft pack: sticks, straws, bands, tape",
+  "Picture build-book, 24 pages + 12 challenge cards"
+ ],
+ "projects": [
+  {
+   "kit": "jugnu",
+   "id": "P01",
+   "slug": "light-up-robot-buddy",
+   "path": "/projects/jugnu/light-up-robot-buddy",
+   "type": "guided",
+   "title": "Light-up Robot Buddy",
+   "problem": "Children wonder what makes a torch or a toy light up.",
+   "concept": "A circuit is a closed loop: battery, wire, bulb, back to battery.",
+   "parts": [
+    "Battery box",
+    "Crocodile clips",
+    "LED",
+    "Robot card sheet"
+   ],
+   "level": "Starter",
+   "periods": 2,
+   "curriculum": "NCF Foundational Stage 2022: cognitive development, observing cause and effect",
+   "safety": "Keep battery terminals apart: never join + and - directly.",
+   "image": null,
+   "seo": {
+    "title": "Light-up Robot Buddy: Class 1–2 project",
+    "meta": "Children wonder what makes a torch or a toy light up. Build it with the JOVE Jugnu kit for Class 1–2."
+   },
+   "sample": false
+  },
+  {
+   "kit": "jugnu",
+   "id": "P02",
+   "slug": "jugnu-night-lamp",
+   "path": "/projects/jugnu/jugnu-night-lamp",
+   "type": "guided",
+   "title": "Jugnu Night Lamp",
+   "problem": "Children feel scared in the dark, and lamps left on all night waste electricity.",
+   "concept": "Some sensors can tell light from dark and switch things for us.",
+   "parts": [
+    "Dark-sensor module",
+    "LED",
+    "Battery box",
+    "Crocodile clips",
+    "Lamp card sheet"
+   ],
+   "level": "Starter",
+   "periods": 2,
+   "curriculum": "NCF Foundational Stage 2022: cognitive development, observing cause and effect",
+   "safety": null,
+   "image": null,
+   "seo": {
+    "title": "Jugnu Night Lamp: Class 1–2 project",
+    "meta": "Children feel scared in the dark, and lamps left on all night waste electricity. Build it with the JOVE Jugnu kit for Class 1–2."
+   },
+   "sample": false
+  },
+  {
+   "kit": "jugnu",
+   "id": "P03",
+   "slug": "doorbell-for-dadi",
+   "path": "/projects/jugnu/doorbell-for-dadi",
+   "type": "guided",
+   "title": "Doorbell for Dadi",
+   "problem": "Grandparents may not hear a soft knock on the door.",
+   "concept": "A switch opens and closes a circuit when we press it.",
+   "parts": [
+    "Push button",
+    "Buzzer",
+    "Battery box",
+    "Crocodile clips",
+    "Door card sheet"
+   ],
+   "level": "Starter",
+   "periods": 2,
+   "curriculum": "NCF Foundational Stage 2022: cognitive development, observing cause and effect",
+   "safety": null,
+   "image": null,
+   "seo": {
+    "title": "Doorbell for Dadi: Class 1–2 project",
+    "meta": "Grandparents may not hear a soft knock on the door. Build it with the JOVE Jugnu kit for Class 1–2."
+   },
+   "sample": false
+  },
+  {
+   "kit": "jugnu",
+   "id": "P04",
+   "slug": "summer-fan-cap",
+   "path": "/projects/jugnu/summer-fan-cap",
+   "type": "guided",
+   "title": "Summer Fan Cap",
+   "problem": "Hot classrooms make children tired and sweaty in summer.",
+   "concept": "A motor turns electricity into spinning movement.",
+   "parts": [
+    "130 motor",
+    "Propeller",
+    "Battery box",
+    "Crocodile clips",
+    "Cap card sheet",
+    "Slide switch"
+   ],
+   "level": "Starter",
+   "periods": 2,
+   "curriculum": "NCF Foundational Stage 2022: cognitive development, observing cause and effect",
+   "safety": "Keep hair and fingers away from the spinning propeller.",
+   "image": null,
+   "seo": {
+    "title": "Summer Fan Cap: Class 1–2 project",
+    "meta": "Hot classrooms make children tired and sweaty in summer. Build it with the JOVE Jugnu kit for Class 1–2."
+   },
+   "sample": false
+  },
+  {
+   "kit": "jugnu",
+   "id": "P05",
+   "slug": "secret-box-guard",
+   "path": "/projects/jugnu/secret-box-guard",
+   "type": "guided",
+   "title": "Secret Box Guard",
+   "problem": "Children want to know if someone opened their box of treasures.",
+   "concept": "A magnet can open and close a special switch without touching it.",
+   "parts": [
+    "Reed switch",
+    "Magnet",
+    "Buzzer",
+    "Battery box",
+    "Crocodile clips",
+    "Box card sheet"
+   ],
+   "level": "Starter",
+   "periods": 2,
+   "curriculum": "NCF Foundational Stage 2022: cognitive development, observing cause and effect",
+   "safety": "Keep magnets away from mouths. Adult checks magnets are fixed with tape.",
+   "image": null,
+   "seo": {
+    "title": "Secret Box Guard: Class 1–2 project",
+    "meta": "Children want to know if someone opened their box of treasures. Build it with the JOVE Jugnu kit for Class 1–2."
+   },
+   "sample": false
+  },
+  {
+   "kit": "jugnu",
+   "id": "P06",
+   "slug": "tank-overflow-alarm",
+   "path": "/projects/jugnu/tank-overflow-alarm",
+   "type": "guided",
+   "title": "Tank Overflow Alarm",
+   "problem": "Water overflows from tanks and is wasted every day.",
+   "concept": "Salty water lets a little electricity through.",
+   "parts": [
+    "Copper tape",
+    "LED",
+    "Battery box",
+    "Crocodile clips",
+    "Cup",
+    "Salt"
+   ],
+   "level": "Starter",
+   "periods": 2,
+   "curriculum": "NCF Foundational Stage 2022: cognitive development, observing cause and effect",
+   "safety": "Use only the 3 V battery box with water. Never use mains electricity near water.",
+   "image": null,
+   "seo": {
+    "title": "Tank Overflow Alarm: Class 1–2 project",
+    "meta": "Water overflows from tanks and is wasted every day. Build it with the JOVE Jugnu kit for Class 1–2."
+   },
+   "sample": false
+  },
+  {
+   "kit": "jugnu",
+   "id": "P07",
+   "slug": "dont-spill-alarm",
+   "path": "/projects/jugnu/dont-spill-alarm",
+   "type": "guided",
+   "title": "Don't-Spill Alarm",
+   "problem": "Water bottles and pet bowls get knocked over and spill.",
+   "concept": "A tilt switch knows when something is no longer upright.",
+   "parts": [
+    "Tilt switch",
+    "Buzzer",
+    "Battery box",
+    "Crocodile clips",
+    "Bottle card sleeve"
+   ],
+   "level": "Starter",
+   "periods": 2,
+   "curriculum": "NCF Foundational Stage 2022: cognitive development, observing cause and effect",
+   "safety": null,
+   "image": null,
+   "seo": {
+    "title": "Don't-Spill Alarm: Class 1–2 project",
+    "meta": "Water bottles and pet bowls get knocked over and spill. Build it with the JOVE Jugnu kit for Class 1–2."
+   },
+   "sample": false
+  },
+  {
+   "kit": "jugnu",
+   "id": "P08",
+   "slug": "zebra-crossing-signal",
+   "path": "/projects/jugnu/zebra-crossing-signal",
+   "type": "guided",
+   "title": "Zebra-Crossing Signal",
+   "problem": "Crossing the road safely is hard for small children.",
+   "concept": "Red, yellow and green lights tell people when to stop, wait and go.",
+   "parts": [
+    "Red, yellow and green LEDs",
+    "3 push buttons",
+    "Battery box",
+    "Crocodile clips",
+    "Signal card sheet"
+   ],
+   "level": "Starter",
+   "periods": 2,
+   "curriculum": "NCF Foundational Stage 2022: cognitive development, observing cause and effect",
+   "safety": null,
+   "image": null,
+   "seo": {
+    "title": "Zebra-Crossing Signal: Class 1–2 project",
+    "meta": "Crossing the road safely is hard for small children. Build it with the JOVE Jugnu kit for Class 1–2."
+   },
+   "sample": false
+  },
+  {
+   "kit": "jugnu",
+   "id": "P09",
+   "slug": "glowing-diwali-card",
+   "path": "/projects/jugnu/glowing-diwali-card",
+   "type": "guided",
+   "title": "Glowing Diwali Card",
+   "problem": "Children want to make a special card for family festivals.",
+   "concept": "Copper tape can carry electricity like a flat wire.",
+   "parts": [
+    "Copper tape",
+    "CR2032 coin cell",
+    "LED",
+    "Card"
+   ],
+   "level": "Starter",
+   "periods": 2,
+   "curriculum": "NCF Foundational Stage 2022: cognitive development, observing cause and effect",
+   "safety": "Coin cells are dangerous if swallowed. Teacher hands them out and collects them.",
+   "image": null,
+   "seo": {
+    "title": "Glowing Diwali Card: Class 1–2 project",
+    "meta": "Children want to make a special card for family festivals. Build it with the JOVE Jugnu kit for Class 1–2."
+   },
+   "sample": false
+  },
+  {
+   "kit": "jugnu",
+   "id": "P10",
+   "slug": "lighthouse-saver",
+   "path": "/projects/jugnu/lighthouse-saver",
+   "type": "guided",
+   "title": "Lighthouse Saver",
+   "problem": "Ships at sea need help to find the shore at night.",
+   "concept": "Lights that change or blink catch our eye from far away.",
+   "parts": [
+    "Colour-changing LED",
+    "Battery box",
+    "Crocodile clips",
+    "Lighthouse card sheet"
+   ],
+   "level": "Starter",
+   "periods": 2,
+   "curriculum": "NCF Foundational Stage 2022: cognitive development, observing cause and effect",
+   "safety": null,
+   "image": null,
+   "seo": {
+    "title": "Lighthouse Saver: Class 1–2 project",
+    "meta": "Ships at sea need help to find the shore at night. Build it with the JOVE Jugnu kit for Class 1–2."
+   },
+   "sample": false
+  },
+  {
+   "kit": "jugnu",
+   "id": "P11",
+   "slug": "will-it-conduct",
+   "path": "/projects/jugnu/will-it-conduct",
+   "type": "guided",
+   "title": "Will It Conduct?",
+   "problem": "Children don't know why wet hands and wires are dangerous.",
+   "concept": "Conductors let electricity pass; insulators stop it.",
+   "parts": [
+    "LED",
+    "Battery box",
+    "Crocodile clips",
+    "Spoon, eraser, coin, pencil lead, paper, foil"
+   ],
+   "level": "Starter",
+   "periods": 2,
+   "curriculum": "NCF Foundational Stage 2022: cognitive development, observing cause and effect",
+   "safety": "Explain that this test is only safe with the 3 V battery box, never with plugs.",
+   "image": null,
+   "seo": {
+    "title": "Will It Conduct?: Class 1–2 project",
+    "meta": "Children don't know why wet hands and wires are dangerous. Build it with the JOVE Jugnu kit for Class 1–2."
+   },
+   "sample": false
+  },
+  {
+   "kit": "jugnu",
+   "id": "P12",
+   "slug": "rainbow-spinner",
+   "path": "/projects/jugnu/rainbow-spinner",
+   "type": "guided",
+   "title": "Rainbow Spinner",
+   "problem": "Children wonder where the colours in a rainbow come from.",
+   "concept": "White light is made of many colours mixed together.",
+   "parts": [
+    "130 motor",
+    "Printed colour disc",
+    "Battery box",
+    "Crocodile clips",
+    "Slide switch"
+   ],
+   "level": "Starter",
+   "periods": 2,
+   "curriculum": "NCF Foundational Stage 2022: cognitive development, observing cause and effect",
+   "safety": "Keep fingers away from the spinning disc.",
+   "image": null,
+   "seo": {
+    "title": "Rainbow Spinner: Class 1–2 project",
+    "meta": "Children wonder where the colours in a rainbow come from. Build it with the JOVE Jugnu kit for Class 1–2."
+   },
+   "sample": false
+  },
+  {
+   "kit": "jugnu",
+   "id": "P13",
+   "slug": "fan-boat",
+   "path": "/projects/jugnu/fan-boat",
+   "type": "guided",
+   "title": "Fan Boat",
+   "problem": "Flooded villages need boats that can move without oars.",
+   "concept": "Pushing air backwards pushes the boat forwards.",
+   "parts": [
+    "130 motor",
+    "Propeller",
+    "Battery box",
+    "Card boat sheet",
+    "Straws",
+    "Tray of water"
+   ],
+   "level": "Starter",
+   "periods": 2,
+   "curriculum": "NCF Foundational Stage 2022: cognitive development, observing cause and effect",
+   "safety": "Keep the battery box sealed and dry. Wipe up spills at once.",
+   "image": null,
+   "seo": {
+    "title": "Fan Boat: Class 1–2 project",
+    "meta": "Flooded villages need boats that can move without oars. Build it with the JOVE Jugnu kit for Class 1–2."
+   },
+   "sample": false
+  },
+  {
+   "kit": "jugnu",
+   "id": "C01",
+   "slug": "quiz-board",
+   "path": "/projects/jugnu/quiz-board",
+   "type": "challenge",
+   "title": "Quiz Board",
+   "problem": "Children want homework that checks itself.",
+   "concept": null,
+   "parts": [
+    "Copper tape",
+    "LED",
+    "Battery box",
+    "Clips",
+    "Card"
+   ],
+   "level": null,
+   "periods": null,
+   "curriculum": null,
+   "safety": null,
+   "image": null,
+   "seo": {
+    "title": "Quiz Board: Class 1–2 project",
+    "meta": "Children want homework that checks itself. Build it with the JOVE Jugnu kit for Class 1–2."
+   },
+   "sample": false
+  },
+  {
+   "kit": "jugnu",
+   "id": "C02",
+   "slug": "steady-hand-maze",
+   "path": "/projects/jugnu/steady-hand-maze",
+   "type": "challenge",
+   "title": "Steady-Hand Maze",
+   "problem": "Surgeons and craftspeople need steady hands.",
+   "concept": null,
+   "parts": [
+    "Bare wire",
+    "Buzzer",
+    "Battery box",
+    "Clips"
+   ],
+   "level": null,
+   "periods": null,
+   "curriculum": null,
+   "safety": null,
+   "image": null,
+   "seo": {
+    "title": "Steady-Hand Maze: Class 1–2 project",
+    "meta": "Surgeons and craftspeople need steady hands. Build it with the JOVE Jugnu kit for Class 1–2."
+   },
+   "sample": false
+  },
+  {
+   "kit": "jugnu",
+   "id": "C03",
+   "slug": "pressure-mat-burglar-alarm",
+   "path": "/projects/jugnu/pressure-mat-burglar-alarm",
+   "type": "challenge",
+   "title": "Pressure-Mat Burglar Alarm",
+   "problem": "We want to know if someone steps into a room.",
+   "concept": null,
+   "parts": [
+    "Aluminium foil",
+    "Card",
+    "Buzzer",
+    "Battery box",
+    "Clips"
+   ],
+   "level": null,
+   "periods": null,
+   "curriculum": null,
+   "safety": null,
+   "image": null,
+   "seo": {
+    "title": "Pressure-Mat Burglar Alarm: Class 1–2 project",
+    "meta": "We want to know if someone steps into a room. Build it with the JOVE Jugnu kit for Class 1–2."
+   },
+   "sample": false
+  },
+  {
+   "kit": "jugnu",
+   "id": "C04",
+   "slug": "morse-code-tapper",
+   "path": "/projects/jugnu/morse-code-tapper",
+   "type": "challenge",
+   "title": "Morse Code Tapper",
+   "problem": "Sending a message without a phone.",
+   "concept": null,
+   "parts": [
+    "Push button",
+    "LED",
+    "Buzzer",
+    "Battery box",
+    "Clips"
+   ],
+   "level": null,
+   "periods": null,
+   "curriculum": null,
+   "safety": null,
+   "image": null,
+   "seo": {
+    "title": "Morse Code Tapper: Class 1–2 project",
+    "meta": "Sending a message without a phone. Build it with the JOVE Jugnu kit for Class 1–2."
+   },
+   "sample": false
+  },
+  {
+   "kit": "jugnu",
+   "id": "C05",
+   "slug": "series-vs-parallel-lights",
+   "path": "/projects/jugnu/series-vs-parallel-lights",
+   "type": "challenge",
+   "title": "Series vs Parallel Lights",
+   "problem": "Why one broken bulb can switch off a whole string of festival lights.",
+   "concept": null,
+   "parts": [
+    "3 LEDs",
+    "Battery box",
+    "Clips"
+   ],
+   "level": null,
+   "periods": null,
+   "curriculum": null,
+   "safety": null,
+   "image": null,
+   "seo": {
+    "title": "Series vs Parallel Lights: Class 1–2 project",
+    "meta": "Why one broken bulb can switch off a whole string of festival lights. Build it with the JOVE Jugnu kit for Class 1–2."
+   },
+   "sample": false
+  },
+  {
+   "kit": "jugnu",
+   "id": "C06",
+   "slug": "fridge-door-reminder",
+   "path": "/projects/jugnu/fridge-door-reminder",
+   "type": "challenge",
+   "title": "Fridge Door Reminder",
+   "problem": "Fridge doors left open waste power and spoil food.",
+   "concept": null,
+   "parts": [
+    "Reed switch",
+    "Magnet",
+    "Buzzer",
+    "Battery box",
+    "Clips"
+   ],
+   "level": null,
+   "periods": null,
+   "curriculum": null,
+   "safety": null,
+   "image": null,
+   "seo": {
+    "title": "Fridge Door Reminder: Class 1–2 project",
+    "meta": "Fridge doors left open waste power and spoil food. Build it with the JOVE Jugnu kit for Class 1–2."
+   },
+   "sample": false
+  },
+  {
+   "kit": "jugnu",
+   "id": "C07",
+   "slug": "bicycle-safety-light",
+   "path": "/projects/jugnu/bicycle-safety-light",
+   "type": "challenge",
+   "title": "Bicycle Safety Light",
+   "problem": "Cyclists are hard to see on the road at night.",
+   "concept": null,
+   "parts": [
+    "Colour-changing LED",
+    "Battery box",
+    "Card clip"
+   ],
+   "level": null,
+   "periods": null,
+   "curriculum": null,
+   "safety": null,
+   "image": null,
+   "seo": {
+    "title": "Bicycle Safety Light: Class 1–2 project",
+    "meta": "Cyclists are hard to see on the road at night. Build it with the JOVE Jugnu kit for Class 1–2."
+   },
+   "sample": false
+  },
+  {
+   "kit": "jugnu",
+   "id": "C08",
+   "slug": "desk-fan-from-waste",
+   "path": "/projects/jugnu/desk-fan-from-waste",
+   "type": "challenge",
+   "title": "Desk Fan from Waste",
+   "problem": "Plastic bottles are thrown away every day.",
+   "concept": null,
+   "parts": [
+    "130 motor",
+    "Propeller",
+    "Battery box",
+    "Plastic bottle"
+   ],
+   "level": null,
+   "periods": null,
+   "curriculum": null,
+   "safety": null,
+   "image": null,
+   "seo": {
+    "title": "Desk Fan from Waste: Class 1–2 project",
+    "meta": "Plastic bottles are thrown away every day. Build it with the JOVE Jugnu kit for Class 1–2."
+   },
+   "sample": false
+  },
+  {
+   "kit": "jugnu",
+   "id": "C09",
+   "slug": "dark-room-pet-alert",
+   "path": "/projects/jugnu/dark-room-pet-alert",
+   "type": "challenge",
+   "title": "Dark-Room Pet Alert",
+   "problem": "Pets get stuck in dark store rooms.",
+   "concept": null,
+   "parts": [
+    "Dark-sensor module",
+    "Buzzer",
+    "Battery box",
+    "Clips"
+   ],
+   "level": null,
+   "periods": null,
+   "curriculum": null,
+   "safety": null,
+   "image": null,
+   "seo": {
+    "title": "Dark-Room Pet Alert: Class 1–2 project",
+    "meta": "Pets get stuck in dark store rooms. Build it with the JOVE Jugnu kit for Class 1–2."
+   },
+   "sample": false
+  },
+  {
+   "kit": "jugnu",
+   "id": "C10",
+   "slug": "earthquake-shake-alarm",
+   "path": "/projects/jugnu/earthquake-shake-alarm",
+   "type": "challenge",
+   "title": "Earthquake Shake Alarm",
+   "problem": "Earthquakes can happen at night while people sleep.",
+   "concept": null,
+   "parts": [
+    "Tilt switch",
+    "Buzzer",
+    "Battery box",
+    "String"
+   ],
+   "level": null,
+   "periods": null,
+   "curriculum": null,
+   "safety": null,
+   "image": null,
+   "seo": {
+    "title": "Earthquake Shake Alarm: Class 1–2 project",
+    "meta": "Earthquakes can happen at night while people sleep. Build it with the JOVE Jugnu kit for Class 1–2."
+   },
+   "sample": false
+  },
+  {
+   "kit": "jugnu",
+   "id": "C11",
+   "slug": "paper-circuit-bookmark",
+   "path": "/projects/jugnu/paper-circuit-bookmark",
+   "type": "challenge",
+   "title": "Paper-Circuit Bookmark",
+   "problem": "Reading in bed when the room light is off.",
+   "concept": null,
+   "parts": [
+    "Copper tape",
+    "CR2032 coin cell",
+    "LED",
+    "Card"
+   ],
+   "level": null,
+   "periods": null,
+   "curriculum": null,
+   "safety": null,
+   "image": null,
+   "seo": {
+    "title": "Paper-Circuit Bookmark: Class 1–2 project",
+    "meta": "Reading in bed when the room light is off. Build it with the JOVE Jugnu kit for Class 1–2."
+   },
+   "sample": false
+  },
+  {
+   "kit": "jugnu",
+   "id": "C12",
+   "slug": "my-own-invention",
+   "path": "/projects/jugnu/my-own-invention",
+   "type": "challenge",
+   "title": "My Own Invention",
+   "problem": "Every child has a problem at home they want to solve.",
+   "concept": null,
+   "parts": [
+    "Any kit parts"
+   ],
+   "level": null,
+   "periods": null,
+   "curriculum": null,
+   "safety": null,
+   "image": null,
+   "seo": {
+    "title": "My Own Invention: Class 1–2 project",
+    "meta": "Every child has a problem at home they want to solve. Build it with the JOVE Jugnu kit for Class 1–2."
+   },
+   "sample": false
+  }
+ ]
+}

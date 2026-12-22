@@ -1,0 +1,789 @@
+{
+ "slug": "jugaad",
+ "name": "Jugaad",
+ "accent": "#2E8B57",
+ "grades": "Class 3–5",
+ "ages": "8–11 years",
+ "tagline": "Plug-in robotics and block coding. No soldering, no breadboard: 27 projects from 21 parts.",
+ "outcomes": [
+  "Write block code with loops, if–else and timers",
+  "Use 6 kinds of sensors and 3 kinds of outputs",
+  "Build and drive a two-motor rover",
+  "Combine sensors to make a decision",
+  "Pitch a solution to a real problem"
+ ],
+ "warnings": [
+  "Not for children under 3 years: small parts."
+ ],
+ "specs": [
+  [
+   "Controller",
+   "Uno-compatible board with Type-C"
+  ],
+  [
+   "Connections",
+   "3-pin plug-in cables on a sensor shield"
+  ],
+  [
+   "Coding",
+   "Blocks (PictoBlox or mBlock)"
+  ],
+  [
+   "Power",
+   "USB for desk projects, 4×AA for rovers"
+  ],
+  [
+   "Build time",
+   "25–40 minutes per project"
+  ],
+  [
+   "Group size",
+   "1 kit per 2–3 students"
+  ]
+ ],
+ "faq": [
+  [
+   "Which kit is right for my child's age?",
+   "Pick by school class: Jugnu for Class 1–2, Jugaad for 3–5, Yantra for 6–8, Drishti AI for 9–10."
+  ],
+  [
+   "What if a part is broken?",
+   "We replace faulty parts within 7 days of delivery."
+  ],
+  [
+   "Do we need laptops?",
+   "Yes, 1 laptop per kit to upload code. Windows, macOS or Chromebook with the web app."
+  ],
+  [
+   "Is soldering needed?",
+   "No. All parts plug in."
+  ],
+  [
+   "Are batteries included?",
+   "Yes, 4 AA cells."
+  ]
+ ],
+ "components": [
+  "Uno-compatible board (CH340, Type-C)",
+  "Sensor shield with built-in motor driver",
+  "USB cable",
+  "IR sensor modules",
+  "LDR (light) modules",
+  "Ultrasonic sensor HC-SR04",
+  "Soil / rain probe module",
+  "Buzzer module",
+  "Traffic-light LED module",
+  "Button modules",
+  "SG90 servo",
+  "BO gear motors",
+  "Wheels + caster",
+  "4×AA holder + batteries",
+  "Laser-cut chassis + mounts",
+  "Card build sheets (gate, bin, street, house)",
+  "3-pin plug-in cables",
+  "Screws, standoffs, screwdriver",
+  "Build guide, 40 pages + 12 challenge cards"
+ ],
+ "projects": [
+  {
+   "kit": "jugaad",
+   "id": "P01",
+   "slug": "light-seeking-robot-car",
+   "path": "/projects/jugaad/light-seeking-robot-car",
+   "type": "guided",
+   "title": "Light-Seeking Robot Car",
+   "problem": "How do sunflowers and moths find light?",
+   "concept": "Two light sensors can compare left and right, and a robot can steer towards the brighter side.",
+   "parts": [
+    "Uno board",
+    "Sensor shield",
+    "2 LDR modules",
+    "2 BO motors",
+    "Chassis",
+    "Battery pack"
+   ],
+   "level": "Starter",
+   "periods": 2,
+   "curriculum": "NCERT Our Wondrous World (EVS, Class 3–5): plants and animals responding to light",
+   "safety": null,
+   "image": null,
+   "seo": {
+    "title": "Light-Seeking Robot Car: Class 3–5 project",
+    "meta": "How do sunflowers and moths find light? Build it with the JOVE Jugaad kit for Class 3–5."
+   },
+   "sample": false
+  },
+  {
+   "kit": "jugaad",
+   "id": "P02",
+   "slug": "thirsty-plant-alarm",
+   "path": "/projects/jugaad/thirsty-plant-alarm",
+   "type": "guided",
+   "title": "Thirsty Plant Alarm",
+   "problem": "Plants dry out when we forget to water them.",
+   "concept": "A soil probe measures how wet the soil is.",
+   "parts": [
+    "Uno board",
+    "Sensor shield",
+    "Soil probe",
+    "Buzzer module"
+   ],
+   "level": "Starter",
+   "periods": 2,
+   "curriculum": "NCERT Our Wondrous World (EVS, Class 3–5): plants, water and care of living things",
+   "safety": null,
+   "image": null,
+   "seo": {
+    "title": "Thirsty Plant Alarm: Class 3–5 project",
+    "meta": "Plants dry out when we forget to water them. Build it with the JOVE Jugaad kit for Class 3–5."
+   },
+   "sample": false
+  },
+  {
+   "kit": "jugaad",
+   "id": "P03",
+   "slug": "smart-street-light",
+   "path": "/projects/jugaad/smart-street-light",
+   "type": "guided",
+   "title": "Smart Street Light",
+   "problem": "Street lights left on in the daytime waste electricity.",
+   "concept": "A light sensor plus code can switch lights automatically.",
+   "parts": [
+    "Uno board",
+    "Sensor shield",
+    "LDR module",
+    "Traffic-light LED module",
+    "Street card sheet"
+   ],
+   "level": "Core",
+   "periods": 2,
+   "curriculum": "NCERT Our Wondrous World (EVS, Class 3–5): saving electricity and resources",
+   "safety": null,
+   "image": null,
+   "seo": {
+    "title": "Smart Street Light: Class 3–5 project",
+    "meta": "Street lights left on in the daytime waste electricity. Build it with the JOVE Jugaad kit for Class 3–5."
+   },
+   "sample": false
+  },
+  {
+   "kit": "jugaad",
+   "id": "P04",
+   "slug": "car-parking-sensor",
+   "path": "/projects/jugaad/car-parking-sensor",
+   "type": "guided",
+   "title": "Car Parking Sensor",
+   "problem": "Cars bump into walls and people while reversing.",
+   "concept": "An ultrasonic sensor measures distance with sound echoes.",
+   "parts": [
+    "Uno board",
+    "Sensor shield",
+    "Ultrasonic sensor",
+    "Buzzer module"
+   ],
+   "level": "Core",
+   "periods": 2,
+   "curriculum": "NCERT Our Wondrous World (EVS, Class 3–5): how animals sense their surroundings (bats)",
+   "safety": null,
+   "image": null,
+   "seo": {
+    "title": "Car Parking Sensor: Class 3–5 project",
+    "meta": "Cars bump into walls and people while reversing. Build it with the JOVE Jugaad kit for Class 3–5."
+   },
+   "sample": false
+  },
+  {
+   "kit": "jugaad",
+   "id": "P05",
+   "slug": "automatic-toll-gate",
+   "path": "/projects/jugaad/automatic-toll-gate",
+   "type": "guided",
+   "title": "Automatic Toll Gate",
+   "problem": "Long queues at toll and society gates.",
+   "concept": "A sensor and a motor together can make a gate open by itself.",
+   "parts": [
+    "Uno board",
+    "Sensor shield",
+    "IR sensor",
+    "SG90 servo",
+    "Gate card sheet"
+   ],
+   "level": "Core",
+   "periods": 2,
+   "curriculum": "NCERT Our Wondrous World (EVS, Class 3–5): transport and how things work",
+   "safety": null,
+   "image": null,
+   "seo": {
+    "title": "Automatic Toll Gate: Class 3–5 project",
+    "meta": "Long queues at toll and society gates. Build it with the JOVE Jugaad kit for Class 3–5."
+   },
+   "sample": false
+  },
+  {
+   "kit": "jugaad",
+   "id": "P06",
+   "slug": "hospital-delivery-bot",
+   "path": "/projects/jugaad/hospital-delivery-bot",
+   "type": "guided",
+   "title": "Hospital Delivery Bot",
+   "problem": "Hospitals need to carry medicines along fixed paths.",
+   "concept": "Two IR sensors can see a black line and keep a robot on it.",
+   "parts": [
+    "Uno board",
+    "Sensor shield",
+    "2 IR sensors",
+    "2 BO motors",
+    "Chassis",
+    "Black tape"
+   ],
+   "level": "Core",
+   "periods": 2,
+   "curriculum": "NCERT Our Wondrous World (EVS, Class 3–5): helpers in our community",
+   "safety": null,
+   "image": null,
+   "seo": {
+    "title": "Hospital Delivery Bot: Class 3–5 project",
+    "meta": "Hospitals need to carry medicines along fixed paths. Build it with the JOVE Jugaad kit for Class 3–5."
+   },
+   "sample": false
+  },
+  {
+   "kit": "jugaad",
+   "id": "P07",
+   "slug": "stair-edge-safety-robot",
+   "path": "/projects/jugaad/stair-edge-safety-robot",
+   "type": "guided",
+   "title": "Stair-Edge Safety Robot",
+   "problem": "Toddlers and elders can fall off stairs and edges.",
+   "concept": "A downward IR sensor can tell when the floor disappears.",
+   "parts": [
+    "Uno board",
+    "Sensor shield",
+    "IR sensor",
+    "2 BO motors",
+    "Chassis"
+   ],
+   "level": "Core",
+   "periods": 2,
+   "curriculum": "NCERT Our Wondrous World (EVS, Class 3–5): safety at home",
+   "safety": "An adult stands by the table edge during every test.",
+   "image": null,
+   "seo": {
+    "title": "Stair-Edge Safety Robot: Class 3–5 project",
+    "meta": "Toddlers and elders can fall off stairs and edges. Build it with the JOVE Jugaad kit for Class 3–5."
+   },
+   "sample": false
+  },
+  {
+   "kit": "jugaad",
+   "id": "P08",
+   "slug": "signal-with-walk-button",
+   "path": "/projects/jugaad/signal-with-walk-button",
+   "type": "guided",
+   "title": "Signal with Walk Button",
+   "problem": "Busy roads are hard to cross.",
+   "concept": "Code can control a sequence and react to a button.",
+   "parts": [
+    "Uno board",
+    "Sensor shield",
+    "Traffic-light LED module",
+    "Button module",
+    "Buzzer module"
+   ],
+   "level": "Core",
+   "periods": 2,
+   "curriculum": "NCERT Our Wondrous World (EVS, Class 3–5): road safety",
+   "safety": null,
+   "image": null,
+   "seo": {
+    "title": "Signal with Walk Button: Class 3–5 project",
+    "meta": "Busy roads are hard to cross. Build it with the JOVE Jugaad kit for Class 3–5."
+   },
+   "sample": false
+  },
+  {
+   "kit": "jugaad",
+   "id": "P09",
+   "slug": "touch-free-dustbin",
+   "path": "/projects/jugaad/touch-free-dustbin",
+   "type": "guided",
+   "title": "Touch-Free Dustbin",
+   "problem": "Touching dirty bin lids spreads germs.",
+   "concept": "Sensing plus moving: the ultrasonic sensor tells the servo when to open.",
+   "parts": [
+    "Uno board",
+    "Sensor shield",
+    "Ultrasonic sensor",
+    "SG90 servo",
+    "Bin card sheet"
+   ],
+   "level": "Core",
+   "periods": 2,
+   "curriculum": "NCERT Our Wondrous World (EVS, Class 3–5): cleanliness and health",
+   "safety": null,
+   "image": null,
+   "seo": {
+    "title": "Touch-Free Dustbin: Class 3–5 project",
+    "meta": "Touching dirty bin lids spreads germs. Build it with the JOVE Jugaad kit for Class 3–5."
+   },
+   "sample": false
+  },
+  {
+   "kit": "jugaad",
+   "id": "P10",
+   "slug": "rain-alert-for-drying-clothes",
+   "path": "/projects/jugaad/rain-alert-for-drying-clothes",
+   "type": "guided",
+   "title": "Rain Alert for Drying Clothes",
+   "problem": "Clothes and papad drying outside get wet in sudden rain.",
+   "concept": "Water drops close a circuit on the probe.",
+   "parts": [
+    "Uno board",
+    "Sensor shield",
+    "Rain/soil probe",
+    "Buzzer module"
+   ],
+   "level": "Core",
+   "periods": 2,
+   "curriculum": "NCERT Our Wondrous World (EVS, Class 3–5): weather and our daily life",
+   "safety": null,
+   "image": null,
+   "seo": {
+    "title": "Rain Alert for Drying Clothes: Class 3–5 project",
+    "meta": "Clothes and papad drying outside get wet in sudden rain. Build it with the JOVE Jugaad kit for Class 3–5."
+   },
+   "sample": false
+  },
+  {
+   "kit": "jugaad",
+   "id": "P11",
+   "slug": "digital-measuring-tape",
+   "path": "/projects/jugaad/digital-measuring-tape",
+   "type": "guided",
+   "title": "Digital Measuring Tape",
+   "problem": "Measuring things without a scale.",
+   "concept": "Distance can be calculated from the time sound takes to bounce back.",
+   "parts": [
+    "Uno board",
+    "Sensor shield",
+    "Ultrasonic sensor",
+    "Button module"
+   ],
+   "level": "Core",
+   "periods": 2,
+   "curriculum": "NCERT Our Wondrous World (EVS, Class 3–5): measurement in daily life",
+   "safety": null,
+   "image": null,
+   "seo": {
+    "title": "Digital Measuring Tape: Class 3–5 project",
+    "meta": "Measuring things without a scale. Build it with the JOVE Jugaad kit for Class 3–5."
+   },
+   "sample": false
+  },
+  {
+   "kit": "jugaad",
+   "id": "P12",
+   "slug": "obstacle-dodging-rover",
+   "path": "/projects/jugaad/obstacle-dodging-rover",
+   "type": "guided",
+   "title": "Obstacle-Dodging Rover",
+   "problem": "Robot cleaners must avoid furniture.",
+   "concept": "Robots decide using if–else rules.",
+   "parts": [
+    "Uno board",
+    "Sensor shield",
+    "Ultrasonic sensor",
+    "2 BO motors",
+    "Chassis"
+   ],
+   "level": "Core",
+   "periods": 2,
+   "curriculum": "NCERT Our Wondrous World (EVS, Class 3–5): machines that help us",
+   "safety": null,
+   "image": null,
+   "seo": {
+    "title": "Obstacle-Dodging Rover: Class 3–5 project",
+    "meta": "Robot cleaners must avoid furniture. Build it with the JOVE Jugaad kit for Class 3–5."
+   },
+   "sample": false
+  },
+  {
+   "kit": "jugaad",
+   "id": "P13",
+   "slug": "tiffin-thief-alarm",
+   "path": "/projects/jugaad/tiffin-thief-alarm",
+   "type": "guided",
+   "title": "Tiffin Thief Alarm",
+   "problem": "Someone keeps opening your tiffin box.",
+   "concept": "Light gets in when a box opens; an LDR notices it.",
+   "parts": [
+    "Uno board",
+    "Sensor shield",
+    "LDR module",
+    "Buzzer module"
+   ],
+   "level": "Core",
+   "periods": 2,
+   "curriculum": "NCERT Our Wondrous World (EVS, Class 3–5): sharing and taking care of things",
+   "safety": null,
+   "image": null,
+   "seo": {
+    "title": "Tiffin Thief Alarm: Class 3–5 project",
+    "meta": "Someone keeps opening your tiffin box. Build it with the JOVE Jugaad kit for Class 3–5."
+   },
+   "sample": false
+  },
+  {
+   "kit": "jugaad",
+   "id": "P14",
+   "slug": "20-second-handwash-timer",
+   "path": "/projects/jugaad/20-second-handwash-timer",
+   "type": "guided",
+   "title": "20-Second Handwash Timer",
+   "problem": "Children rush handwashing and germs stay.",
+   "concept": "Timers and countdowns in code.",
+   "parts": [
+    "Uno board",
+    "Sensor shield",
+    "Button module",
+    "Traffic-light LED module",
+    "Buzzer module"
+   ],
+   "level": "Core",
+   "periods": 2,
+   "curriculum": "NCERT Our Wondrous World (EVS, Class 3–5): health and hygiene",
+   "safety": "Keep the board inside a sealed plastic bag near water.",
+   "image": null,
+   "seo": {
+    "title": "20-Second Handwash Timer: Class 3–5 project",
+    "meta": "Children rush handwashing and germs stay. Build it with the JOVE Jugaad kit for Class 3–5."
+   },
+   "sample": false
+  },
+  {
+   "kit": "jugaad",
+   "id": "P15",
+   "slug": "night-patrol-bot",
+   "path": "/projects/jugaad/night-patrol-bot",
+   "type": "guided",
+   "title": "Night Patrol Bot",
+   "problem": "Rooms need guarding at night.",
+   "concept": "Combining sensors: dark + movement + sound.",
+   "parts": [
+    "Uno board",
+    "Sensor shield",
+    "LDR module",
+    "Ultrasonic sensor",
+    "2 BO motors",
+    "Buzzer module",
+    "Chassis"
+   ],
+   "level": "Stretch",
+   "periods": 2,
+   "curriculum": "NCERT Our Wondrous World (EVS, Class 3–5): safety and machines",
+   "safety": null,
+   "image": null,
+   "seo": {
+    "title": "Night Patrol Bot: Class 3–5 project",
+    "meta": "Rooms need guarding at night. Build it with the JOVE Jugaad kit for Class 3–5."
+   },
+   "sample": false
+  },
+  {
+   "kit": "jugaad",
+   "id": "C01",
+   "slug": "reaction-time-game",
+   "path": "/projects/jugaad/reaction-time-game",
+   "type": "challenge",
+   "title": "Reaction-Time Game",
+   "problem": "Drivers need fast reflexes.",
+   "concept": null,
+   "parts": [
+    "Button",
+    "Traffic LED",
+    "Buzzer"
+   ],
+   "level": null,
+   "periods": null,
+   "curriculum": null,
+   "safety": null,
+   "image": null,
+   "seo": {
+    "title": "Reaction-Time Game: Class 3–5 project",
+    "meta": "Drivers need fast reflexes. Build it with the JOVE Jugaad kit for Class 3–5."
+   },
+   "sample": false
+  },
+  {
+   "kit": "jugaad",
+   "id": "C02",
+   "slug": "fridge-door-alarm",
+   "path": "/projects/jugaad/fridge-door-alarm",
+   "type": "challenge",
+   "title": "Fridge Door Alarm",
+   "problem": "Fridge doors left open waste power.",
+   "concept": null,
+   "parts": [
+    "LDR",
+    "Buzzer"
+   ],
+   "level": null,
+   "periods": null,
+   "curriculum": null,
+   "safety": null,
+   "image": null,
+   "seo": {
+    "title": "Fridge Door Alarm: Class 3–5 project",
+    "meta": "Fridge doors left open waste power. Build it with the JOVE Jugaad kit for Class 3–5."
+   },
+   "sample": false
+  },
+  {
+   "kit": "jugaad",
+   "id": "C03",
+   "slug": "sumo-robot",
+   "path": "/projects/jugaad/sumo-robot",
+   "type": "challenge",
+   "title": "Sumo Robot",
+   "problem": "Testing which design pushes hardest.",
+   "concept": null,
+   "parts": [
+    "Ultrasonic",
+    "IR",
+    "Motors",
+    "Chassis"
+   ],
+   "level": null,
+   "periods": null,
+   "curriculum": null,
+   "safety": null,
+   "image": null,
+   "seo": {
+    "title": "Sumo Robot: Class 3–5 project",
+    "meta": "Testing which design pushes hardest. Build it with the JOVE Jugaad kit for Class 3–5."
+   },
+   "sample": false
+  },
+  {
+   "kit": "jugaad",
+   "id": "C04",
+   "slug": "cricket-score-counter",
+   "path": "/projects/jugaad/cricket-score-counter",
+   "type": "challenge",
+   "title": "Cricket Score Counter",
+   "problem": "Keeping score in a gully match.",
+   "concept": null,
+   "parts": [
+    "2 buttons",
+    "Screen output"
+   ],
+   "level": null,
+   "periods": null,
+   "curriculum": null,
+   "safety": null,
+   "image": null,
+   "seo": {
+    "title": "Cricket Score Counter: Class 3–5 project",
+    "meta": "Keeping score in a gully match. Build it with the JOVE Jugaad kit for Class 3–5."
+   },
+   "sample": false
+  },
+  {
+   "kit": "jugaad",
+   "id": "C05",
+   "slug": "sun-tracking-solar-panel-model",
+   "path": "/projects/jugaad/sun-tracking-solar-panel-model",
+   "type": "challenge",
+   "title": "Sun-Tracking Solar Panel Model",
+   "problem": "Solar panels make more power facing the sun.",
+   "concept": null,
+   "parts": [
+    "2 LDRs",
+    "Servo",
+    "Card panel"
+   ],
+   "level": null,
+   "periods": null,
+   "curriculum": null,
+   "safety": null,
+   "image": null,
+   "seo": {
+    "title": "Sun-Tracking Solar Panel Model: Class 3–5 project",
+    "meta": "Solar panels make more power facing the sun. Build it with the JOVE Jugaad kit for Class 3–5."
+   },
+   "sample": false
+  },
+  {
+   "kit": "jugaad",
+   "id": "C06",
+   "slug": "automatic-railway-crossing",
+   "path": "/projects/jugaad/automatic-railway-crossing",
+   "type": "challenge",
+   "title": "Automatic Railway Crossing",
+   "problem": "Accidents at unmanned crossings.",
+   "concept": null,
+   "parts": [
+    "2 IR",
+    "Servo",
+    "Traffic LED",
+    "Buzzer"
+   ],
+   "level": null,
+   "periods": null,
+   "curriculum": null,
+   "safety": null,
+   "image": null,
+   "seo": {
+    "title": "Automatic Railway Crossing: Class 3–5 project",
+    "meta": "Accidents at unmanned crossings. Build it with the JOVE Jugaad kit for Class 3–5."
+   },
+   "sample": false
+  },
+  {
+   "kit": "jugaad",
+   "id": "C07",
+   "slug": "height-measuring-stand",
+   "path": "/projects/jugaad/height-measuring-stand",
+   "type": "challenge",
+   "title": "Height Measuring Stand",
+   "problem": "Measuring students' height quickly.",
+   "concept": null,
+   "parts": [
+    "Ultrasonic",
+    "Screen output"
+   ],
+   "level": null,
+   "periods": null,
+   "curriculum": null,
+   "safety": null,
+   "image": null,
+   "seo": {
+    "title": "Height Measuring Stand: Class 3–5 project",
+    "meta": "Measuring students' height quickly. Build it with the JOVE Jugaad kit for Class 3–5."
+   },
+   "sample": false
+  },
+  {
+   "kit": "jugaad",
+   "id": "C08",
+   "slug": "seed-sowing-robot-path",
+   "path": "/projects/jugaad/seed-sowing-robot-path",
+   "type": "challenge",
+   "title": "Seed-Sowing Robot Path",
+   "problem": "Planting rows evenly.",
+   "concept": null,
+   "parts": [
+    "Motors",
+    "Servo",
+    "Chassis"
+   ],
+   "level": null,
+   "periods": null,
+   "curriculum": null,
+   "safety": null,
+   "image": null,
+   "seo": {
+    "title": "Seed-Sowing Robot Path: Class 3–5 project",
+    "meta": "Planting rows evenly. Build it with the JOVE Jugaad kit for Class 3–5."
+   },
+   "sample": false
+  },
+  {
+   "kit": "jugaad",
+   "id": "C09",
+   "slug": "blind-spot-warning",
+   "path": "/projects/jugaad/blind-spot-warning",
+   "type": "challenge",
+   "title": "Blind-Spot Warning",
+   "problem": "Vehicles hitting cyclists when turning.",
+   "concept": null,
+   "parts": [
+    "IR",
+    "Buzzer",
+    "Chassis"
+   ],
+   "level": null,
+   "periods": null,
+   "curriculum": null,
+   "safety": null,
+   "image": null,
+   "seo": {
+    "title": "Blind-Spot Warning: Class 3–5 project",
+    "meta": "Vehicles hitting cyclists when turning. Build it with the JOVE Jugaad kit for Class 3–5."
+   },
+   "sample": false
+  },
+  {
+   "kit": "jugaad",
+   "id": "C10",
+   "slug": "wildlife-trail-counter",
+   "path": "/projects/jugaad/wildlife-trail-counter",
+   "type": "challenge",
+   "title": "Wildlife Trail Counter",
+   "problem": "Counting animals crossing a forest path.",
+   "concept": null,
+   "parts": [
+    "IR",
+    "Screen output"
+   ],
+   "level": null,
+   "periods": null,
+   "curriculum": null,
+   "safety": null,
+   "image": null,
+   "seo": {
+    "title": "Wildlife Trail Counter: Class 3–5 project",
+    "meta": "Counting animals crossing a forest path. Build it with the JOVE Jugaad kit for Class 3–5."
+   },
+   "sample": false
+  },
+  {
+   "kit": "jugaad",
+   "id": "C11",
+   "slug": "exam-hall-timer",
+   "path": "/projects/jugaad/exam-hall-timer",
+   "type": "challenge",
+   "title": "Exam Hall Timer",
+   "problem": "Knowing how much time is left.",
+   "concept": null,
+   "parts": [
+    "Button",
+    "Traffic LED",
+    "Buzzer"
+   ],
+   "level": null,
+   "periods": null,
+   "curriculum": null,
+   "safety": null,
+   "image": null,
+   "seo": {
+    "title": "Exam Hall Timer: Class 3–5 project",
+    "meta": "Knowing how much time is left. Build it with the JOVE Jugaad kit for Class 3–5."
+   },
+   "sample": false
+  },
+  {
+   "kit": "jugaad",
+   "id": "C12",
+   "slug": "my-own-invention",
+   "path": "/projects/jugaad/my-own-invention",
+   "type": "challenge",
+   "title": "My Own Invention",
+   "problem": "A problem in my school.",
+   "concept": null,
+   "parts": [
+    "Any kit parts"
+   ],
+   "level": null,
+   "periods": null,
+   "curriculum": null,
+   "safety": null,
+   "image": null,
+   "seo": {
+    "title": "My Own Invention: Class 3–5 project",
+    "meta": "A problem in my school. Build it with the JOVE Jugaad kit for Class 3–5."
+   },
+   "sample": false
+  }
+ ]
+}

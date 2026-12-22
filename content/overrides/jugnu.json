@@ -1,0 +1,22 @@
+{
+  "sample": null,
+  "holdImages": "Pictures show exposed coin cells in projects that use the 2×AA battery box",
+  "imageKind": {},
+  "warnings": [
+    "Not for children under 3 years: small parts.",
+    "Contains coin cells, which are dangerous if swallowed. An adult fits and removes them; keep spare cells out of reach."
+  ],
+  "specs": {
+    "Certification needed": null
+  },
+  "faq": {
+    "Which kit is right for my child's age?": "Pick by school class: Jugnu for Class 1–2, Jugaad for 3–5, Yantra for 6–8, Drishti AI for 9–10.",
+    "What if my child gets stuck at home?": null,
+    "How long does delivery take?": null,
+    "Are batteries included?": "Yes: 2 AA cells and 2 coin cells."
+  },
+  "hideComponents": [
+    "Printed box",
+    "Packing, QC, labels"
+  ]
+}

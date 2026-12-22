@@ -1,0 +1,18 @@
+{
+  "sample": null,
+  "holdImages": null,
+  "imageKind": {},
+  "warnings": [
+    "Not for children under 3 years: small parts."
+  ],
+  "specs": {},
+  "faq": {
+    "Which kit is right for my child's age?": "Pick by school class: Jugnu for Class 1–2, Jugaad for 3–5, Yantra for 6–8, Drishti AI for 9–10.",
+    "What if my child gets stuck at home?": null,
+    "How long does delivery take?": null
+  },
+  "hideComponents": [
+    "Printed box with insert",
+    "Packing, QC, labels"
+  ]
+}

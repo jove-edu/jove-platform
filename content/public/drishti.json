@@ -1,0 +1,760 @@
+{
+ "slug": "drishti",
+ "name": "Drishti AI",
+ "accent": "#6B4FA0",
+ "grades": "Class 9–10",
+ "ages": "14–16 years",
+ "tagline": "See, hear and decide. 27 AI projects with a camera, a microphone and your own trained models.",
+ "outcomes": [
+  "Scope a problem and collect a fair dataset",
+  "Train and evaluate image, audio and landmark models",
+  "Connect AI output to sensors and motors",
+  "Explain bias, privacy and consent",
+  "Write a model card and pitch an AI product"
+ ],
+ "warnings": [
+  "Not for children under 3 years: small parts."
+ ],
+ "specs": [
+  [
+   "Controllers",
+   "ESP32-S3 + ESP32-CAM"
+  ],
+  [
+   "AI runs on",
+   "Laptop: Teachable Machine, PictoBlox ML, Python OpenCV/MediaPipe"
+  ],
+  [
+   "Sensing",
+   "Camera, I2S mic, PIR, ultrasonic, DHT11"
+  ],
+  [
+   "Actuators",
+   "Pan-tilt servos, extra servo, fan"
+  ],
+  [
+   "Power",
+   "USB + 5 V 2 A adapter"
+  ],
+  [
+   "Group size",
+   "1 kit + 1 laptop per 3 students"
+  ]
+ ],
+ "faq": [
+  [
+   "Which kit is right for my child's age?",
+   "Pick by school class: Jugnu for Class 1–2, Jugaad for 3–5, Yantra for 6–8, Drishti AI for 9–10."
+  ],
+  [
+   "What if a part is broken?",
+   "We replace faulty parts within 7 days of delivery."
+  ],
+  [
+   "Do we need internet?",
+   "For Teachable Machine training, yes. Python MediaPipe projects run offline."
+  ],
+  [
+   "Is a GPU needed?",
+   "No. Any laptop from the last 5 years works."
+  ],
+  [
+   "Is it CBSE aligned?",
+   "It is mapped to the CBSE AI (417) domains; teachers should confirm against the current syllabus."
+  ]
+ ],
+ "components": [
+  "ESP32-S3 dev board",
+  "ESP32-CAM + USB programmer",
+  "USB cables",
+  "Pan-tilt bracket + 2 SG90 servos",
+  "Extra SG90 servo",
+  "INMP441 I2S microphone",
+  "0.96\" OLED display",
+  "Ultrasonic sensor",
+  "PIR motion sensor",
+  "DHT11 temperature and humidity",
+  "130 motor + fan + driver",
+  "Breadboard + jumpers",
+  "Buzzer, RGB LED, buttons",
+  "5 V 2 A adapter",
+  "Acrylic base + camera stand",
+  "AI cards and props (waste, leaves, fruit, helmet)",
+  "Screws and standoffs",
+  "Guide, 64 pages + challenge cards"
+ ],
+ "projects": [
+  {
+   "kit": "drishti",
+   "id": "P01",
+   "slug": "ai-vision-pan-tilt-face-tracker",
+   "path": "/projects/drishti/ai-vision-pan-tilt-face-tracker",
+   "type": "guided",
+   "title": "AI Vision Pan-Tilt Face Tracker",
+   "problem": "Cameras that follow a speaker in a classroom or a video call.",
+   "concept": "Computer vision finds a face; a control loop moves the servos to keep it centred.",
+   "parts": [
+    "ESP32-CAM",
+    "ESP32-S3",
+    "Pan-tilt + 2 SG90",
+    "Laptop"
+   ],
+   "level": "Starter",
+   "periods": 2,
+   "curriculum": "CBSE AI (417) + Class 9–10 Science: computer vision domain",
+   "safety": "Collect images only of volunteers who agree. Delete datasets after the unit. Never upload classmates' faces publicly.",
+   "image": null,
+   "seo": {
+    "title": "AI Vision Pan-Tilt Face Tracker: Class 9–10 project",
+    "meta": "Cameras that follow a speaker in a classroom or a video call. Build it with the JOVE Drishti AI kit for Class 9–10."
+   },
+   "sample": false
+  },
+  {
+   "kit": "drishti",
+   "id": "P02",
+   "slug": "helmet-check-at-the-gate",
+   "path": "/projects/drishti/helmet-check-at-the-gate",
+   "type": "guided",
+   "title": "Helmet Check at the Gate",
+   "problem": "Two-wheeler riders without helmets get badly hurt.",
+   "concept": "Image classification with a model you train yourself.",
+   "parts": [
+    "ESP32-CAM",
+    "RGB LED",
+    "Buzzer",
+    "Laptop",
+    "Toy helmet or cap props"
+   ],
+   "level": "Core",
+   "periods": 2,
+   "curriculum": "CBSE AI (417) + Class 9–10 Science: data acquisition and modelling",
+   "safety": "Collect images only of volunteers who agree. Delete datasets after the unit. Never upload classmates' faces publicly.",
+   "image": null,
+   "seo": {
+    "title": "Helmet Check at the Gate: Class 9–10 project",
+    "meta": "Two-wheeler riders without helmets get badly hurt. Build it with the JOVE Drishti AI kit for Class 9–10."
+   },
+   "sample": false
+  },
+  {
+   "kit": "drishti",
+   "id": "P03",
+   "slug": "smart-waste-sorter",
+   "path": "/projects/drishti/smart-waste-sorter",
+   "type": "guided",
+   "title": "Smart Waste Sorter",
+   "problem": "Mixed waste can't be recycled.",
+   "concept": "Multi-class classification and acting on the answer.",
+   "parts": [
+    "ESP32-CAM",
+    "SG90 servo",
+    "Card flap",
+    "Laptop"
+   ],
+   "level": "Core",
+   "periods": 2,
+   "curriculum": "CBSE AI (417) + Class 9–10 Science: evaluation; Science: waste and environment",
+   "safety": null,
+   "image": null,
+   "seo": {
+    "title": "Smart Waste Sorter: Class 9–10 project",
+    "meta": "Mixed waste can't be recycled. Build it with the JOVE Drishti AI kit for Class 9–10."
+   },
+   "sample": false
+  },
+  {
+   "kit": "drishti",
+   "id": "P04",
+   "slug": "leaf-disease-spotter",
+   "path": "/projects/drishti/leaf-disease-spotter",
+   "type": "guided",
+   "title": "Leaf Disease Spotter",
+   "problem": "Farmers lose crops when disease is spotted late.",
+   "concept": "Transfer learning: reusing a model trained on millions of images.",
+   "parts": [
+    "ESP32-CAM",
+    "OLED",
+    "Laptop",
+    "Leaf photo cards"
+   ],
+   "level": "Core",
+   "periods": 2,
+   "curriculum": "CBSE AI (417) + Class 9–10 Science: modelling; Science: life processes in plants",
+   "safety": null,
+   "image": null,
+   "seo": {
+    "title": "Leaf Disease Spotter: Class 9–10 project",
+    "meta": "Farmers lose crops when disease is spotted late. Build it with the JOVE Drishti AI kit for Class 9–10."
+   },
+   "sample": false
+  },
+  {
+   "kit": "drishti",
+   "id": "P05",
+   "slug": "drowsy-driver-alert",
+   "path": "/projects/drishti/drowsy-driver-alert",
+   "type": "guided",
+   "title": "Drowsy-Driver Alert",
+   "problem": "Tired drivers cause highway crashes.",
+   "concept": "Face landmarks: eye aspect ratio shows when eyes stay closed.",
+   "parts": [
+    "ESP32-CAM",
+    "Buzzer",
+    "Vibration via 130 motor",
+    "Laptop"
+   ],
+   "level": "Core",
+   "periods": 2,
+   "curriculum": "CBSE AI (417) + Class 9–10 Science: computer vision; Science: human eye",
+   "safety": "Collect images only of volunteers who agree. Delete datasets after the unit. Never upload classmates' faces publicly.",
+   "image": null,
+   "seo": {
+    "title": "Drowsy-Driver Alert: Class 9–10 project",
+    "meta": "Tired drivers cause highway crashes. Build it with the JOVE Drishti AI kit for Class 9–10."
+   },
+   "sample": false
+  },
+  {
+   "kit": "drishti",
+   "id": "P06",
+   "slug": "gesture-controlled-fan",
+   "path": "/projects/drishti/gesture-controlled-fan",
+   "type": "guided",
+   "title": "Gesture-Controlled Fan",
+   "problem": "Switching appliances without touching (hygiene, accessibility).",
+   "concept": "Hand landmarks turned into commands.",
+   "parts": [
+    "ESP32-CAM",
+    "130 motor + fan + driver",
+    "Laptop"
+   ],
+   "level": "Core",
+   "periods": 2,
+   "curriculum": "CBSE AI (417) + Class 9–10 Science: computer vision; Science: electricity",
+   "safety": null,
+   "image": null,
+   "seo": {
+    "title": "Gesture-Controlled Fan: Class 9–10 project",
+    "meta": "Switching appliances without touching (hygiene, accessibility). Build it with the JOVE Drishti AI kit for Class 9–10."
+   },
+   "sample": false
+  },
+  {
+   "kit": "drishti",
+   "id": "P07",
+   "slug": "sign-language-letters",
+   "path": "/projects/drishti/sign-language-letters",
+   "type": "guided",
+   "title": "Sign-Language Letters",
+   "problem": "Deaf people struggle to be understood by those who don't sign.",
+   "concept": "Training your own classifier on landmark data, not images.",
+   "parts": [
+    "ESP32-CAM",
+    "OLED",
+    "Laptop"
+   ],
+   "level": "Core",
+   "periods": 2,
+   "curriculum": "CBSE AI (417) + Class 9–10 Science: modelling and ethics",
+   "safety": null,
+   "image": null,
+   "seo": {
+    "title": "Sign-Language Letters: Class 9–10 project",
+    "meta": "Deaf people struggle to be understood by those who don't sign. Build it with the JOVE Drishti AI kit for Class 9–10."
+   },
+   "sample": false
+  },
+  {
+   "kit": "drishti",
+   "id": "P08",
+   "slug": "voice-command-room",
+   "path": "/projects/drishti/voice-command-room",
+   "type": "guided",
+   "title": "Voice-Command Room",
+   "problem": "Controlling devices by voice, in any language.",
+   "concept": "Audio classification: sounds turned into spectrograms.",
+   "parts": [
+    "ESP32-S3",
+    "INMP441 mic",
+    "RGB LED",
+    "Fan",
+    "Laptop"
+   ],
+   "level": "Core",
+   "periods": 2,
+   "curriculum": "CBSE AI (417) + Class 9–10 Science: natural language processing; Science: sound",
+   "safety": null,
+   "image": null,
+   "seo": {
+    "title": "Voice-Command Room: Class 9–10 project",
+    "meta": "Controlling devices by voice, in any language. Build it with the JOVE Drishti AI kit for Class 9–10."
+   },
+   "sample": false
+  },
+  {
+   "kit": "drishti",
+   "id": "P09",
+   "slug": "farm-animal-intrusion-alert",
+   "path": "/projects/drishti/farm-animal-intrusion-alert",
+   "type": "guided",
+   "title": "Farm Animal Intrusion Alert",
+   "problem": "Wild animals destroy crops at night.",
+   "concept": "Object detection with a pre-trained model.",
+   "parts": [
+    "ESP32-CAM",
+    "PIR",
+    "Buzzer",
+    "Laptop"
+   ],
+   "level": "Core",
+   "periods": 2,
+   "curriculum": "CBSE AI (417) + Class 9–10 Science: computer vision; Science: ecosystems",
+   "safety": null,
+   "image": null,
+   "seo": {
+    "title": "Farm Animal Intrusion Alert: Class 9–10 project",
+    "meta": "Wild animals destroy crops at night. Build it with the JOVE Drishti AI kit for Class 9–10."
+   },
+   "sample": false
+  },
+  {
+   "kit": "drishti",
+   "id": "P10",
+   "slug": "fruit-ripeness-sorter",
+   "path": "/projects/drishti/fruit-ripeness-sorter",
+   "type": "guided",
+   "title": "Fruit Ripeness Sorter",
+   "problem": "Fruit sellers waste unripe or overripe fruit.",
+   "concept": "Colour features vs learnt features.",
+   "parts": [
+    "ESP32-CAM",
+    "Servo",
+    "Laptop",
+    "Fruit cards or real bananas"
+   ],
+   "level": "Core",
+   "periods": 2,
+   "curriculum": "CBSE AI (417) + Class 9–10 Science: problem scoping; Science: ripening",
+   "safety": null,
+   "image": null,
+   "seo": {
+    "title": "Fruit Ripeness Sorter: Class 9–10 project",
+    "meta": "Fruit sellers waste unripe or overripe fruit. Build it with the JOVE Drishti AI kit for Class 9–10."
+   },
+   "sample": false
+  },
+  {
+   "kit": "drishti",
+   "id": "P11",
+   "slug": "smart-traffic-signal",
+   "path": "/projects/drishti/smart-traffic-signal",
+   "type": "guided",
+   "title": "Smart Traffic Signal",
+   "problem": "Junctions waste time with fixed timers.",
+   "concept": "Counting vehicles and choosing green time.",
+   "parts": [
+    "ESP32-CAM",
+    "RGB LEDs",
+    "Laptop",
+    "Toy cars"
+   ],
+   "level": "Core",
+   "periods": 2,
+   "curriculum": "CBSE AI (417) + Class 9–10 Science: problem scoping and evaluation",
+   "safety": null,
+   "image": null,
+   "seo": {
+    "title": "Smart Traffic Signal: Class 9–10 project",
+    "meta": "Junctions waste time with fixed timers. Build it with the JOVE Drishti AI kit for Class 9–10."
+   },
+   "sample": false
+  },
+  {
+   "kit": "drishti",
+   "id": "P12",
+   "slug": "cold-chain-spoilage-alert",
+   "path": "/projects/drishti/cold-chain-spoilage-alert",
+   "type": "guided",
+   "title": "Cold-Chain Spoilage Alert",
+   "problem": "Vaccines and milk spoil if warm too long.",
+   "concept": "Anomaly detection: learning what 'normal' looks like.",
+   "parts": [
+    "ESP32-S3",
+    "DHT11",
+    "OLED",
+    "Buzzer"
+   ],
+   "level": "Core",
+   "periods": 2,
+   "curriculum": "CBSE AI (417) + Class 9–10 Science: statistics; Science: heat",
+   "safety": null,
+   "image": null,
+   "seo": {
+    "title": "Cold-Chain Spoilage Alert: Class 9–10 project",
+    "meta": "Vaccines and milk spoil if warm too long. Build it with the JOVE Drishti AI kit for Class 9–10."
+   },
+   "sample": false
+  },
+  {
+   "kit": "drishti",
+   "id": "P13",
+   "slug": "classroom-clap-and-noise-classifier",
+   "path": "/projects/drishti/classroom-clap-and-noise-classifier",
+   "type": "guided",
+   "title": "Classroom Clap and Noise Classifier",
+   "problem": "Noisy classrooms make learning hard.",
+   "concept": "Audio events: clap, talk, silence.",
+   "parts": [
+    "ESP32-S3",
+    "INMP441 mic",
+    "OLED",
+    "RGB LED"
+   ],
+   "level": "Core",
+   "periods": 2,
+   "curriculum": "CBSE AI (417) + Class 9–10 Science: data; Science: sound",
+   "safety": null,
+   "image": null,
+   "seo": {
+    "title": "Classroom Clap and Noise Classifier: Class 9–10 project",
+    "meta": "Noisy classrooms make learning hard. Build it with the JOVE Drishti AI kit for Class 9–10."
+   },
+   "sample": false
+  },
+  {
+   "kit": "drishti",
+   "id": "P14",
+   "slug": "consent-first-attendance",
+   "path": "/projects/drishti/consent-first-attendance",
+   "type": "guided",
+   "title": "Consent-First Attendance",
+   "problem": "Roll call wastes 5 minutes every period.",
+   "concept": "Face recognition, and why consent and opt-out matter.",
+   "parts": [
+    "ESP32-CAM",
+    "OLED",
+    "Laptop"
+   ],
+   "level": "Stretch",
+   "periods": 2,
+   "curriculum": "CBSE AI (417) + Class 9–10 Science: AI ethics; DPDP Act awareness",
+   "safety": "Collect images only of volunteers who agree. Delete datasets after the unit. Never upload classmates' faces publicly.",
+   "image": null,
+   "seo": {
+    "title": "Consent-First Attendance: Class 9–10 project",
+    "meta": "Roll call wastes 5 minutes every period. Build it with the JOVE Drishti AI kit for Class 9–10."
+   },
+   "sample": false
+  },
+  {
+   "kit": "drishti",
+   "id": "P15",
+   "slug": "break-the-model-responsible-ai",
+   "path": "/projects/drishti/break-the-model-responsible-ai",
+   "type": "guided",
+   "title": "Break-the-Model (Responsible AI)",
+   "problem": "AI systems fail in ways that hurt people.",
+   "concept": "Bias, adversarial examples and limits of AI.",
+   "parts": [
+    "Any trained model from P02–P13",
+    "Laptop"
+   ],
+   "level": "Stretch",
+   "periods": 2,
+   "curriculum": "CBSE AI (417) + Class 9–10 Science: AI ethics",
+   "safety": null,
+   "image": null,
+   "seo": {
+    "title": "Break-the-Model (Responsible AI): Class 9–10 project",
+    "meta": "AI systems fail in ways that hurt people. Build it with the JOVE Drishti AI kit for Class 9–10."
+   },
+   "sample": false
+  },
+  {
+   "kit": "drishti",
+   "id": "C01",
+   "slug": "indian-currency-reader",
+   "path": "/projects/drishti/indian-currency-reader",
+   "type": "challenge",
+   "title": "Indian Currency Reader",
+   "problem": "Visually impaired people can't tell notes apart.",
+   "concept": null,
+   "parts": [
+    "ESP32-CAM",
+    "Laptop"
+   ],
+   "level": null,
+   "periods": null,
+   "curriculum": null,
+   "safety": null,
+   "image": null,
+   "seo": {
+    "title": "Indian Currency Reader: Class 9–10 project",
+    "meta": "Visually impaired people can't tell notes apart. Build it with the JOVE Drishti AI kit for Class 9–10."
+   },
+   "sample": false
+  },
+  {
+   "kit": "drishti",
+   "id": "C02",
+   "slug": "pothole-spotter",
+   "path": "/projects/drishti/pothole-spotter",
+   "type": "challenge",
+   "title": "Pothole Spotter",
+   "problem": "Potholes cause accidents.",
+   "concept": null,
+   "parts": [
+    "ESP32-CAM"
+   ],
+   "level": null,
+   "periods": null,
+   "curriculum": null,
+   "safety": null,
+   "image": null,
+   "seo": {
+    "title": "Pothole Spotter: Class 9–10 project",
+    "meta": "Potholes cause accidents. Build it with the JOVE Drishti AI kit for Class 9–10."
+   },
+   "sample": false
+  },
+  {
+   "kit": "drishti",
+   "id": "C03",
+   "slug": "exam-hall-posture-coach",
+   "path": "/projects/drishti/exam-hall-posture-coach",
+   "type": "challenge",
+   "title": "Exam-Hall Posture Coach",
+   "problem": "Bad posture causes back pain.",
+   "concept": null,
+   "parts": [
+    "ESP32-CAM",
+    "Buzzer"
+   ],
+   "level": null,
+   "periods": null,
+   "curriculum": null,
+   "safety": null,
+   "image": null,
+   "seo": {
+    "title": "Exam-Hall Posture Coach: Class 9–10 project",
+    "meta": "Bad posture causes back pain. Build it with the JOVE Drishti AI kit for Class 9–10."
+   },
+   "sample": false
+  },
+  {
+   "kit": "drishti",
+   "id": "C04",
+   "slug": "plant-vs-weed-sorter",
+   "path": "/projects/drishti/plant-vs-weed-sorter",
+   "type": "challenge",
+   "title": "Plant vs Weed Sorter",
+   "problem": "Weeding by hand is slow.",
+   "concept": null,
+   "parts": [
+    "ESP32-CAM",
+    "Servo"
+   ],
+   "level": null,
+   "periods": null,
+   "curriculum": null,
+   "safety": null,
+   "image": null,
+   "seo": {
+    "title": "Plant vs Weed Sorter: Class 9–10 project",
+    "meta": "Weeding by hand is slow. Build it with the JOVE Drishti AI kit for Class 9–10."
+   },
+   "sample": false
+  },
+  {
+   "kit": "drishti",
+   "id": "C05",
+   "slug": "kannada-hindi-voice-commands",
+   "path": "/projects/drishti/kannada-hindi-voice-commands",
+   "type": "challenge",
+   "title": "Kannada/Hindi Voice Commands",
+   "problem": "Voice tools that ignore Indian languages.",
+   "concept": null,
+   "parts": [
+    "Mic",
+    "LED",
+    "Fan"
+   ],
+   "level": null,
+   "periods": null,
+   "curriculum": null,
+   "safety": null,
+   "image": null,
+   "seo": {
+    "title": "Kannada/Hindi Voice Commands: Class 9–10 project",
+    "meta": "Voice tools that ignore Indian languages. Build it with the JOVE Drishti AI kit for Class 9–10."
+   },
+   "sample": false
+  },
+  {
+   "kit": "drishti",
+   "id": "C06",
+   "slug": "cough-sound-detector",
+   "path": "/projects/drishti/cough-sound-detector",
+   "type": "challenge",
+   "title": "Cough Sound Detector",
+   "problem": "Spotting illness in crowded rooms.",
+   "concept": null,
+   "parts": [
+    "Mic",
+    "OLED"
+   ],
+   "level": null,
+   "periods": null,
+   "curriculum": null,
+   "safety": null,
+   "image": null,
+   "seo": {
+    "title": "Cough Sound Detector: Class 9–10 project",
+    "meta": "Spotting illness in crowded rooms. Build it with the JOVE Drishti AI kit for Class 9–10."
+   },
+   "sample": false
+  },
+  {
+   "kit": "drishti",
+   "id": "C07",
+   "slug": "library-book-finder",
+   "path": "/projects/drishti/library-book-finder",
+   "type": "challenge",
+   "title": "Library Book Finder",
+   "problem": "Lost books on wrong shelves.",
+   "concept": null,
+   "parts": [
+    "ESP32-CAM",
+    "Pan-tilt"
+   ],
+   "level": null,
+   "periods": null,
+   "curriculum": null,
+   "safety": null,
+   "image": null,
+   "seo": {
+    "title": "Library Book Finder: Class 9–10 project",
+    "meta": "Lost books on wrong shelves. Build it with the JOVE Drishti AI kit for Class 9–10."
+   },
+   "sample": false
+  },
+  {
+   "kit": "drishti",
+   "id": "C08",
+   "slug": "lane-discipline-checker",
+   "path": "/projects/drishti/lane-discipline-checker",
+   "type": "challenge",
+   "title": "Lane Discipline Checker",
+   "problem": "Vehicles weaving across lanes.",
+   "concept": null,
+   "parts": [
+    "ESP32-CAM"
+   ],
+   "level": null,
+   "periods": null,
+   "curriculum": null,
+   "safety": null,
+   "image": null,
+   "seo": {
+    "title": "Lane Discipline Checker: Class 9–10 project",
+    "meta": "Vehicles weaving across lanes. Build it with the JOVE Drishti AI kit for Class 9–10."
+   },
+   "sample": false
+  },
+  {
+   "kit": "drishti",
+   "id": "C09",
+   "slug": "smart-mirror-emotion-check-in-consent-first",
+   "path": "/projects/drishti/smart-mirror-emotion-check-in-consent-first",
+   "type": "challenge",
+   "title": "Smart Mirror Emotion Check-in (consent first)",
+   "problem": "Students hiding stress.",
+   "concept": null,
+   "parts": [
+    "ESP32-CAM",
+    "OLED"
+   ],
+   "level": null,
+   "periods": null,
+   "curriculum": null,
+   "safety": null,
+   "image": null,
+   "seo": {
+    "title": "Smart Mirror Emotion Check-in (consent first): Class 9–10 project",
+    "meta": "Students hiding stress. Build it with the JOVE Drishti AI kit for Class 9–10."
+   },
+   "sample": false
+  },
+  {
+   "kit": "drishti",
+   "id": "C10",
+   "slug": "bird-counter",
+   "path": "/projects/drishti/bird-counter",
+   "type": "challenge",
+   "title": "Bird Counter",
+   "problem": "Tracking birds in the school garden.",
+   "concept": null,
+   "parts": [
+    "ESP32-CAM",
+    "PIR"
+   ],
+   "level": null,
+   "periods": null,
+   "curriculum": null,
+   "safety": null,
+   "image": null,
+   "seo": {
+    "title": "Bird Counter: Class 9–10 project",
+    "meta": "Tracking birds in the school garden. Build it with the JOVE Drishti AI kit for Class 9–10."
+   },
+   "sample": false
+  },
+  {
+   "kit": "drishti",
+   "id": "C11",
+   "slug": "deepfake-or-real",
+   "path": "/projects/drishti/deepfake-or-real",
+   "type": "challenge",
+   "title": "Deepfake or Real?",
+   "problem": "Fake images spread misinformation.",
+   "concept": null,
+   "parts": [
+    "Laptop"
+   ],
+   "level": null,
+   "periods": null,
+   "curriculum": null,
+   "safety": null,
+   "image": null,
+   "seo": {
+    "title": "Deepfake or Real?: Class 9–10 project",
+    "meta": "Fake images spread misinformation. Build it with the JOVE Drishti AI kit for Class 9–10."
+   },
+   "sample": false
+  },
+  {
+   "kit": "drishti",
+   "id": "C12",
+   "slug": "my-own-ai-product",
+   "path": "/projects/drishti/my-own-ai-product",
+   "type": "challenge",
+   "title": "My Own AI Product",
+   "problem": "A problem in my community.",
+   "concept": null,
+   "parts": [
+    "Any kit parts"
+   ],
+   "level": null,
+   "periods": null,
+   "curriculum": null,
+   "safety": null,
+   "image": null,
+   "seo": {
+    "title": "My Own AI Product: Class 9–10 project",
+    "meta": "A problem in my community. Build it with the JOVE Drishti AI kit for Class 9–10."
+   },
+   "sample": false
+  }
+ ]
+}

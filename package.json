@@ -4,7 +4,9 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "next build && node scripts/content/leak-test.mjs",
+    "content": "node scripts/content/export.mjs",
+    "test:content": "node --test scripts/content/content.test.mjs",
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit"

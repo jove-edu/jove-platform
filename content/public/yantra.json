@@ -1,0 +1,781 @@
+{
+ "slug": "yantra",
+ "name": "Yantra",
+ "accent": "#2F6FB3",
+ "grades": "Class 6–8",
+ "ages": "11–14 years",
+ "tagline": "Real wiring, real code, real internet. 27 projects on one ESP32 from 24 parts.",
+ "outcomes": [
+  "Wire circuits on a breadboard from a diagram",
+  "Write and debug C-style code with functions and variables",
+  "Use WiFi and Bluetooth to connect devices to phones",
+  "Apply feedback control and hysteresis",
+  "Design and pitch a small IoT product"
+ ],
+ "warnings": [
+  "Not for children under 3 years: small parts."
+ ],
+ "specs": [
+  [
+   "Controller",
+   "ESP32 (WiFi + Bluetooth)"
+  ],
+  [
+   "Connections",
+   "Breadboard + jumpers, expansion board"
+  ],
+  [
+   "Coding",
+   "Arduino C in Arduino IDE; blocks optional"
+  ],
+  [
+   "Power",
+   "USB for desk projects, 6×AA for rover and pump"
+  ],
+  [
+   "Build time",
+   "35–60 minutes per project"
+  ],
+  [
+   "Group size",
+   "1 kit per 2–3 students"
+  ]
+ ],
+ "faq": [
+  [
+   "Which kit is right for my child's age?",
+   "Pick by school class: Jugnu for Class 1–2, Jugaad for 3–5, Yantra for 6–8, Drishti AI for 9–10."
+  ],
+  [
+   "What if a part is broken?",
+   "We replace faulty parts within 7 days of delivery."
+  ],
+  [
+   "Which laptops work?",
+   "Windows, macOS or Linux with Arduino IDE. Chromebooks via the web editor."
+  ],
+  [
+   "Does it need internet?",
+   "Only for IoT lessons (P06, P08, P09, P13). The rest work offline."
+  ],
+  [
+   "Is mains electricity used?",
+   "No. Everything runs on USB or AA batteries."
+  ]
+ ],
+ "components": [
+  "ESP32 dev board (WiFi + Bluetooth)",
+  "ESP32 expansion / terminal board",
+  "USB cable",
+  "Breadboard (400) + jumper set",
+  "Motor driver (TB6612 / L298)",
+  "BO gear motors",
+  "Wheels + caster",
+  "Laser-cut chassis",
+  "0.96\" OLED display (I2C)",
+  "DHT11 temperature and humidity",
+  "PIR motion sensor",
+  "MQ-2 gas / smoke sensor",
+  "Ultrasonic sensor HC-SR04",
+  "IR sensor modules",
+  "LDR + soil probe",
+  "SG90 servo",
+  "Mini water pump + 1 m tube",
+  "Relay module (batteries only)",
+  "Buzzer, RGB LED, buttons, resistors",
+  "6×AA holder with switch + cells",
+  "Screws, standoffs, screwdriver",
+  "Build guide, 56 pages + 12 challenge cards"
+ ],
+ "projects": [
+  {
+   "kit": "yantra",
+   "id": "P01",
+   "slug": "smart-obstacle-avoiding-car",
+   "path": "/projects/yantra/smart-obstacle-avoiding-car",
+   "type": "guided",
+   "title": "Smart Obstacle-Avoiding Car",
+   "problem": "Self-driving cars must see and avoid things.",
+   "concept": "A servo can sweep a sensor to look left and right before choosing a path.",
+   "parts": [
+    "ESP32",
+    "Motor driver",
+    "2 BO motors",
+    "Chassis",
+    "Ultrasonic",
+    "SG90 servo",
+    "6×AA pack"
+   ],
+   "level": "Starter",
+   "periods": 2,
+   "curriculum": "NCERT Curiosity (Science, Class 6–8): motion and measurement",
+   "safety": null,
+   "image": null,
+   "seo": {
+    "title": "Smart Obstacle-Avoiding Car: Class 6–8 project",
+    "meta": "Self-driving cars must see and avoid things. Build it with the JOVE Yantra kit for Class 6–8."
+   },
+   "sample": false
+  },
+  {
+   "kit": "yantra",
+   "id": "P02",
+   "slug": "phone-controlled-rover",
+   "path": "/projects/yantra/phone-controlled-rover",
+   "type": "guided",
+   "title": "Phone-Controlled Rover",
+   "problem": "Rescue teams send robots into unsafe places.",
+   "concept": "Bluetooth sends commands wirelessly from a phone.",
+   "parts": [
+    "ESP32",
+    "Motor driver",
+    "2 BO motors",
+    "Chassis",
+    "6×AA pack"
+   ],
+   "level": "Core",
+   "periods": 2,
+   "curriculum": "NCERT Curiosity (Science, Class 6–8): electricity, magnetism and communication",
+   "safety": null,
+   "image": null,
+   "seo": {
+    "title": "Phone-Controlled Rover: Class 6–8 project",
+    "meta": "Rescue teams send robots into unsafe places. Build it with the JOVE Yantra kit for Class 6–8."
+   },
+   "sample": false
+  },
+  {
+   "kit": "yantra",
+   "id": "P03",
+   "slug": "lpg-leak-alarm",
+   "path": "/projects/yantra/lpg-leak-alarm",
+   "type": "guided",
+   "title": "LPG Leak Alarm",
+   "problem": "Gas leaks in kitchens cause fires.",
+   "concept": "Gas sensors change resistance when certain gases are present.",
+   "parts": [
+    "ESP32",
+    "MQ-2 sensor",
+    "Buzzer",
+    "OLED",
+    "RGB LED"
+   ],
+   "level": "Core",
+   "periods": 2,
+   "curriculum": "NCERT Curiosity (Science, Class 6–8): air around us, safety",
+   "safety": "Only the teacher handles the lighter. Never light a flame. Do the test in an open, ventilated room.",
+   "image": null,
+   "seo": {
+    "title": "LPG Leak Alarm: Class 6–8 project",
+    "meta": "Gas leaks in kitchens cause fires. Build it with the JOVE Yantra kit for Class 6–8."
+   },
+   "sample": false
+  },
+  {
+   "kit": "yantra",
+   "id": "P04",
+   "slug": "classroom-heatwave-monitor",
+   "path": "/projects/yantra/classroom-heatwave-monitor",
+   "type": "guided",
+   "title": "Classroom Heatwave Monitor",
+   "problem": "Heatwaves make classrooms unsafe in summer.",
+   "concept": "Temperature and humidity together decide how hot it feels.",
+   "parts": [
+    "ESP32",
+    "DHT11",
+    "OLED",
+    "RGB LED"
+   ],
+   "level": "Core",
+   "periods": 2,
+   "curriculum": "NCERT Curiosity (Science, Class 6–8): heat and temperature",
+   "safety": null,
+   "image": null,
+   "seo": {
+    "title": "Classroom Heatwave Monitor: Class 6–8 project",
+    "meta": "Heatwaves make classrooms unsafe in summer. Build it with the JOVE Yantra kit for Class 6–8."
+   },
+   "sample": false
+  },
+  {
+   "kit": "yantra",
+   "id": "P05",
+   "slug": "auto-plant-irrigation",
+   "path": "/projects/yantra/auto-plant-irrigation",
+   "type": "guided",
+   "title": "Auto Plant Irrigation",
+   "problem": "Farmers waste water by over-watering.",
+   "concept": "Feedback control: measure, decide, act, repeat.",
+   "parts": [
+    "ESP32",
+    "Soil probe",
+    "Relay",
+    "Mini pump + tube",
+    "6×AA pack"
+   ],
+   "level": "Core",
+   "periods": 2,
+   "curriculum": "NCERT Curiosity (Science, Class 6–8): plants, water conservation",
+   "safety": "Relay switches only the battery pack. Never connect mains.",
+   "image": null,
+   "seo": {
+    "title": "Auto Plant Irrigation: Class 6–8 project",
+    "meta": "Farmers waste water by over-watering. Build it with the JOVE Yantra kit for Class 6–8."
+   },
+   "sample": false
+  },
+  {
+   "kit": "yantra",
+   "id": "P06",
+   "slug": "intruder-alert-to-phone",
+   "path": "/projects/yantra/intruder-alert-to-phone",
+   "type": "guided",
+   "title": "Intruder Alert to Phone",
+   "problem": "Homes and labs need alerts when no one is there.",
+   "concept": "IoT: a device sends messages over WiFi.",
+   "parts": [
+    "ESP32",
+    "PIR sensor",
+    "Buzzer"
+   ],
+   "level": "Core",
+   "periods": 2,
+   "curriculum": "NCERT Curiosity (Science, Class 6–8): light, heat and sensing",
+   "safety": null,
+   "image": null,
+   "seo": {
+    "title": "Intruder Alert to Phone: Class 6–8 project",
+    "meta": "Homes and labs need alerts when no one is there. Build it with the JOVE Yantra kit for Class 6–8."
+   },
+   "sample": false
+  },
+  {
+   "kit": "yantra",
+   "id": "P07",
+   "slug": "water-tank-level-auto-pump",
+   "path": "/projects/yantra/water-tank-level-auto-pump",
+   "type": "guided",
+   "title": "Water Tank Level + Auto Pump",
+   "problem": "Tanks overflow or run dry.",
+   "concept": "Measure level with ultrasonic; control pump with hysteresis.",
+   "parts": [
+    "ESP32",
+    "Ultrasonic",
+    "Relay",
+    "Mini pump + tube",
+    "OLED"
+   ],
+   "level": "Core",
+   "periods": 2,
+   "curriculum": "NCERT Curiosity (Science, Class 6–8): water as a resource",
+   "safety": "Keep electronics above the water; batteries only.",
+   "image": null,
+   "seo": {
+    "title": "Water Tank Level + Auto Pump: Class 6–8 project",
+    "meta": "Tanks overflow or run dry. Build it with the JOVE Yantra kit for Class 6–8."
+   },
+   "sample": false
+  },
+  {
+   "kit": "yantra",
+   "id": "P08",
+   "slug": "bin-full-alert",
+   "path": "/projects/yantra/bin-full-alert",
+   "type": "guided",
+   "title": "Bin-Full Alert",
+   "problem": "City bins overflow before collectors know.",
+   "concept": "Smart cities use sensors to plan collection routes.",
+   "parts": [
+    "ESP32",
+    "Ultrasonic",
+    "RGB LED"
+   ],
+   "level": "Core",
+   "periods": 2,
+   "curriculum": "NCERT Curiosity (Science, Class 6–8): waste management",
+   "safety": null,
+   "image": null,
+   "seo": {
+    "title": "Bin-Full Alert: Class 6–8 project",
+    "meta": "City bins overflow before collectors know. Build it with the JOVE Yantra kit for Class 6–8."
+   },
+   "sample": false
+  },
+  {
+   "kit": "yantra",
+   "id": "P09",
+   "slug": "grandparents-medicine-reminder",
+   "path": "/projects/yantra/grandparents-medicine-reminder",
+   "type": "guided",
+   "title": "Grandparents' Medicine Reminder",
+   "problem": "Elders miss medicine doses.",
+   "concept": "Real-time clocks from the internet.",
+   "parts": [
+    "ESP32",
+    "OLED",
+    "Buzzer",
+    "Button"
+   ],
+   "level": "Core",
+   "periods": 2,
+   "curriculum": "NCERT Curiosity (Science, Class 6–8): health and our body",
+   "safety": null,
+   "image": null,
+   "seo": {
+    "title": "Grandparents' Medicine Reminder: Class 6–8 project",
+    "meta": "Elders miss medicine doses. Build it with the JOVE Yantra kit for Class 6–8."
+   },
+   "sample": false
+  },
+  {
+   "kit": "yantra",
+   "id": "P10",
+   "slug": "sonar-radar-screen",
+   "path": "/projects/yantra/sonar-radar-screen",
+   "type": "guided",
+   "title": "Sonar Radar Screen",
+   "problem": "How do ships and airports see what's around them?",
+   "concept": "Polar coordinates: angle + distance makes a map.",
+   "parts": [
+    "ESP32",
+    "Ultrasonic",
+    "SG90 servo",
+    "OLED"
+   ],
+   "level": "Core",
+   "periods": 2,
+   "curriculum": "NCERT Curiosity (Science, Class 6–8): light, sound and reflection",
+   "safety": null,
+   "image": null,
+   "seo": {
+    "title": "Sonar Radar Screen: Class 6–8 project",
+    "meta": "How do ships and airports see what's around them? Build it with the JOVE Yantra kit for Class 6–8."
+   },
+   "sample": false
+  },
+  {
+   "kit": "yantra",
+   "id": "P11",
+   "slug": "people-counter-at-the-door",
+   "path": "/projects/yantra/people-counter-at-the-door",
+   "type": "guided",
+   "title": "People Counter at the Door",
+   "problem": "Schools need to count people for safety drills.",
+   "concept": "Two sensors in order tell direction.",
+   "parts": [
+    "ESP32",
+    "2 IR sensors",
+    "OLED"
+   ],
+   "level": "Core",
+   "periods": 2,
+   "curriculum": "NCERT Curiosity (Science, Class 6–8): measurement and data",
+   "safety": null,
+   "image": null,
+   "seo": {
+    "title": "People Counter at the Door: Class 6–8 project",
+    "meta": "Schools need to count people for safety drills. Build it with the JOVE Yantra kit for Class 6–8."
+   },
+   "sample": false
+  },
+  {
+   "kit": "yantra",
+   "id": "P12",
+   "slug": "line-following-ambulance-lane",
+   "path": "/projects/yantra/line-following-ambulance-lane",
+   "type": "guided",
+   "title": "Line-Following Ambulance Lane",
+   "problem": "Hospitals and warehouses use guided vehicles.",
+   "concept": "Proportional control gives smoother steering than on/off.",
+   "parts": [
+    "ESP32",
+    "2 IR sensors",
+    "Motor driver",
+    "2 BO motors",
+    "Chassis"
+   ],
+   "level": "Core",
+   "periods": 2,
+   "curriculum": "NCERT Curiosity (Science, Class 6–8): motion",
+   "safety": null,
+   "image": null,
+   "seo": {
+    "title": "Line-Following Ambulance Lane: Class 6–8 project",
+    "meta": "Hospitals and warehouses use guided vehicles. Build it with the JOVE Yantra kit for Class 6–8."
+   },
+   "sample": false
+  },
+  {
+   "kit": "yantra",
+   "id": "P13",
+   "slug": "plant-care-dashboard",
+   "path": "/projects/yantra/plant-care-dashboard",
+   "type": "guided",
+   "title": "Plant Care Dashboard",
+   "problem": "Gardeners guess instead of using data.",
+   "concept": "Collecting several readings and showing them on a web page.",
+   "parts": [
+    "ESP32",
+    "Soil probe",
+    "DHT11",
+    "LDR"
+   ],
+   "level": "Core",
+   "periods": 2,
+   "curriculum": "NCERT Curiosity (Science, Class 6–8): plants and their needs",
+   "safety": null,
+   "image": null,
+   "seo": {
+    "title": "Plant Care Dashboard: Class 6–8 project",
+    "meta": "Gardeners guess instead of using data. Build it with the JOVE Yantra kit for Class 6–8."
+   },
+   "sample": false
+  },
+  {
+   "kit": "yantra",
+   "id": "P14",
+   "slug": "smart-dimming-lamp",
+   "path": "/projects/yantra/smart-dimming-lamp",
+   "type": "guided",
+   "title": "Smart Dimming Lamp",
+   "problem": "Full-brightness lights waste power at night.",
+   "concept": "PWM: switching fast to control brightness.",
+   "parts": [
+    "ESP32",
+    "LDR",
+    "RGB LED",
+    "PIR"
+   ],
+   "level": "Core",
+   "periods": 2,
+   "curriculum": "NCERT Curiosity (Science, Class 6–8): light and electricity",
+   "safety": null,
+   "image": null,
+   "seo": {
+    "title": "Smart Dimming Lamp: Class 6–8 project",
+    "meta": "Full-brightness lights waste power at night. Build it with the JOVE Yantra kit for Class 6–8."
+   },
+   "sample": false
+  },
+  {
+   "kit": "yantra",
+   "id": "P15",
+   "slug": "smart-home-model-capstone",
+   "path": "/projects/yantra/smart-home-model-capstone",
+   "type": "guided",
+   "title": "Smart Home Model (capstone)",
+   "problem": "Putting it all together for a real home.",
+   "concept": "System design: choose sensors, rules and a user interface.",
+   "parts": [
+    "ESP32",
+    "Any 4 sensors",
+    "Relay",
+    "OLED",
+    "Card house"
+   ],
+   "level": "Stretch",
+   "periods": 2,
+   "curriculum": "NCERT Curiosity (Science, Class 6–8): science and society",
+   "safety": null,
+   "image": null,
+   "seo": {
+    "title": "Smart Home Model (capstone): Class 6–8 project",
+    "meta": "Putting it all together for a real home. Build it with the JOVE Yantra kit for Class 6–8."
+   },
+   "sample": false
+  },
+  {
+   "kit": "yantra",
+   "id": "C01",
+   "slug": "air-quality-traffic-light",
+   "path": "/projects/yantra/air-quality-traffic-light",
+   "type": "challenge",
+   "title": "Air Quality Traffic Light",
+   "problem": "Smoky kitchens and polluted rooms.",
+   "concept": null,
+   "parts": [
+    "MQ-2",
+    "RGB LED",
+    "OLED"
+   ],
+   "level": null,
+   "periods": null,
+   "curriculum": null,
+   "safety": null,
+   "image": null,
+   "seo": {
+    "title": "Air Quality Traffic Light: Class 6–8 project",
+    "meta": "Smoky kitchens and polluted rooms. Build it with the JOVE Yantra kit for Class 6–8."
+   },
+   "sample": false
+  },
+  {
+   "kit": "yantra",
+   "id": "C02",
+   "slug": "smart-study-lamp",
+   "path": "/projects/yantra/smart-study-lamp",
+   "type": "challenge",
+   "title": "Smart Study Lamp",
+   "problem": "Studying in poor light.",
+   "concept": null,
+   "parts": [
+    "LDR",
+    "PIR",
+    "LED"
+   ],
+   "level": null,
+   "periods": null,
+   "curriculum": null,
+   "safety": null,
+   "image": null,
+   "seo": {
+    "title": "Smart Study Lamp: Class 6–8 project",
+    "meta": "Studying in poor light. Build it with the JOVE Yantra kit for Class 6–8."
+   },
+   "sample": false
+  },
+  {
+   "kit": "yantra",
+   "id": "C03",
+   "slug": "rain-sensing-window-model",
+   "path": "/projects/yantra/rain-sensing-window-model",
+   "type": "challenge",
+   "title": "Rain-Sensing Window Model",
+   "problem": "Rain coming through open windows.",
+   "concept": null,
+   "parts": [
+    "Soil probe",
+    "Servo"
+   ],
+   "level": null,
+   "periods": null,
+   "curriculum": null,
+   "safety": null,
+   "image": null,
+   "seo": {
+    "title": "Rain-Sensing Window Model: Class 6–8 project",
+    "meta": "Rain coming through open windows. Build it with the JOVE Yantra kit for Class 6–8."
+   },
+   "sample": false
+  },
+  {
+   "kit": "yantra",
+   "id": "C04",
+   "slug": "mosquito-breeding-water-alert",
+   "path": "/projects/yantra/mosquito-breeding-water-alert",
+   "type": "challenge",
+   "title": "Mosquito-Breeding Water Alert",
+   "problem": "Dengue from stagnant water.",
+   "concept": null,
+   "parts": [
+    "Soil probe",
+    "WiFi"
+   ],
+   "level": null,
+   "periods": null,
+   "curriculum": null,
+   "safety": null,
+   "image": null,
+   "seo": {
+    "title": "Mosquito-Breeding Water Alert: Class 6–8 project",
+    "meta": "Dengue from stagnant water. Build it with the JOVE Yantra kit for Class 6–8."
+   },
+   "sample": false
+  },
+  {
+   "kit": "yantra",
+   "id": "C05",
+   "slug": "elder-activity-monitor",
+   "path": "/projects/yantra/elder-activity-monitor",
+   "type": "challenge",
+   "title": "Elder Activity Monitor",
+   "problem": "Elders living alone with no movement for hours.",
+   "concept": null,
+   "parts": [
+    "PIR",
+    "WiFi"
+   ],
+   "level": null,
+   "periods": null,
+   "curriculum": null,
+   "safety": null,
+   "image": null,
+   "seo": {
+    "title": "Elder Activity Monitor: Class 6–8 project",
+    "meta": "Elders living alone with no movement for hours. Build it with the JOVE Yantra kit for Class 6–8."
+   },
+   "sample": false
+  },
+  {
+   "kit": "yantra",
+   "id": "C06",
+   "slug": "cold-storage-monitor",
+   "path": "/projects/yantra/cold-storage-monitor",
+   "type": "challenge",
+   "title": "Cold Storage Monitor",
+   "problem": "Vegetables spoil in warm storage.",
+   "concept": null,
+   "parts": [
+    "DHT11",
+    "OLED",
+    "WiFi"
+   ],
+   "level": null,
+   "periods": null,
+   "curriculum": null,
+   "safety": null,
+   "image": null,
+   "seo": {
+    "title": "Cold Storage Monitor: Class 6–8 project",
+    "meta": "Vegetables spoil in warm storage. Build it with the JOVE Yantra kit for Class 6–8."
+   },
+   "sample": false
+  },
+  {
+   "kit": "yantra",
+   "id": "C07",
+   "slug": "smart-parking-lot",
+   "path": "/projects/yantra/smart-parking-lot",
+   "type": "challenge",
+   "title": "Smart Parking Lot",
+   "problem": "Finding a free parking spot.",
+   "concept": null,
+   "parts": [
+    "IR",
+    "Ultrasonic",
+    "WiFi"
+   ],
+   "level": null,
+   "periods": null,
+   "curriculum": null,
+   "safety": null,
+   "image": null,
+   "seo": {
+    "title": "Smart Parking Lot: Class 6–8 project",
+    "meta": "Finding a free parking spot. Build it with the JOVE Yantra kit for Class 6–8."
+   },
+   "sample": false
+  },
+  {
+   "kit": "yantra",
+   "id": "C08",
+   "slug": "school-bell-automation",
+   "path": "/projects/yantra/school-bell-automation",
+   "type": "challenge",
+   "title": "School Bell Automation",
+   "problem": "Bells rung late or early.",
+   "concept": null,
+   "parts": [
+    "Buzzer",
+    "Relay",
+    "WiFi"
+   ],
+   "level": null,
+   "periods": null,
+   "curriculum": null,
+   "safety": null,
+   "image": null,
+   "seo": {
+    "title": "School Bell Automation: Class 6–8 project",
+    "meta": "Bells rung late or early. Build it with the JOVE Yantra kit for Class 6–8."
+   },
+   "sample": false
+  },
+  {
+   "kit": "yantra",
+   "id": "C09",
+   "slug": "bluetooth-robotic-arm-base",
+   "path": "/projects/yantra/bluetooth-robotic-arm-base",
+   "type": "challenge",
+   "title": "Bluetooth Robotic Arm Base",
+   "problem": "Lifting things from a distance.",
+   "concept": null,
+   "parts": [
+    "Servo",
+    "Bluetooth"
+   ],
+   "level": null,
+   "periods": null,
+   "curriculum": null,
+   "safety": null,
+   "image": null,
+   "seo": {
+    "title": "Bluetooth Robotic Arm Base: Class 6–8 project",
+    "meta": "Lifting things from a distance. Build it with the JOVE Yantra kit for Class 6–8."
+   },
+   "sample": false
+  },
+  {
+   "kit": "yantra",
+   "id": "C10",
+   "slug": "fire-escape-guide-bot",
+   "path": "/projects/yantra/fire-escape-guide-bot",
+   "type": "challenge",
+   "title": "Fire Escape Guide Bot",
+   "problem": "Finding the way out in smoke.",
+   "concept": null,
+   "parts": [
+    "MQ-2",
+    "IR",
+    "Motors"
+   ],
+   "level": null,
+   "periods": null,
+   "curriculum": null,
+   "safety": null,
+   "image": null,
+   "seo": {
+    "title": "Fire Escape Guide Bot: Class 6–8 project",
+    "meta": "Finding the way out in smoke. Build it with the JOVE Yantra kit for Class 6–8."
+   },
+   "sample": false
+  },
+  {
+   "kit": "yantra",
+   "id": "C11",
+   "slug": "hydration-reminder-bottle",
+   "path": "/projects/yantra/hydration-reminder-bottle",
+   "type": "challenge",
+   "title": "Hydration Reminder Bottle",
+   "problem": "Students forget to drink water.",
+   "concept": null,
+   "parts": [
+    "IR",
+    "Buzzer"
+   ],
+   "level": null,
+   "periods": null,
+   "curriculum": null,
+   "safety": null,
+   "image": null,
+   "seo": {
+    "title": "Hydration Reminder Bottle: Class 6–8 project",
+    "meta": "Students forget to drink water. Build it with the JOVE Yantra kit for Class 6–8."
+   },
+   "sample": false
+  },
+  {
+   "kit": "yantra",
+   "id": "C12",
+   "slug": "my-own-iot-product",
+   "path": "/projects/yantra/my-own-iot-product",
+   "type": "challenge",
+   "title": "My Own IoT Product",
+   "problem": "A problem in my community.",
+   "concept": null,
+   "parts": [
+    "Any kit parts"
+   ],
+   "level": null,
+   "periods": null,
+   "curriculum": null,
+   "safety": null,
+   "image": null,
+   "seo": {
+    "title": "My Own IoT Product: Class 6–8 project",
+    "meta": "A problem in my community. Build it with the JOVE Yantra kit for Class 6–8."
+   },
+   "sample": false
+  }
+ ]
+}
